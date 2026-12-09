@@ -56,7 +56,7 @@ body {
   inset: 0;
   z-index: 68;
   pointer-events: none;
-  background-image: url("assets/film-grain.png");
+  background-image: url("assets/film-grain.webp");
   background-repeat: repeat;
   background-size: 320px 320px;
 }
@@ -102,7 +102,7 @@ html[dir="rtl"] .top-brand {
 .site-title__name {
   font-size: clamp(1.55rem, 2.75vw, 2.65rem);
   letter-spacing: 0.08em;
-  background-image: url("assets/amber-patina-text.png");
+  background-image: url("assets/amber-patina-text.webp");
   background-size: 260px 130px;
   background-position: 12% 35%;
   -webkit-background-clip: text;
@@ -113,7 +113,7 @@ html[dir="rtl"] .top-brand {
 
 .site-title__sep {
   font-size: clamp(1rem, 1.6vw, 1.5rem);
-  color: #3d260b;
+  color: #4f3311;
 }
 
 .site-title__shop {
@@ -122,7 +122,7 @@ html[dir="rtl"] .top-brand {
   font-weight: 400;
   font-size: clamp(1.02rem, 1.55vw, 1.48rem);
   letter-spacing: 0.08em;
-  background-image: url("assets/amber-patina-text.png");
+  background-image: url("assets/amber-patina-text.webp");
   background-size: 220px 110px;
   background-position: 68% 55%;
   -webkit-background-clip: text;
@@ -157,8 +157,8 @@ html[dir="rtl"] .lang-control {
     0 0;
   background-size: 5px 5px, 5px 5px, 100% 100%;
   background-repeat: no-repeat;
-  color: #604119;
-  border: 1px solid #261707;
+  color: #745021;
+  border: 1px solid #33200a;
   padding: 5px 26px 5px 11px;
   font-family: "IM Fell English", Georgia, serif;
   font-size: 0.82rem;
@@ -232,7 +232,7 @@ html[dir="rtl"] .lang-control {
   text-indent: 0.08em;
   line-height: 1.02;
 
-  background-image: url("assets/amber-patina-text.png");
+  background-image: url("assets/amber-patina-text.webp");
   background-size: 260px 130px;
   background-position: 42% 45%;
   -webkit-background-clip: text;
@@ -251,7 +251,7 @@ html[dir="rtl"] .lang-control {
   font-style: italic;
   font-size: clamp(1.2rem, 1.62vw, 1.6rem);
   letter-spacing: 0.07em;
-  background-image: url("assets/amber-patina-text.png");
+  background-image: url("assets/amber-patina-text.webp");
   background-size: 220px 110px;
   background-position: 75% 58%;
   -webkit-background-clip: text;
@@ -280,14 +280,14 @@ html[dir="rtl"] .lang-control {
   text-align: center;
   cursor: pointer;
 
-  background-image: url("assets/button-plaque.png");
+  background-image: url("assets/button-plaque.webp");
   background-size: 100% 100%;
   background-repeat: no-repeat;
   background-position: center;
 
   filter:
-    brightness(0.92)
-    contrast(1.06)
+    brightness(0.96)
+    contrast(1.05)
     drop-shadow(0 6px 12px rgba(0, 0, 0, 0.98));
   transition:
     transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
@@ -316,7 +316,7 @@ html[dir="rtl"] .lang-control {
   letter-spacing: 0.04em;
   line-height: 1.18;
 
-  background-image: url("assets/amber-patina-text.png");
+  background-image: url("assets/amber-patina-text.webp");
   background-size: 300px 150px;
   background-position: 50% 42%;
   -webkit-background-clip: text;
@@ -354,7 +354,7 @@ html[dir="rtl"] .lang-control {
   left: calc(var(--corner-size) - 24px);
   right: calc(var(--corner-size) - 24px);
   height: var(--rail-depth);
-  background-image: url("assets/frame-rail-top.png");
+  background-image: url("assets/frame-rail-top.webp");
 }
 
 .frame-rail--bottom {
@@ -362,7 +362,7 @@ html[dir="rtl"] .lang-control {
   left: calc(var(--corner-size) - 24px);
   right: calc(var(--corner-size) - 24px);
   height: var(--rail-depth);
-  background-image: url("assets/frame-rail-bottom.png");
+  background-image: url("assets/frame-rail-bottom.webp");
 }
 
 .frame-rail--left {
@@ -370,7 +370,7 @@ html[dir="rtl"] .lang-control {
   top: calc(var(--corner-size) - 24px);
   bottom: calc(var(--corner-size) - 24px);
   width: var(--rail-depth);
-  background-image: url("assets/frame-rail-left.png");
+  background-image: url("assets/frame-rail-left.webp");
 }
 
 .frame-rail--right {
@@ -378,7 +378,7 @@ html[dir="rtl"] .lang-control {
   top: calc(var(--corner-size) - 24px);
   bottom: calc(var(--corner-size) - 24px);
   width: var(--rail-depth);
-  background-image: url("assets/frame-rail-right.png");
+  background-image: url("assets/frame-rail-right.webp");
 }
 
 .frame-corner {
@@ -386,10 +386,10 @@ html[dir="rtl"] .lang-control {
   height: var(--corner-size);
 }
 
-.frame-corner--tl { top: 0; left: 0; background-image: url("assets/frame-corner-tl.png"); }
-.frame-corner--tr { top: 0; right: 0; background-image: url("assets/frame-corner-tr.png"); }
-.frame-corner--bl { bottom: 0; left: 0; background-image: url("assets/frame-corner-bl.png"); }
-.frame-corner--br { bottom: 0; right: 0; background-image: url("assets/frame-corner-br.png"); }
+.frame-corner--tl { top: 0; left: 0; background-image: url("assets/frame-corner-tl.webp"); }
+.frame-corner--tr { top: 0; right: 0; background-image: url("assets/frame-corner-tr.webp"); }
+.frame-corner--bl { bottom: 0; left: 0; background-image: url("assets/frame-corner-bl.webp"); }
+.frame-corner--br { bottom: 0; right: 0; background-image: url("assets/frame-corner-br.webp"); }
 
 /* ==========================================================================
    COCON D'INTESTINS TRÈS DENSE SUR LES 4 CÔTÉS (20 PIÈCES ORGANIQUES)

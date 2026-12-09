@@ -293,10 +293,10 @@
 
     const h = r * stretch;
     const grad = ctx.createRadialGradient(-r * 0.25, r * 0.2, r * 0.1, 0, 0, h * 1.4);
-    grad.addColorStop(0, `rgba(52, 8, 7, ${alpha})`);
-    grad.addColorStop(0.42, `rgba(33, 4, 4, ${alpha})`);
-    grad.addColorStop(0.84, `rgba(18, 2, 2, ${alpha})`);
-    grad.addColorStop(1, `rgba(9, 1, 1, ${alpha * 0.94})`);
+    grad.addColorStop(0, `rgba(64, 10, 9, ${alpha})`);
+    grad.addColorStop(0.42, `rgba(42, 6, 5, ${alpha})`);
+    grad.addColorStop(0.84, `rgba(22, 3, 3, ${alpha})`);
+    grad.addColorStop(1, `rgba(11, 1, 1, ${alpha * 0.94})`);
 
     ctx.fillStyle = grad;
     ctx.beginPath();
@@ -517,9 +517,9 @@
       a.swell += a.swellRate * dt;
 
       const trailGrad = sCtx.createLinearGradient(a.x, a.y - a.oozeLen, a.x, a.y + 8);
-      trailGrad.addColorStop(0, "rgba(28, 3, 3, 0)");
-      trailGrad.addColorStop(0.5, "rgba(44, 6, 6, 0.78)");
-      trailGrad.addColorStop(1, "rgba(30, 4, 4, 0.94)");
+      trailGrad.addColorStop(0, "rgba(34, 4, 4, 0)");
+      trailGrad.addColorStop(0.5, "rgba(54, 8, 7, 0.80)");
+      trailGrad.addColorStop(1, "rgba(36, 5, 5, 0.94)");
       sCtx.strokeStyle = trailGrad;
       sCtx.lineWidth = 1.6 + a.swell * 1.45;
       sCtx.lineCap = "round";
