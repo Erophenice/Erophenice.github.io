@@ -1,0 +1,625 @@
+(() => {
+  "use strict";
+
+  /* =========================================================================
+     1. GESTION MULTILINGUE — 35 LANGUES (LES 29 LANGUES STEAM + 6 BONUS)
+     ========================================================================= */
+
+  const I18N = window.EROPHENICE_I18N || {};
+  const langSelect = document.getElementById("lang-select");
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem("erophenice_lang");
+      if (saved && I18N[saved]) return saved;
+    } catch (_) {}
+
+    const nav = (navigator.language || "fr").toLowerCase();
+    if (I18N[nav]) return nav;
+    for (const code of Object.keys(I18N)) {
+      if (code.toLowerCase() === nav) return code;
+    }
+    const base = nav.split("-")[0];
+    if (base === "zh") return nav.includes("tw") || nav.includes("hk") ? "zh-TW" : "zh-CN";
+    if (I18N[base]) return base;
+    return "fr";
+  }
+
+  function applyLanguage(code) {
+    const dict = I18N[code] || I18N.fr;
+    if (!dict) return;
+
+    document.documentElement.lang = code;
+    document.documentElement.dir = dict.dir || "ltr";
+    document.title = `Erophenice — ${dict.shop || "Boutique"}`;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+
+    if (langSelect && langSelect.value !== code) {
+      langSelect.value = code;
+    }
+    try {
+      localStorage.setItem("erophenice_lang", code);
+    } catch (_) {}
+  }
+
+  if (langSelect && Object.keys(I18N).length > 0) {
+    for (const [code, data] of Object.entries(I18N)) {
+      const opt = document.createElement("option");
+      opt.value = code;
+      opt.textContent = data.native;
+      langSelect.appendChild(opt);
+    }
+    applyLanguage(detectInitialLang());
+    langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
+  }
+
+  /* =========================================================================
+     2. INITIALISATION CANVAS SANG SOMBRE & GRAIN ANALOGIQUE
+     ========================================================================= */
+
+  const dropsCanvas = document.getElementById("blood-drops-canvas");
+  const surfaceCanvas = document.getElementById("blood-surface-canvas");
+  const filmGrainEl = document.getElementById("film-grain");
+  const filmGrainBiteEl = document.getElementById("film-grain-bite");
+  if (!dropsCanvas || !surfaceCanvas) return;
+
+  const dCtx = dropsCanvas.getContext("2d");
+  const sCtx = surfaceCanvas.getContext("2d");
+  const bottomRailEl = document.querySelector(".frame-rail--bottom");
+
+  let vw = window.innerWidth;
+  let vh = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize() {
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    for (const c of [dropsCanvas, surfaceCanvas]) {
+      c.width = Math.round(vw * dpr);
+      c.height = Math.round(vh * dpr);
+      c.style.width = `${vw}px`;
+      c.style.height = `${vh}px`;
+    }
+    dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+
+  /* =========================================================================
+     3. CHORÉGRAPHIE LONGUE ET NON-RÉPÉTITIVE DE L'ARLEQUIN (CYCLES DE 25-50s)
+     Machine à états organique : balancement lent -> pause figée -> tic ->
+     balayage du regard -> coups de pieds joueurs -> balancement asymétrique
+     ========================================================================= */
+
+  let pointerNormX = 0;
+  let pointerNormY = 0;
+  let smoothLookX = 0;
+  let smoothLookY = 0;
+
+  window.addEventListener("mousemove", (e) => {
+    pointerNormX = (e.clientX / Math.max(1, vw) - 0.5) * 2;
+    pointerNormY = (e.clientY / Math.max(1, vh) - 0.5) * 2;
+  });
+
+  const hqHead = document.getElementById("hq-head");
+  const hqBody = document.getElementById("hq-body");
+  const hqLegL = document.getElementById("hq-leg-left");
+  const hqLegR = document.getElementById("hq-leg-right");
+
+  const hqBehaviors = [
+    { name: "lazy_swing", durMin: 7.5, durMax: 12.0, legAmpL: 17, legAmpR: 17, legSpeed: 1.45, phaseOffset: 2.55, headBias: 0, torsoLean: 0 },
+    { name: "eerie_freeze", durMin: 4.5, durMax: 7.5, legAmpL: 2.5, legAmpR: 3.0, legSpeed: 0.55, phaseOffset: 1.2, headBias: -14, torsoLean: -2.2 },
+    { name: "playful_kick", durMin: 6.5, durMax: 10.5, legAmpL: 22, legAmpR: 11, legSpeed: 2.15, phaseOffset: 2.9, headBias: 8, torsoLean: 2.4 },
+    { name: "survey_left", durMin: 5.5, durMax: 8.5, legAmpL: 11, legAmpR: 14, legSpeed: 1.1, phaseOffset: 2.1, headBias: -19, torsoLean: -3.0 },
+    { name: "survey_right", durMin: 5.5, durMax: 8.5, legAmpL: 14, legAmpR: 11, legSpeed: 1.15, phaseOffset: 2.8, headBias: 18, torsoLean: 3.0 },
+    { name: "restless_asym", durMin: 7.0, durMax: 11.0, legAmpL: 9, legAmpR: 21, legSpeed: 1.85, phaseOffset: 1.7, headBias: -6, torsoLean: 1.2 },
+  ];
+
+  let hqStateIdx = 0;
+  let hqStateTimer = 9.0;
+  let hqLegPhase = 0;
+  let hqCurAmpL = 16;
+  let hqCurAmpR = 16;
+  let hqCurSpeed = 1.45;
+  let hqCurPhaseOff = 2.55;
+  let hqCurHeadBias = 0;
+  let hqCurTorsoLean = 0;
+  let hqTwitchTimer = 6.5;
+  let hqTwitchAmt = 0;
+  let hqTwitchDir = 1;
+
+  function pickNextHarlequinState() {
+    let next = hqStateIdx;
+    while (next === hqStateIdx) {
+      next = Math.floor(Math.random() * hqBehaviors.length);
+    }
+    hqStateIdx = next;
+    const b = hqBehaviors[hqStateIdx];
+    hqStateTimer = b.durMin + Math.random() * (b.durMax - b.durMin);
+  }
+
+  /* =========================================================================
+     4. COCON D'INTESTINS (20 PIÈCES) — ONDE PÉRISTALTIQUE CIRCULAIRE & SPASMES
+     Chaque pièce possède une position angulaire autour du cadre (ringPos 0..1)
+     pour que de longues vagues organiques parcourent tout le cocon!
+     ========================================================================= */
+
+  const visceraConfig = [
+    // HAUT (ringPos 0.00 -> 0.30) — balancements lourds et pulsations bien visibles
+    { key: "corner-tl", ring: 0.00, baseTx: "0px", swayAmp: 5.8, heaveY: 6.5, f1: 0.56, f2: 0.94, pAmp: 0.118, dripPoints: [[0.14, 0.94], [0.37, 0.78], [0.54, 0.62]] },
+    { key: "top-far-left", ring: 0.05, baseTx: "0px", swayAmp: 6.6, heaveY: 7.5, f1: 0.62, f2: 1.06, pAmp: 0.125, dripPoints: [[0.36, 0.74], [0.72, 0.94]] },
+    { key: "top-left", ring: 0.10, baseTx: "0px", swayAmp: 7.6, heaveY: 8.5, f1: 0.68, f2: 1.14, pAmp: 0.132, dripPoints: [[0.12, 0.78], [0.44, 0.94], [0.75, 0.81], [0.91, 0.88]] },
+    { key: "top-hero", ring: 0.15, baseTx: "-50%", swayAmp: 5.4, heaveY: 8.0, f1: 0.52, f2: 0.88, pAmp: 0.126, dripPoints: [[0.10, 0.80], [0.25, 0.72], [0.37, 0.81], [0.52, 0.96], [0.64, 0.78], [0.75, 0.74], [0.89, 0.82]] },
+    { key: "top-right", ring: 0.20, baseTx: "0px", swayAmp: 7.4, heaveY: 8.5, f1: 0.64, f2: 1.10, pAmp: 0.130, dripPoints: [[0.18, 0.58], [0.44, 0.74], [0.73, 0.95]] },
+    { key: "top-far-right", ring: 0.25, baseTx: "0px", swayAmp: 6.4, heaveY: 7.5, f1: 0.59, f2: 1.02, pAmp: 0.125, dripPoints: [[0.44, 0.94], [0.86, 0.84]] },
+    { key: "corner-tr", ring: 0.30, baseTx: "0px", swayAmp: 5.8, heaveY: 6.5, f1: 0.58, f2: 0.96, pAmp: 0.118, dripPoints: [[0.47, 0.66], [0.68, 0.82], [0.86, 0.94]] },
+
+    // CÔTÉ DROIT (ringPos 0.35 -> 0.48)
+    { key: "side-right-1", ring: 0.36, baseTx: "0px", swayAmp: 8.4, heaveY: 7.0, f1: 0.72, f2: 1.22, pAmp: 0.128, dripPoints: [[0.45, 0.74], [0.76, 0.94]] },
+    { key: "side-right-2", ring: 0.42, baseTx: "0px", swayAmp: 8.0, heaveY: 7.0, f1: 0.66, f2: 1.14, pAmp: 0.124, dripPoints: [[0.74, 0.92]] },
+    { key: "side-right-3", ring: 0.48, baseTx: "0px", swayAmp: 7.2, heaveY: 6.5, f1: 0.62, f2: 1.05, pAmp: 0.120, dripPoints: [[0.72, 0.93]] },
+
+    // BAS — LIT / COCON D'INTESTINS (respiration verticale lourde bien visible!)
+    { key: "bottom-right", ring: 0.53, baseTx: "0px", swayAmp: 3.8, heaveY: 6.5, f1: 0.51, f2: 0.84, pAmp: 0.126, dripPoints: [] },
+    { key: "nest-br", ring: 0.58, baseTx: "0px", swayAmp: 3.2, heaveY: 7.5, f1: 0.48, f2: 0.79, pAmp: 0.135, dripPoints: [] },
+    { key: "nest-mid-right", ring: 0.63, baseTx: "0px", swayAmp: 3.0, heaveY: 8.5, f1: 0.44, f2: 0.74, pAmp: 0.142, dripPoints: [] },
+    { key: "nest-center", ring: 0.68, baseTx: "-50%", swayAmp: 2.8, heaveY: 9.0, f1: 0.41, f2: 0.69, pAmp: 0.148, dripPoints: [] },
+    { key: "nest-mid-left", ring: 0.73, baseTx: "0px", swayAmp: 3.0, heaveY: 8.5, f1: 0.46, f2: 0.76, pAmp: 0.142, dripPoints: [] },
+    { key: "nest-bl", ring: 0.78, baseTx: "0px", swayAmp: 3.2, heaveY: 7.5, f1: 0.49, f2: 0.81, pAmp: 0.135, dripPoints: [] },
+    { key: "bottom-left", ring: 0.82, baseTx: "0px", swayAmp: 3.8, heaveY: 6.5, f1: 0.52, f2: 0.86, pAmp: 0.126, dripPoints: [] },
+
+    // CÔTÉ GAUCHE (ringPos 0.86 -> 0.96)
+    { key: "side-left-3", ring: 0.86, baseTx: "0px", swayAmp: 7.2, heaveY: 6.5, f1: 0.60, f2: 1.03, pAmp: 0.120, dripPoints: [[0.28, 0.93]] },
+    { key: "side-left-2", ring: 0.91, baseTx: "0px", swayAmp: 8.0, heaveY: 7.0, f1: 0.68, f2: 1.12, pAmp: 0.124, dripPoints: [[0.26, 0.92]] },
+    { key: "side-left-1", ring: 0.96, baseTx: "0px", swayAmp: 8.5, heaveY: 7.0, f1: 0.74, f2: 1.24, pAmp: 0.128, dripPoints: [[0.24, 0.94], [0.56, 0.76]] },
+  ];
+
+  const pieces = visceraConfig
+    .map((cfg, idx) => {
+      const el = document.querySelector(`[data-viscera="${cfg.key}"]`);
+      return el
+        ? {
+            ...cfg,
+            el,
+            phase: idx * 1.6180339887, // nombre d'or -> déphasage non répétitif!
+            spasmVal: 0,
+            spasmVel: 0,
+          }
+        : null;
+    })
+    .filter(Boolean);
+
+  /* =========================================================================
+     5. MOTEUR GORE DE SANG SOMBRE (SUINTEMENTS, SALVES APRÈS CONTRACTION, COULÉES)
+     ========================================================================= */
+
+  const anchors = [];
+  const fallingDrops = [];
+  const splashes = [];
+  const frameRivulets = [];
+
+  for (const p of pieces) {
+    for (const [u, v] of p.dripPoints) {
+      anchors.push({
+        piece: p,
+        u,
+        v,
+        swell: Math.random(),
+        swellRate: 0.16 + Math.random() * 0.26,
+        maxRadius: 2.5 + Math.random() * 2.5,
+        oozeLen: 16 + Math.random() * 30,
+        cooldown: Math.random() * 1.6,
+        x: 0,
+        y: 0,
+      });
+    }
+  }
+
+  // Suintement interactif sur les boutons gothiques au survol
+  document.querySelectorAll(".gothic-btn").forEach((btn) => {
+    btn.addEventListener("mouseenter", () => {
+      const r = btn.getBoundingClientRect();
+      for (let i = 0; i < 4; i++) {
+        fallingDrops.push({
+          x: r.left + r.width * (0.16 + Math.random() * 0.68),
+          y: r.bottom - 3,
+          vx: (Math.random() - 0.5) * 7,
+          vy: 20 + Math.random() * 38,
+          r: 2.0 + Math.random() * 1.7,
+          alpha: 0.9,
+        });
+      }
+    });
+  });
+
+  function getBottomFrameY() {
+    if (bottomRailEl) {
+      const r = bottomRailEl.getBoundingClientRect();
+      if (r.height > 4) return r.top + r.height * 0.22;
+    }
+    return vh - 36;
+  }
+
+  function spawnFallingDrop(x, y, maxR) {
+    fallingDrops.push({
+      x: x + (Math.random() - 0.5) * 1.6,
+      y: y + maxR * 1.3,
+      vx: (Math.random() - 0.5) * 5.5,
+      vy: 30 + Math.random() * 40,
+      r: maxR,
+      alpha: 0.9 + Math.random() * 0.08,
+    });
+  }
+
+  function spawnBottomImpact(x, y, r) {
+    const count = 3 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < count; i++) {
+      const dir = (Math.random() - 0.5) * 2;
+      splashes.push({
+        x,
+        y,
+        vx: dir * (28 + Math.random() * 58),
+        vy: -(32 + Math.random() * 64),
+        r: Math.max(0.9, r * (0.3 + Math.random() * 0.26)),
+        life: 1.0,
+        decay: 1.5 + Math.random() * 1.1,
+      });
+    }
+
+    if (frameRivulets.length < 44) {
+      frameRivulets.push({
+        xNorm: x / Math.max(1, vw),
+        len: 3,
+        maxLen: 15 + Math.random() * 28,
+        speed: 4.5 + Math.random() * 8.5,
+        width: Math.max(1.8, r * 0.92),
+        life: 1.0,
+        decay: 0.025 + Math.random() * 0.022,
+      });
+    }
+  }
+
+  function drawBloodDrop(ctx, x, y, r, stretch, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+
+    const h = r * stretch;
+    const grad = ctx.createRadialGradient(-r * 0.25, r * 0.2, r * 0.1, 0, 0, h * 1.4);
+    grad.addColorStop(0, `rgba(52, 8, 7, ${alpha})`);
+    grad.addColorStop(0.42, `rgba(33, 4, 4, ${alpha})`);
+    grad.addColorStop(0.84, `rgba(18, 2, 2, ${alpha})`);
+    grad.addColorStop(1, `rgba(9, 1, 1, ${alpha * 0.94})`);
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(0, -h * 1.55);
+    ctx.bezierCurveTo(r * 0.45, -h * 0.55, r * 1.1, r * 0.15, r, r * 0.55);
+    ctx.arc(0, r * 0.55, r, 0, Math.PI, false);
+    ctx.bezierCurveTo(-r * 1.1, r * 0.15, -r * 0.45, -h * 0.55, 0, -h * 1.55);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = `rgba(74, 19, 15, ${alpha * 0.20})`;
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.28, r * 0.42, r * 0.22, r * 0.42, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function prewarmGore() {
+    for (let i = 0; i < 16; i++) {
+      const a = anchors[i % Math.max(1, anchors.length)];
+      if (!a) continue;
+      const rect = a.piece.el.getBoundingClientRect();
+      if (rect.width < 8) continue;
+      fallingDrops.push({
+        x: rect.left + rect.width * a.u,
+        y: rect.top + rect.height * a.v + 20 + Math.random() * (vh * 0.62),
+        vx: (Math.random() - 0.5) * 4,
+        vy: 85 + Math.random() * 195,
+        r: 2.5 + Math.random() * 2.1,
+        alpha: 0.92,
+      });
+    }
+    for (let j = 0; j < 12; j++) {
+      frameRivulets.push({
+        xNorm: 0.07 + j * 0.078 + (Math.random() - 0.5) * 0.03,
+        len: 10 + Math.random() * 18,
+        maxLen: 18 + Math.random() * 25,
+        speed: 4 + Math.random() * 6,
+        width: 2.0 + Math.random() * 1.6,
+        life: 0.85 + Math.random() * 0.4,
+        decay: 0.02 + Math.random() * 0.018,
+      });
+    }
+  }
+
+  window.addEventListener("load", prewarmGore);
+  setTimeout(() => {
+    if (fallingDrops.length === 0) prewarmGore();
+  }, 150);
+
+  let lastTime = performance.now();
+  let grainTick = 0;
+  let randomSpasmTimer = 3.2;
+  let wavePos = 0;
+  let waveDir = 1;
+  let waveFlipTimer = 26.0;
+
+  function frame(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    const t = now / 1000;
+
+    dCtx.clearRect(0, 0, vw, vh);
+    sCtx.clearRect(0, 0, vw, vh);
+
+    // Grain analogique sombre vivant (~9 ips, naturel et discret)
+    grainTick += dt;
+    if (grainTick > 0.11) {
+      grainTick = 0;
+      if (filmGrainEl) {
+        filmGrainEl.style.backgroundPosition = `${Math.floor(Math.random() * 256)}px ${Math.floor(Math.random() * 256)}px`;
+      }
+      if (filmGrainBiteEl) {
+        filmGrainBiteEl.style.backgroundPosition = `${Math.floor(Math.random() * 180)}px ${Math.floor(Math.random() * 180)}px`;
+      }
+    }
+
+    smoothLookX += (pointerNormX - smoothLookX) * Math.min(1, dt * 2.6);
+    smoothLookY += (pointerNormY - smoothLookY) * Math.min(1, dt * 2.6);
+
+    /* --- 1. CHORÉGRAPHIE LONGUE DE L'ARLEQUIN ASSIS EN HAUT --- */
+    hqStateTimer -= dt;
+    if (hqStateTimer <= 0) pickNextHarlequinState();
+
+    const targetB = hqBehaviors[hqStateIdx];
+    const blend = Math.min(1, dt * 0.72); // transition lente et organique sur ~2-3s
+    hqCurAmpL += (targetB.legAmpL - hqCurAmpL) * blend;
+    hqCurAmpR += (targetB.legAmpR - hqCurAmpR) * blend;
+    hqCurSpeed += (targetB.legSpeed - hqCurSpeed) * blend;
+    hqCurPhaseOff += (targetB.phaseOffset - hqCurPhaseOff) * blend;
+    hqCurHeadBias += (targetB.headBias - hqCurHeadBias) * blend;
+    hqCurTorsoLean += (targetB.torsoLean - hqCurTorsoLean) * blend;
+
+    hqLegPhase += dt * hqCurSpeed;
+
+    // Micro-tic nerveux imprévisible toutes les 6 à 14 secondes
+    hqTwitchTimer -= dt;
+    if (hqTwitchTimer <= 0) {
+      hqTwitchTimer = 6.0 + Math.random() * 8.5;
+      hqTwitchAmt = 1.0;
+      hqTwitchDir = Math.random() < 0.5 ? -1 : 1;
+    }
+    hqTwitchAmt = Math.max(0, hqTwitchAmt - dt * 3.8);
+    const twitchDeg = Math.sin(hqTwitchAmt * Math.PI) * 6.5 * hqTwitchDir;
+
+    const swingL = Math.sin(hqLegPhase) * hqCurAmpL + Math.sin(t * 0.43) * 2.4;
+    const swingR = Math.sin(hqLegPhase + hqCurPhaseOff) * hqCurAmpR + Math.cos(t * 0.51) * 2.4;
+    const depthL = 0.90 + Math.cos(hqLegPhase) * (0.04 + hqCurAmpL * 0.0032);
+    const depthR = 0.90 + Math.cos(hqLegPhase + hqCurPhaseOff) * (0.04 + hqCurAmpR * 0.0032);
+
+    if (hqLegL) hqLegL.style.transform = `rotate(${swingL.toFixed(2)}deg) scaleY(${depthL.toFixed(4)})`;
+    if (hqLegR) hqLegR.style.transform = `rotate(${swingR.toFixed(2)}deg) scaleY(${depthR.toFixed(4)})`;
+
+    const torsoBreath = Math.sin(t * 0.92) + Math.sin(t * 0.37) * 0.4;
+    const torsoSway = hqCurTorsoLean + Math.sin(t * 0.48) * 1.8;
+    if (hqBody) {
+      hqBody.style.transform =
+        `rotate(${torsoSway.toFixed(2)}deg) scale(${(1 - torsoBreath * 0.012).toFixed(4)}, ${(1 + torsoBreath * 0.022).toFixed(4)})`;
+    }
+
+    const headTilt =
+      hqCurHeadBias +
+      Math.sin(t * 0.54) * 4.5 +
+      smoothLookX * 8.5 +
+      twitchDeg;
+    if (hqHead) {
+      hqHead.style.transform =
+        `translate3d(${(smoothLookX * 2.6).toFixed(2)}px, ${(torsoBreath * 1.5 + smoothLookY * 2.2).toFixed(2)}px, 0) rotate(${headTilt.toFixed(2)}deg)`;
+    }
+
+    /* --- 2. COCON D'INTESTINS : ONDE PÉRISTALTIQUE CIRCULAIRE & SPASMES ALÉATOIRES --- */
+    // Deux vagues péristaltiques croisées parcourent lentement tout le cocon (très visibles mais organiques)
+    wavePos = (wavePos + dt * 0.068 * waveDir + 1) % 1;
+    const wavePos2 = (wavePos + 0.52) % 1;
+    waveFlipTimer -= dt;
+    if (waveFlipTimer <= 0) {
+      waveFlipTimer = 18.0 + Math.random() * 16.0;
+      waveDir *= -1;
+    }
+
+    // Spasme viscéral franc et imprévisible toutes les 2.4 à 5.4 s (avec salve de sang sombre)
+    randomSpasmTimer -= dt;
+    if (randomSpasmTimer <= 0 && pieces.length > 0) {
+      randomSpasmTimer = 2.4 + Math.random() * 3.2;
+      const chosen = pieces[Math.floor(Math.random() * pieces.length)];
+      chosen.spasmVel = 0.58;
+      if (chosen.dripPoints.length > 0) {
+        const rect = chosen.el.getBoundingClientRect();
+        if (rect.width > 8) {
+          for (let k = 0; k < 2; k++) {
+            const [u, v] = chosen.dripPoints[Math.floor(Math.random() * chosen.dripPoints.length)];
+            spawnFallingDrop(rect.left + rect.width * u, rect.top + rect.height * v, 2.7 + Math.random() * 2.1);
+          }
+        }
+      }
+    }
+
+    for (const p of pieces) {
+      let d1 = Math.abs(p.ring - wavePos);
+      if (d1 > 0.5) d1 = 1.0 - d1;
+      let d2 = Math.abs(p.ring - wavePos2);
+      if (d2 > 0.5) d2 = 1.0 - d2;
+      const wavePulse = Math.exp(-Math.pow(d1 / 0.13, 2)) + Math.exp(-Math.pow(d2 / 0.12, 2)) * 0.65;
+
+      p.spasmVal += p.spasmVel * dt;
+      p.spasmVel += (-15.0 * p.spasmVal - 3.6 * p.spasmVel) * dt;
+      if (Math.abs(p.spasmVal) < 0.0005 && Math.abs(p.spasmVel) < 0.0005) {
+        p.spasmVal = 0;
+        p.spasmVel = 0;
+      }
+
+      const sway =
+        Math.sin(t * p.f1 + p.phase) * p.swayAmp +
+        Math.sin(t * p.f2 + p.phase * 1.618) * (p.swayAmp * 0.52) +
+        Math.cos(t * 0.27 + p.phase * 2.3) * (p.swayAmp * 0.30);
+
+      const slowBreath = Math.sin(t * 0.96 + p.phase) * 0.55 + Math.sin(t * 1.54 + p.phase * 1.4) * 0.45;
+      const totalPulse = slowBreath * (p.pAmp * 0.48) + wavePulse * p.pAmp + p.spasmVal;
+
+      const heaveY = (slowBreath * 0.5 + wavePulse * 0.85 + p.spasmVal * 3.0) * p.heaveY;
+      const driftX = sway * 0.65;
+      const scaleY = 1 + totalPulse;
+      const scaleX = 1 - totalPulse * 0.54 + wavePulse * 0.038;
+      const skewX = sway * 0.62 + p.spasmVal * 22;
+      const wetSheen = 1.12 + wavePulse * 0.24 + Math.abs(p.spasmVal) * 2.0;
+
+      const txExpr = p.baseTx === "-50%" ? `calc(-50% + ${driftX.toFixed(1)}px)` : `${driftX.toFixed(1)}px`;
+      p.el.style.transform =
+        `translate3d(${txExpr}, ${heaveY.toFixed(1)}px, 0) rotate(${sway.toFixed(2)}deg) ` +
+        `skewX(${skewX.toFixed(2)}deg) scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`;
+      p.el.style.filter =
+        `contrast(1.10) saturate(0.98) brightness(${wetSheen.toFixed(3)}) ` +
+        `drop-shadow(0 12px 18px rgba(0, 0, 0, 0.99))`;
+    }
+
+    /* --- 3. SANG SOMBRE VISQUEUX : SUINTEMENTS, GOUTTES & COULÉES --- */
+    const bottomY = getBottomFrameY();
+
+    for (const a of anchors) {
+      const rect = a.piece.el.getBoundingClientRect();
+      if (rect.width < 8 || rect.height < 8) continue;
+
+      a.x = rect.left + rect.width * a.u;
+      a.y = rect.top + rect.height * a.v;
+
+      if (a.cooldown > 0) {
+        a.cooldown -= dt;
+        sCtx.strokeStyle = "rgba(38, 5, 5, 0.54)";
+        sCtx.lineWidth = 1.4;
+        sCtx.beginPath();
+        sCtx.moveTo(a.x, a.y - a.oozeLen * 0.45);
+        sCtx.lineTo(a.x, a.y + 2);
+        sCtx.stroke();
+        continue;
+      }
+
+      a.swell += a.swellRate * dt;
+
+      const trailGrad = sCtx.createLinearGradient(a.x, a.y - a.oozeLen, a.x, a.y + 8);
+      trailGrad.addColorStop(0, "rgba(28, 3, 3, 0)");
+      trailGrad.addColorStop(0.5, "rgba(44, 6, 6, 0.78)");
+      trailGrad.addColorStop(1, "rgba(30, 4, 4, 0.94)");
+      sCtx.strokeStyle = trailGrad;
+      sCtx.lineWidth = 1.6 + a.swell * 1.45;
+      sCtx.lineCap = "round";
+      sCtx.beginPath();
+      sCtx.moveTo(a.x, a.y - a.oozeLen);
+      sCtx.lineTo(a.x, a.y + a.swell * 6.0);
+      sCtx.stroke();
+
+      const rNow = 0.85 + a.swell * (a.maxRadius - 0.85);
+      const stretch = 1.22 + Math.pow(a.swell, 2.0) * 1.95;
+      drawBloodDrop(sCtx, a.x, a.y + a.swell * 5.8, rNow, stretch, 0.92);
+
+      if (a.swell >= 1.0) {
+        spawnFallingDrop(a.x, a.y, a.maxRadius);
+        a.swell = 0;
+        a.cooldown = 0.6 + Math.random() * 3.6;
+        a.swellRate = 0.14 + Math.random() * 0.28;
+        a.maxRadius = 2.4 + Math.random() * 2.6;
+      }
+    }
+
+    for (let i = fallingDrops.length - 1; i >= 0; i--) {
+      const drop = fallingDrops[i];
+      drop.vy += 450 * dt;
+      drop.x += drop.vx * dt;
+      drop.y += drop.vy * dt;
+
+      const stretch = Math.min(3.9, 1.42 + drop.vy / 205);
+      const tailLen = Math.min(36, drop.vy * 0.05);
+
+      const tailGrad = dCtx.createLinearGradient(drop.x, drop.y - tailLen, drop.x, drop.y);
+      tailGrad.addColorStop(0, "rgba(32, 4, 4, 0)");
+      tailGrad.addColorStop(1, `rgba(44, 6, 6, ${drop.alpha * 0.56})`);
+      dCtx.strokeStyle = tailGrad;
+      dCtx.lineWidth = Math.max(1.1, drop.r * 0.48);
+      dCtx.beginPath();
+      dCtx.moveTo(drop.x, drop.y - tailLen);
+      dCtx.lineTo(drop.x, drop.y);
+      dCtx.stroke();
+
+      drawBloodDrop(dCtx, drop.x, drop.y, drop.r, stretch, drop.alpha);
+
+      if (drop.y >= bottomY) {
+        spawnBottomImpact(drop.x, bottomY, drop.r);
+        fallingDrops.splice(i, 1);
+      }
+    }
+
+    for (let i = splashes.length - 1; i >= 0; i--) {
+      const sp = splashes[i];
+      sp.vy += 340 * dt;
+      sp.x += sp.vx * dt;
+      sp.y += sp.vy * dt;
+      sp.life -= sp.decay * dt;
+
+      if (sp.life <= 0) {
+        splashes.splice(i, 1);
+        continue;
+      }
+
+      sCtx.fillStyle = `rgba(48, 7, 6, ${sp.life * 0.85})`;
+      sCtx.beginPath();
+      sCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+      sCtx.fill();
+    }
+
+    for (let i = frameRivulets.length - 1; i >= 0; i--) {
+      const rv = frameRivulets[i];
+      if (rv.len < rv.maxLen) rv.len += rv.speed * dt;
+      rv.life -= rv.decay * dt;
+
+      if (rv.life <= 0) {
+        frameRivulets.splice(i, 1);
+        continue;
+      }
+
+      const rx = rv.xNorm * vw;
+      const ry = bottomY;
+      const a = Math.min(1, rv.life * 1.4) * 0.85;
+      const g = sCtx.createLinearGradient(rx, ry, rx, ry + rv.len);
+      g.addColorStop(0, `rgba(28, 3, 3, ${a})`);
+      g.addColorStop(0.75, `rgba(44, 6, 6, ${a})`);
+      g.addColorStop(1, `rgba(18, 2, 2, ${a})`);
+
+      sCtx.strokeStyle = g;
+      sCtx.lineWidth = rv.width;
+      sCtx.lineCap = "round";
+      sCtx.beginPath();
+      sCtx.moveTo(rx, ry);
+      sCtx.lineTo(rx, ry + rv.len);
+      sCtx.stroke();
+
+      sCtx.fillStyle = `rgba(46, 7, 6, ${a})`;
+      sCtx.beginPath();
+      sCtx.arc(rx, ry + rv.len, rv.width * 0.65, 0, Math.PI * 2);
+      sCtx.fill();
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();

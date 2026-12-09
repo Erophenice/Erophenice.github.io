@@ -1,0 +1,669 @@
+:root {
+  --bg-pure: #000000;
+
+  /* Ambre très sombre et fumé (aucun ton vif, parfaitement lisible) */
+  --amber-hi: #60421b;
+  --amber-mid: #472e0f;
+  --amber-deep: #2b1905;
+  --amber-dark: #150b02;
+  --amber-btn-hi: #66471f;
+  --amber-btn-lo: #3c250a;
+
+  /* Bande noire supérieure calibrée pour un Arlequin GRAND, noble et bien visible */
+  --frame-top: clamp(92px, 15.2vh, 146px);
+  --frame-edge: clamp(4px, 0.5vw, 10px);
+
+  /* Cadre baroque horreur ÉPAIS et richement orné (source 946px, rail 148px) */
+  --rail-depth: clamp(42px, 4.6vw, 66px);
+  --corner-size: calc(var(--rail-depth) * 1.92);
+
+  /* Arlequin assis sur la crête sculptée du cadre épais (genoux à 65.5%) -> ~50% plus grand! */
+  --hq-h: calc((var(--frame-top) + var(--rail-depth) * 0.42) * 1.56);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-pure);
+  color: var(--amber-mid);
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #341f07 #000000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: #301c06; }
+::-webkit-scrollbar-thumb:hover { background: #4d2e0c; }
+
+/* ==========================================================================
+   GRAIN / BRUIT PELLICULE ANALOGIQUE RENFORCÉ (PRÉSENT ET PROPRE)
+   ========================================================================== */
+
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 68;
+  pointer-events: none;
+  background-image: url("assets/film-grain.png");
+  background-repeat: repeat;
+  background-size: 320px 320px;
+}
+
+.film-grain--base {
+  opacity: 0.30;
+  mix-blend-mode: soft-light;
+}
+
+.film-grain--bite {
+  opacity: 0.11;
+  background-size: 210px 210px;
+  mix-blend-mode: overlay;
+}
+
+/* ==========================================================================
+   BANDEAU SUPÉRIEUR : "Erophenice — Boutique" (HAUT-GAUCHE) + LANGUES (HAUT-DROITE)
+   ========================================================================== */
+
+.top-brand {
+  position: fixed;
+  top: clamp(14px, 2.5vh, 30px);
+  left: clamp(18px, 2.6vw, 40px);
+  z-index: 75;
+  max-width: 38vw;
+}
+
+html[dir="rtl"] .top-brand {
+  left: auto;
+  right: clamp(18px, 2.6vw, 40px);
+}
+
+.site-title {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.42em;
+  font-family: "Grenze Gotisch", "IM Fell English", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.site-title__name {
+  font-size: clamp(1.55rem, 2.75vw, 2.65rem);
+  letter-spacing: 0.08em;
+  background-image: url("assets/amber-patina-text.png");
+  background-size: 260px 130px;
+  background-position: 12% 35%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: url(#ink-bleed) drop-shadow(1px 2px 0 rgba(5, 3, 1, 0.98)) drop-shadow(0 5px 14px rgba(0, 0, 0, 0.99));
+}
+
+.site-title__sep {
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  color: #3d260b;
+}
+
+.site-title__shop {
+  font-family: "IM Fell English", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.02rem, 1.55vw, 1.48rem);
+  letter-spacing: 0.08em;
+  background-image: url("assets/amber-patina-text.png");
+  background-size: 220px 110px;
+  background-position: 68% 55%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.98));
+}
+
+.lang-control {
+  position: fixed;
+  top: clamp(14px, 2.5vh, 30px);
+  right: clamp(18px, 2.6vw, 40px);
+  z-index: 75;
+}
+
+html[dir="rtl"] .lang-control {
+  right: auto;
+  left: clamp(18px, 2.6vw, 40px);
+}
+
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #060402;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #6a4618 50%),
+    linear-gradient(135deg, #6a4618 50%, transparent 50%),
+    linear-gradient(180deg, rgba(34, 20, 7, 0.25), rgba(5, 3, 2, 0.95));
+  background-position:
+    calc(100% - 13px) 50%,
+    calc(100% - 8px) 50%,
+    0 0;
+  background-size: 5px 5px, 5px 5px, 100% 100%;
+  background-repeat: no-repeat;
+  color: #604119;
+  border: 1px solid #261707;
+  padding: 5px 26px 5px 11px;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  outline: none;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.92), 0 2px 10px rgba(0, 0, 0, 0.96);
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.lang-select:hover,
+.lang-select:focus-visible {
+  border-color: #5b3b13;
+  color: #93662b;
+}
+
+.lang-select option {
+  background-color: #060403;
+  color: #7c5420;
+}
+
+/* ==========================================================================
+   SCÈNE PRINCIPALE ÉVOLUTIVE — 3 CATÉGORIES AU CŒUR DU COCON D'INTESTINS
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  z-index: 25;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding:
+    calc(var(--frame-top) + var(--rail-depth) + clamp(82px, 12.8vh, 134px))
+    calc(var(--frame-edge) + var(--rail-depth) + clamp(36px, 5vw, 88px))
+    calc(var(--frame-edge) + var(--rail-depth) + clamp(46px, 7vh, 78px));
+}
+
+.categories {
+  width: 100%;
+  max-width: 1340px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(18px, 2.8vw, 44px);
+}
+
+.category-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.category-head {
+  min-height: clamp(68px, 8.6vh, 92px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  margin-bottom: clamp(12px, 1.7vh, 20px);
+}
+
+.category-name {
+  font-family: "Grenze Gotisch", "IM Fell English", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.95rem, 3.1vw, 3.1rem);
+  letter-spacing: 0.08em;
+  text-indent: 0.08em;
+  line-height: 1.02;
+
+  background-image: url("assets/amber-patina-text.png");
+  background-size: 260px 130px;
+  background-position: 42% 45%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter:
+    url(#ink-bleed)
+    drop-shadow(1px 2px 0 rgba(5, 3, 1, 0.98))
+    drop-shadow(0 5px 16px rgba(0, 0, 0, 0.99));
+}
+
+.category-brand {
+  margin-top: 6px;
+  font-family: "IM Fell English", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.62vw, 1.6rem);
+  letter-spacing: 0.07em;
+  background-image: url("assets/amber-patina-text.png");
+  background-size: 220px 110px;
+  background-position: 75% 58%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.98));
+}
+
+.project-list {
+  width: 100%;
+  max-width: 410px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, 1vh, 11px);
+}
+
+.gothic-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: clamp(46px, 5.6vh, 58px);
+  padding: 9px 26px;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+
+  background-image: url("assets/button-plaque.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  filter:
+    brightness(0.92)
+    contrast(1.06)
+    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.98));
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s ease;
+}
+
+.gothic-btn:hover,
+.gothic-btn:focus-visible {
+  outline: none;
+  transform: translateY(-2px) scale(1.016);
+  filter:
+    brightness(1.16)
+    contrast(1.08)
+    drop-shadow(0 8px 16px rgba(56, 7, 7, 0.82));
+}
+
+.gothic-btn:active {
+  transform: translateY(1px) scale(0.992);
+}
+
+.gothic-btn__text {
+  position: relative;
+  z-index: 2;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: clamp(0.98rem, 1.24vw, 1.22rem);
+  letter-spacing: 0.04em;
+  line-height: 1.18;
+
+  background-image: url("assets/amber-patina-text.png");
+  background-size: 300px 150px;
+  background-position: 50% 42%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.98));
+}
+
+/* ==========================================================================
+   CADRE BAROQUE NON-GÉOMÉTRIQUE, DÉFORMÉ ET USÉ — PERMANENT 24H/24
+   4 longues bandes uniques (zéro répétition mécanique) + 4 coins gondolés
+   ========================================================================== */
+
+.baroque-frame {
+  position: fixed;
+  top: var(--frame-top);
+  left: var(--frame-edge);
+  right: var(--frame-edge);
+  bottom: var(--frame-edge);
+  z-index: 30;
+  pointer-events: none;
+  filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.98));
+}
+
+.frame-rail,
+.frame-corner {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.frame-rail--top {
+  top: 0;
+  left: calc(var(--corner-size) - 24px);
+  right: calc(var(--corner-size) - 24px);
+  height: var(--rail-depth);
+  background-image: url("assets/frame-rail-top.png");
+}
+
+.frame-rail--bottom {
+  bottom: 0;
+  left: calc(var(--corner-size) - 24px);
+  right: calc(var(--corner-size) - 24px);
+  height: var(--rail-depth);
+  background-image: url("assets/frame-rail-bottom.png");
+}
+
+.frame-rail--left {
+  left: 0;
+  top: calc(var(--corner-size) - 24px);
+  bottom: calc(var(--corner-size) - 24px);
+  width: var(--rail-depth);
+  background-image: url("assets/frame-rail-left.png");
+}
+
+.frame-rail--right {
+  right: 0;
+  top: calc(var(--corner-size) - 24px);
+  bottom: calc(var(--corner-size) - 24px);
+  width: var(--rail-depth);
+  background-image: url("assets/frame-rail-right.png");
+}
+
+.frame-corner {
+  width: var(--corner-size);
+  height: var(--corner-size);
+}
+
+.frame-corner--tl { top: 0; left: 0; background-image: url("assets/frame-corner-tl.png"); }
+.frame-corner--tr { top: 0; right: 0; background-image: url("assets/frame-corner-tr.png"); }
+.frame-corner--bl { bottom: 0; left: 0; background-image: url("assets/frame-corner-bl.png"); }
+.frame-corner--br { bottom: 0; right: 0; background-image: url("assets/frame-corner-br.png"); }
+
+/* ==========================================================================
+   COCON D'INTESTINS TRÈS DENSE SUR LES 4 CÔTÉS (20 PIÈCES ORGANIQUES)
+   ========================================================================== */
+
+.viscera-layer {
+  position: fixed;
+  top: var(--frame-top);
+  left: var(--frame-edge);
+  right: var(--frame-edge);
+  bottom: var(--frame-edge);
+  z-index: 40;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.viscera-piece {
+  position: absolute;
+  will-change: transform, filter;
+  filter:
+    contrast(1.10)
+    saturate(0.98)
+    brightness(1.18)
+    drop-shadow(0 12px 18px rgba(0, 0, 0, 0.99));
+}
+
+.viscera-piece img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* --- HAUT : guirlandes lourdes enchevêtrées de bout en bout (dégageant les titres en dessous) --- */
+.viscera--top-hero {
+  top: -18px;
+  left: 50%;
+  width: min(27vw, 41vh, 415px);
+  transform-origin: 50% 0%;
+}
+
+.viscera--top-left {
+  top: -12px;
+  left: clamp(11%, 16.5vw, 21%);
+  width: min(19vw, 25vh, 275px);
+  transform-origin: 50% 0%;
+}
+
+.viscera--top-right {
+  top: -12px;
+  right: clamp(11%, 16.5vw, 21%);
+  width: min(19vw, 25vh, 275px);
+  transform-origin: 50% 0%;
+}
+
+.viscera--top-far-left {
+  top: -10px;
+  left: clamp(2.5%, 5.5vw, 8%);
+  width: min(17.5vw, 23vh, 255px);
+  transform-origin: 50% 0%;
+  opacity: 0.96;
+}
+
+.viscera--top-far-right {
+  top: -10px;
+  right: clamp(2.5%, 5.5vw, 8%);
+  width: min(17.5vw, 23vh, 255px);
+  transform-origin: 50% 0%;
+  opacity: 0.96;
+}
+
+.viscera--corner-tl {
+  top: -8px;
+  left: -6px;
+  width: min(17.5vw, 30vh, 285px);
+  transform-origin: 8% 6%;
+}
+
+.viscera--corner-tr {
+  top: -8px;
+  right: -6px;
+  width: min(17.5vw, 30vh, 285px);
+  transform-origin: 92% 6%;
+}
+
+/* --- CÔTÉS GAUCHE & DROITE : triple cascade dense formant les parois du cocon --- */
+.viscera--side-left-1 {
+  top: 17%;
+  left: -4px;
+  width: min(8.6vw, 17vh, 142px);
+  transform-origin: 0% 8%;
+}
+
+.viscera--side-right-1 {
+  top: 16%;
+  right: -4px;
+  width: min(8.6vw, 17vh, 142px);
+  transform-origin: 100% 8%;
+}
+
+.viscera--side-left-2 {
+  top: 41%;
+  left: -4px;
+  width: min(8.2vw, 16vh, 134px);
+  transform-origin: 0% 8%;
+}
+
+.viscera--side-right-2 {
+  top: 40%;
+  right: -4px;
+  width: min(8.2vw, 16vh, 134px);
+  transform-origin: 100% 8%;
+}
+
+.viscera--side-left-3 {
+  top: 63%;
+  left: -4px;
+  width: min(8vw, 15.5vh, 130px);
+  transform-origin: 0% 8%;
+}
+
+.viscera--side-right-3 {
+  top: 62%;
+  right: -4px;
+  width: min(8vw, 15.5vh, 130px);
+  transform-origin: 100% 8%;
+}
+
+/* --- BAS : lit / cocon continu d'intestins enroulés tout le long de la bordure basse --- */
+.viscera--nest-center {
+  bottom: -6px;
+  left: 50%;
+  width: min(34vw, 52vh, 520px);
+  transform-origin: 50% 100%;
+}
+
+.viscera--nest-mid-left {
+  bottom: -8px;
+  left: clamp(14%, 19vw, 24%);
+  width: min(26vw, 40vh, 390px);
+  transform-origin: 50% 100%;
+  opacity: 0.94;
+}
+
+.viscera--nest-mid-right {
+  bottom: -8px;
+  right: clamp(14%, 19vw, 24%);
+  width: min(26vw, 40vh, 390px);
+  transform-origin: 50% 100%;
+  opacity: 0.94;
+}
+
+.viscera--nest-bl {
+  bottom: -6px;
+  left: clamp(2%, 4vw, 6%);
+  width: min(19vw, 31vh, 290px);
+  transform-origin: 20% 100%;
+}
+
+.viscera--nest-br {
+  bottom: -6px;
+  right: clamp(2%, 4vw, 6%);
+  width: min(19vw, 31vh, 290px);
+  transform-origin: 80% 100%;
+}
+
+.viscera--bottom-left {
+  bottom: -4px;
+  left: -6px;
+  width: min(12.5vw, 22vh, 198px);
+  transform-origin: 10% 85%;
+  opacity: 0.95;
+}
+
+.viscera--bottom-right {
+  bottom: -4px;
+  right: -6px;
+  width: min(12.5vw, 22vh, 198px);
+  transform-origin: 90% 85%;
+  opacity: 0.95;
+}
+
+/* ==========================================================================
+   UNIQUE ARLEQUIN ASSIS EN HAUT AU BORD DU CADRE
+   ========================================================================== */
+
+.hq-part {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.harlequin-rig {
+  position: fixed;
+  top: 2px;
+  left: 50%;
+  width: calc(var(--hq-h) * 0.6125);
+  height: var(--hq-h);
+  transform: translateX(-50%);
+  z-index: 54;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.98));
+}
+
+.hq-head { transform-origin: 50% 26%; z-index: 4; }
+.hq-body { transform-origin: 50% 65%; z-index: 3; }
+.hq-leg-left { transform-origin: 35% 65.5%; z-index: 2; }
+.hq-leg-right { transform-origin: 65% 65.5%; z-index: 2; }
+
+/* ==========================================================================
+   COUCHES CANVAS SANG SOMBRE VISQUEUX
+   ========================================================================== */
+
+.blood-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.blood-layer--drops { z-index: 16; }
+.blood-layer--surface { z-index: 58; }
+
+/* ==========================================================================
+   ADAPTATION PORTABLES COURTS (1366x640) & MOBILES
+   ========================================================================== */
+
+@media (max-height: 740px) and (min-width: 960px) {
+  :root {
+    --frame-top: clamp(78px, 13vh, 96px);
+    --rail-depth: clamp(34px, 3.6vw, 46px);
+    --hq-h: calc((var(--frame-top) + var(--rail-depth) * 0.44) * 1.56);
+  }
+
+  .stage {
+    padding-top: calc(var(--frame-top) + var(--rail-depth) + 64px);
+    padding-bottom: calc(var(--frame-edge) + var(--rail-depth) + 46px);
+  }
+
+  .category-head { min-height: 54px; margin-bottom: 8px; }
+  .category-name { font-size: clamp(1.7rem, 2.55vw, 2.3rem); }
+  .category-brand { font-size: clamp(1.05rem, 1.35vw, 1.28rem); margin-top: 3px; }
+  .project-list { gap: 5px; }
+  .gothic-btn { min-height: 39px; padding: 5px 18px; }
+  .gothic-btn__text { font-size: clamp(0.88rem, 1.08vw, 1.04rem); }
+}
+
+@media (max-width: 960px) {
+  .categories {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 420px;
+  }
+
+  .category-head { min-height: auto; margin-bottom: 10px; }
+
+  .viscera--top-far-left,
+  .viscera--top-far-right,
+  .viscera--nest-mid-left,
+  .viscera--nest-mid-right {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  :root { --frame-top: 84px; }
+  .top-brand { top: 10px; left: 12px; max-width: 44vw; }
+  .site-title__name { font-size: 1.05rem; }
+  .site-title__shop { font-size: 0.85rem; }
+  .lang-control { top: 10px; right: 12px; }
+  .viscera--top-left, .viscera--top-right { display: none; }
+}
