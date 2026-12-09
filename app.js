@@ -77,12 +77,33 @@
 
   let vw = window.innerWidth;
   let vh = window.innerHeight;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = Math.min(window.devicePixelRatio || 1, vw < 700 ? 1 : 1.25);
+  let cachedBottomY = vh - 36;
+  let pieces = [];
+
+  function cacheLayoutMetrics() {
+    if (bottomRailEl) {
+      const br = bottomRailEl.getBoundingClientRect();
+      cachedBottomY = br.height > 4 ? br.top + br.height * 0.22 : vh - 36;
+    } else {
+      cachedBottomY = vh - 36;
+    }
+    for (const p of pieces) {
+        const prev = p.el.style.transform;
+        p.el.style.transform = p.baseTx === "-50%" ? "translate3d(-50%, 0, 0)" : "none";
+        const r = p.el.getBoundingClientRect();
+        p.baseLeft = r.left;
+        p.baseTop = r.top;
+        p.baseW = r.width;
+        p.baseH = r.height;
+      p.el.style.transform = prev;
+    }
+  }
 
   function resize() {
     vw = window.innerWidth;
     vh = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, vw < 700 ? 1 : 1.25);
 
     for (const c of [dropsCanvas, surfaceCanvas]) {
       c.width = Math.round(vw * dpr);
@@ -92,6 +113,7 @@
     }
     dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cacheLayoutMetrics();
   }
 
   resize();
@@ -189,7 +211,7 @@
     { key: "side-left-1", ring: 0.96, baseTx: "0px", swayAmp: 8.5, heaveY: 7.0, f1: 0.74, f2: 1.24, pAmp: 0.128, dripPoints: [[0.24, 0.94], [0.56, 0.76]] },
   ];
 
-  const pieces = visceraConfig
+  pieces = visceraConfig
     .map((cfg, idx) => {
       const el = document.querySelector(`[data-viscera="${cfg.key}"]`);
       return el
@@ -199,10 +221,20 @@
             phase: idx * 1.6180339887, // nombre d'or -> déphasage non répétitif!
             spasmVal: 0,
             spasmVel: 0,
+            baseLeft: 0,
+            baseTop: 0,
+            baseW: 0,
+            baseH: 0,
+            curDx: 0,
+            curDy: 0,
           }
         : null;
     })
     .filter(Boolean);
+
+  cacheLayoutMetrics();
+  window.addEventListener("load", cacheLayoutMetrics);
+  setTimeout(cacheLayoutMetrics, 250);
 
   /* =========================================================================
      5. MOTEUR GORE DE SANG SOMBRE (SUINTEMENTS, SALVES APRÈS CONTRACTION, COULÉES)
@@ -373,6 +405,224 @@
 
   initSiteStats();
 
+  /* =========================================================================
+     5C. FICHE PRODUIT GOTHIQUE (IMAGES WEBP, DESCRIPTION 35 LANGUES, CLÉ UNIQUE)
+     ========================================================================= */
+  const modalEl = document.getElementById("product-modal");
+  const pmBackdrop = document.getElementById("pm-backdrop");
+  const pmClose = document.getElementById("pm-close");
+  const pmTitle = document.getElementById("pm-title");
+  const pmBrand = document.getElementById("pm-brand");
+  const pmMainImg = document.getElementById("pm-main-img");
+  const pmThumbs = document.getElementById("pm-thumbs");
+  const pmPriceOrig = document.getElementById("pm-price-orig");
+  const pmPricePromo = document.getElementById("pm-price-promo");
+  const pmBuyBtn = document.getElementById("pm-buy-btn");
+  const pmBuyText = document.getElementById("pm-buy-text");
+  const pmItchBtn = document.getElementById("pm-itch-btn");
+  const pmSteamBtn = document.getElementById("pm-steam-btn");
+  const pmDesc = document.getElementById("pm-desc");
+  const pmClaimForm = document.getElementById("pm-claim-form");
+  const pmClaimOrder = document.getElementById("pm-claim-order");
+  const pmClaimEmail = document.getElementById("pm-claim-email");
+  const pmClaimResult = document.getElementById("pm-claim-result");
+
+  let projectsMetaCache = null;
+  let stockCache = {};
+  const descLangCache = {};
+  let activeProjectId = null;
+
+  async function ensureProjectsMeta() {
+    if (projectsMetaCache) return projectsMetaCache;
+    try {
+      const res = await fetch("data/projects.json");
+      if (res.ok) projectsMetaCache = await res.json();
+    } catch (_) {}
+    return projectsMetaCache || {};
+  }
+
+  async function refreshStock() {
+    try {
+      const res = await fetch(`${STATS_API}/stock`, { mode: "cors" });
+      if (res.ok) {
+        const data = await res.json();
+        stockCache = data.stock || {};
+      }
+    } catch (_) {}
+  }
+
+  async function loadDescForLang(lang) {
+    if (descLangCache[lang]) return descLangCache[lang];
+    for (const candidate of [lang, "en"]) {
+      if (descLangCache[candidate]) return descLangCache[candidate];
+      try {
+        const res = await fetch(`data/catalog/${candidate}.json`);
+        if (res.ok) {
+          const d = await res.json();
+          descLangCache[candidate] = d;
+          return d;
+        }
+      } catch (_) {}
+    }
+    return {};
+  }
+
+  function syncModalPlaceholders() {
+    const code = document.documentElement.lang || "fr";
+    const dict = I18N[code] || I18N.fr || {};
+    if (pmClaimOrder && dict.claimOrderPh) pmClaimOrder.placeholder = dict.claimOrderPh;
+    if (pmClaimEmail && dict.claimEmailPh) pmClaimEmail.placeholder = dict.claimEmailPh;
+  }
+
+  async function openProjectModal(projectId, buttonLabel) {
+    if (!modalEl) return;
+    activeProjectId = projectId;
+    const metaAll = await ensureProjectsMeta();
+    const proj = metaAll[projectId];
+    if (!proj) return;
+
+    const code = document.documentElement.lang || "fr";
+    const dict = I18N[code] || I18N.fr || {};
+
+    pmTitle.textContent = buttonLabel || proj.id;
+    pmBrand.textContent = proj.brand || "";
+    pmBrand.hidden = !proj.brand;
+
+    // Gallery (lazy WebP)
+    const imgs = proj.images || [];
+    pmMainImg.src = imgs[0] || "";
+    pmMainImg.alt = buttonLabel || proj.id;
+    pmThumbs.innerHTML = "";
+    if (imgs.length > 1) {
+      imgs.forEach((src, i) => {
+        const th = document.createElement("img");
+        th.src = src;
+        th.alt = "";
+        th.loading = "lazy";
+        th.decoding = "async";
+        th.className = "pm-thumb" + (i === 0 ? " is-active" : "");
+        th.addEventListener("click", () => {
+          pmMainImg.src = src;
+          pmThumbs.querySelectorAll(".pm-thumb").forEach((x) => x.classList.remove("is-active"));
+          th.classList.add("is-active");
+        });
+        pmThumbs.appendChild(th);
+      });
+    }
+
+    // Pricing (-20% permanent)
+    pmPriceOrig.textContent = `$${proj.origUsd.toFixed(2)} USD`;
+    pmPricePromo.textContent = `$${proj.promoUsd.toFixed(2)} USD`;
+
+    // Direct buy button (enabled automatically once Gumroad URL & key stock are ready in Cloudflare D1)
+    const liveStock = stockCache[projectId] || {};
+    const gumroadUrl = liveStock.gumroadUrl || proj.gumroadUrl || "";
+    const availableKeys = Number(liveStock.available || 0);
+    if (gumroadUrl && availableKeys > 0) {
+      pmBuyBtn.href = gumroadUrl;
+      pmBuyBtn.classList.remove("is-disabled");
+      pmBuyText.textContent = dict.buyDirect || "Acheter ici (-20%)";
+    } else {
+      pmBuyBtn.href = "#";
+      pmBuyBtn.classList.add("is-disabled");
+      pmBuyText.textContent = dict.directSoon || "Achat direct -20% bientôt activé";
+    }
+
+    pmItchBtn.href = proj.itchUrl;
+    if (proj.steamUrl) {
+      pmSteamBtn.href = proj.steamUrl;
+      pmSteamBtn.hidden = false;
+    } else {
+      pmSteamBtn.hidden = true;
+    }
+
+    syncModalPlaceholders();
+    if (pmClaimResult) {
+      pmClaimResult.hidden = true;
+      pmClaimResult.textContent = "";
+    }
+
+    pmDesc.textContent = "...";
+    modalEl.hidden = false;
+
+    const descs = await loadDescForLang(code);
+    if (activeProjectId === projectId) {
+      pmDesc.textContent = descs[projectId] || "";
+    }
+  }
+
+  function closeProjectModal() {
+    if (!modalEl) return;
+    modalEl.hidden = true;
+    activeProjectId = null;
+  }
+
+  if (pmClose) pmClose.addEventListener("click", closeProjectModal);
+  if (pmBackdrop) pmBackdrop.addEventListener("click", closeProjectModal);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modalEl && !modalEl.hidden) closeProjectModal();
+  });
+
+  document.querySelectorAll(".gothic-btn[data-project]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const pid = btn.getAttribute("data-project");
+      const label = btn.textContent.trim();
+      openProjectModal(pid, label);
+    });
+  });
+
+  // Update open modal description live when switching language
+  if (langSelect) {
+    langSelect.addEventListener("change", async () => {
+      syncModalPlaceholders();
+      if (activeProjectId && modalEl && !modalEl.hidden) {
+        const code = document.documentElement.lang || "fr";
+        const descs = await loadDescForLang(code);
+        pmDesc.textContent = descs[activeProjectId] || "";
+      }
+    });
+  }
+
+  if (pmClaimForm) {
+    pmClaimForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const saleId = (pmClaimOrder?.value || "").trim();
+      const email = (pmClaimEmail?.value || "").trim();
+      if (!saleId || !email) return;
+
+      const code = document.documentElement.lang || "fr";
+      const dict = I18N[code] || I18N.fr || {};
+      pmClaimResult.hidden = false;
+      pmClaimResult.textContent = "...";
+
+      try {
+        const res = await fetch(`${STATS_API}/order/claim`, {
+          method: "POST",
+          mode: "cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ saleId, email }),
+        });
+        if (!res.ok) {
+          pmClaimResult.textContent = dict.claimNotFound || "Commande introuvable.";
+          return;
+        }
+        const data = await res.json();
+        pmClaimResult.innerHTML = "";
+        const link = document.createElement("a");
+        link.href = data.keyUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = data.keyUrl;
+        pmClaimResult.appendChild(link);
+      } catch (_) {
+        pmClaimResult.textContent = dict.claimNotFound || "Commande introuvable.";
+      }
+    });
+  }
+
+  refreshStock();
+
   function getBottomFrameY() {
     if (bottomRailEl) {
       const r = bottomRailEl.getBoundingClientRect();
@@ -489,6 +739,11 @@
   let waveFlipTimer = 26.0;
 
   function frame(now) {
+    if (document.hidden) {
+      lastTime = now;
+      requestAnimationFrame(frame);
+      return;
+    }
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
     const t = now / 1000;
@@ -496,15 +751,19 @@
     dCtx.clearRect(0, 0, vw, vh);
     sCtx.clearRect(0, 0, vw, vh);
 
-    // Grain analogique sombre vivant (~9 ips, naturel et discret)
+    // Grain analogique sombre vivant (~9 ips, 100% GPU via transform)
     grainTick += dt;
     if (grainTick > 0.11) {
       grainTick = 0;
       if (filmGrainEl) {
-        filmGrainEl.style.backgroundPosition = `${Math.floor(Math.random() * 256)}px ${Math.floor(Math.random() * 256)}px`;
+        const gx = Math.floor(Math.random() * 120) - 60;
+        const gy = Math.floor(Math.random() * 120) - 60;
+        filmGrainEl.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
       }
       if (filmGrainBiteEl) {
-        filmGrainBiteEl.style.backgroundPosition = `${Math.floor(Math.random() * 180)}px ${Math.floor(Math.random() * 180)}px`;
+        const bx = Math.floor(Math.random() * 96) - 48;
+        const by = Math.floor(Math.random() * 96) - 48;
+        filmGrainBiteEl.style.transform = `translate3d(${bx}px, ${by}px, 0)`;
       }
     }
 
@@ -577,13 +836,14 @@
       randomSpasmTimer = 2.4 + Math.random() * 3.2;
       const chosen = pieces[Math.floor(Math.random() * pieces.length)];
       chosen.spasmVel = 0.58;
-      if (chosen.dripPoints.length > 0) {
-        const rect = chosen.el.getBoundingClientRect();
-        if (rect.width > 8) {
-          for (let k = 0; k < 2; k++) {
-            const [u, v] = chosen.dripPoints[Math.floor(Math.random() * chosen.dripPoints.length)];
-            spawnFallingDrop(rect.left + rect.width * u, rect.top + rect.height * v, 2.7 + Math.random() * 2.1);
-          }
+      if (chosen.dripPoints.length > 0 && chosen.baseW > 8) {
+        for (let k = 0; k < 2; k++) {
+          const [u, v] = chosen.dripPoints[Math.floor(Math.random() * chosen.dripPoints.length)];
+          spawnFallingDrop(
+            chosen.baseLeft + chosen.baseW * u + chosen.curDx,
+            chosen.baseTop + chosen.baseH * v + chosen.curDy,
+            2.7 + Math.random() * 2.1
+          );
         }
       }
     }
@@ -615,26 +875,25 @@
       const scaleY = 1 + totalPulse;
       const scaleX = 1 - totalPulse * 0.54 + wavePulse * 0.038;
       const skewX = sway * 0.62 + p.spasmVal * 22;
-      const wetSheen = 1.12 + wavePulse * 0.24 + Math.abs(p.spasmVal) * 2.0;
+
+      p.curDx = driftX;
+      p.curDy = heaveY;
 
       const txExpr = p.baseTx === "-50%" ? `calc(-50% + ${driftX.toFixed(1)}px)` : `${driftX.toFixed(1)}px`;
       p.el.style.transform =
         `translate3d(${txExpr}, ${heaveY.toFixed(1)}px, 0) rotate(${sway.toFixed(2)}deg) ` +
         `skewX(${skewX.toFixed(2)}deg) scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`;
-      p.el.style.filter =
-        `contrast(1.10) saturate(0.98) brightness(${wetSheen.toFixed(3)}) ` +
-        `drop-shadow(0 12px 18px rgba(0, 0, 0, 0.99))`;
     }
 
     /* --- 3. SANG SOMBRE VISQUEUX : SUINTEMENTS, GOUTTES & COULÉES --- */
-    const bottomY = getBottomFrameY();
+    const bottomY = cachedBottomY;
 
     for (const a of anchors) {
-      const rect = a.piece.el.getBoundingClientRect();
-      if (rect.width < 8 || rect.height < 8) continue;
+      const p = a.piece;
+      if (p.baseW < 8 || p.baseH < 8) continue;
 
-      a.x = rect.left + rect.width * a.u;
-      a.y = rect.top + rect.height * a.v;
+      a.x = p.baseLeft + p.baseW * a.u + p.curDx;
+      a.y = p.baseTop + p.baseH * a.v + p.curDy;
 
       if (a.cooldown > 0) {
         a.cooldown -= dt;

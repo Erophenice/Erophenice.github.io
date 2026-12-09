@@ -1,0 +1,134 @@
+{
+  "pTraduction": {
+    "id": "pTraduction",
+    "category": "plugin",
+    "brand": "Ritournelle & Sottine",
+    "itchUrl": "https://erophenice.itch.io/traduction-auto-rpgmarker-mv",
+    "steamUrl": "",
+    "gumroadUrl": "",
+    "origUsd": 8.99,
+    "promoUsd": 7.19,
+    "discountPct": 20,
+    "images": [
+      "assets/projects/pTraduction-0.webp"
+    ]
+  },
+  "pChess": {
+    "id": "pChess",
+    "category": "plugin",
+    "brand": "Ritournelle & Sottine",
+    "itchUrl": "https://erophenice.itch.io/plugin-chess",
+    "steamUrl": "",
+    "gumroadUrl": "",
+    "origUsd": 5.99,
+    "promoUsd": 4.79,
+    "discountPct": 20,
+    "images": [
+      "assets/projects/pChess-0.webp"
+    ]
+  },
+  "pUpscaler": {
+    "id": "pUpscaler",
+    "category": "plugin",
+    "brand": "Ritournelle & Sottine",
+    "itchUrl": "https://erophenice.itch.io/ritournelle-sottine-advanced-pixel-graphics-upscaler-animator",
+    "steamUrl": "",
+    "gumroadUrl": "",
+    "origUsd": 5.99,
+    "promoUsd": 4.79,
+    "discountPct": 20,
+    "images": [
+      "assets/projects/pUpscaler-0.webp"
+    ]
+  },
+  "pLockpicking": {
+    "id": "pLockpicking",
+    "category": "plugin",
+    "brand": "Ritournelle & Sottine",
+    "itchUrl": "https://erophenice.itch.io/ritournelle-sottine-lockpicking-mv-plugin",
+    "steamUrl": "",
+    "gumroadUrl": "",
+    "origUsd": 5.99,
+    "promoUsd": 4.79,
+    "discountPct": 20,
+    "images": [
+      "assets/projects/pLockpicking-0.webp"
+    ]
+  },
+  "pPiano": {
+    "id": "pPiano",
+    "category": "plugin",
+    "brand": "Ritournelle & Sottine",
+    "itchUrl": "https://erophenice.itch.io/ritournelle-sottine-plugin-piano-violin-mv",
+    "steamUrl": "",
+    "gumroadUrl": "",
+    "origUsd": 5.99,
+    "promoUsd": 4.79,
+    "discountPct": 20,
+    "images": [
+      "assets/projects/pPiano-0.webp"
+    ]
+  },
+  "pSolitaire": {
+    "id": "pSolitaire",
+    "category": "plugin",
+    "brand": "Ritournelle & Sottine",
+    "itchUrl": "https://erophenice.itch.io/plugin-solitaire",
+    "steamUrl": "",
+    "gumroadUrl": "",
+    "origUsd": 3.99,
+    "promoUsd": 3.19,
+    "discountPct": 20,
+    "images": [
+      "assets/projects/pSolitaire-0.webp"
+    ]
+  },
+  "pMinimap": {
+    "id": "pMinimap",
+    "category": "plugin",
+    "brand": "Ritournelle & Sottine",
+    "itchUrl": "https://erophenice.itch.io/ritournelle-sottine-procedural-minimap",
+    "steamUrl": "",
+    "gumroadUrl": "",
+    "origUsd": 8.99,
+    "promoUsd": 7.19,
+    "discountPct": 20,
+    "images": [
+      "assets/projects/pMinimap-0.webp"
+    ]
+  },
+  "desoriente": {
+    "id": "desoriente",
+    "category": "jeux",
+    "brand": "",
+    "itchUrl": "https://erophenice.itch.io/dsorient",
+    "steamUrl": "https://store.steampowered.com/app/4898840/D%C3%A9sorient%C3%A9/?beta=0",
+    "gumroadUrl": "",
+    "origUsd": 3.99,
+    "promoUsd": 3.19,
+    "discountPct": 20,
+    "images": [
+      "assets/projects/desoriente-0.webp",
+      "assets/projects/desoriente-1.webp",
+      "assets/projects/desoriente-2.webp",
+      "assets/projects/desoriente-3.webp"
+    ]
+  },
+  "eltaros": {
+    "id": "eltaros",
+    "category": "logiciel",
+    "brand": "Eltaros",
+    "itchUrl": "https://erophenice.itch.io/eltaros-generator-software-pixel-art-2d",
+    "steamUrl": "https://store.steampowered.com/app/5596390/Eltaros/?beta=0",
+    "gumroadUrl": "",
+    "origUsd": 24.99,
+    "promoUsd": 19.99,
+    "discountPct": 20,
+    "images": [
+      "assets/projects/eltaros-0.webp",
+      "assets/projects/eltaros-1.webp",
+      "assets/projects/eltaros-2.webp",
+      "assets/projects/eltaros-3.webp"
+    ]
+  }
+}

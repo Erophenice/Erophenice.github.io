@@ -53,12 +53,13 @@ body {
 
 .film-grain {
   position: fixed;
-  inset: 0;
+  inset: -140px;
   z-index: 68;
   pointer-events: none;
   background-image: url("assets/film-grain.webp");
   background-repeat: repeat;
   background-size: 320px 320px;
+  will-change: transform;
 }
 
 .film-grain--base {
@@ -528,11 +529,12 @@ html[dir="rtl"] .lang-control {
 
 .viscera-piece {
   position: absolute;
-  will-change: transform, filter;
+  will-change: transform;
+  contain: layout style;
   filter:
     contrast(1.10)
     saturate(0.98)
-    brightness(1.18)
+    brightness(1.16)
     drop-shadow(0 12px 18px rgba(0, 0, 0, 0.99));
 }
 
@@ -1012,4 +1014,312 @@ html[dir="rtl"] .lang-control {
     width: 29vw;
     max-width: 125px;
   }
+}
+
+/* ==========================================================================
+   FICHE PRODUIT GOTHIQUE SOMBRE (IMAGES, DESCRIPTION 35 LANGUES, PROMO -20%)
+   ========================================================================== */
+
+.product-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 34px);
+}
+
+.product-modal[hidden] {
+  display: none;
+}
+
+.pm-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(3px);
+}
+
+.pm-dialog {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 100%);
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at top, #120904 0%, #050302 68%, #000000 100%);
+  border: 2px solid #482c0e;
+  box-shadow:
+    inset 0 0 0 1px rgba(126, 82, 31, 0.25),
+    inset 0 0 38px rgba(42, 6, 5, 0.45),
+    0 22px 60px rgba(0, 0, 0, 0.99);
+  color: #9e753b;
+  overflow: hidden;
+}
+
+.pm-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #3c240a;
+  background: #090503;
+  color: #9b6f33;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.pm-close:hover {
+  border-color: #7d1d18;
+  color: #c7934b;
+}
+
+.pm-header {
+  padding: 18px 52px 12px 22px;
+  border-bottom: 1px solid #2b1907;
+  background: linear-gradient(180deg, rgba(28, 15, 5, 0.55), rgba(6, 3, 2, 0.2));
+}
+
+.pm-title {
+  font-family: "Grenze Gotisch", "IM Fell English", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  letter-spacing: 0.05em;
+  color: #a67837;
+  text-shadow: 0 2px 10px #000;
+}
+
+.pm-brand {
+  margin-top: 2px;
+  font-family: "IM Fell English", Georgia, serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  color: #7d5724;
+}
+
+.pm-body {
+  padding: 16px 22px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #3d2409 #050302;
+}
+
+.pm-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pm-main-img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  background: #000;
+  border: 1px solid #331e08;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.95);
+}
+
+.pm-thumbs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pm-thumb {
+  width: 78px;
+  height: 46px;
+  object-fit: cover;
+  border: 1px solid #2f1b07;
+  opacity: 0.65;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.pm-thumb.is-active,
+.pm-thumb:hover {
+  opacity: 1;
+  border-color: #8f5f24;
+}
+
+.pm-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, rgba(36, 9, 8, 0.35), rgba(8, 4, 2, 0.9));
+  border: 1px solid #442110;
+}
+
+.pm-badge {
+  align-self: flex-start;
+  padding: 2px 8px;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  background: #3d0b0a;
+  border: 1px solid #6e1a17;
+  color: #c28e48;
+}
+
+.pm-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.pm-price-orig {
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 1rem;
+  color: #6b4b22;
+  text-decoration: line-through;
+}
+
+.pm-price-promo {
+  font-family: "Grenze Gotisch", "IM Fell English", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #b8843c;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+.pm-key-note {
+  font-family: "IM Fell English", Georgia, serif;
+  font-style: italic;
+  font-size: 0.84rem;
+  color: #7c5827;
+}
+
+.pm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pm-btn {
+  flex: 1 1 180px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  text-decoration: none;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: 1px solid #4a2d0e;
+  color: #b17e39;
+  background: linear-gradient(180deg, #1b1006, #090502);
+  transition: transform 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+}
+
+.pm-btn--buy {
+  border-color: #701d18;
+  background: linear-gradient(180deg, #3b0d0b, #150404);
+  color: #c99449;
+}
+
+.pm-btn--buy.is-disabled {
+  opacity: 0.62;
+  cursor: default;
+  pointer-events: none;
+}
+
+.pm-btn:hover {
+  transform: translateY(-1px);
+  border-color: #8f5f24;
+  filter: brightness(1.14);
+}
+
+.pm-claim {
+  border: 1px solid #2b1907;
+  background: rgba(8, 5, 3, 0.85);
+  padding: 8px 12px;
+}
+
+.pm-claim__summary {
+  cursor: pointer;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 0.88rem;
+  color: #845d28;
+}
+
+.pm-claim__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pm-input {
+  flex: 1 1 170px;
+  padding: 7px 10px;
+  background: #040201;
+  border: 1px solid #382109;
+  color: #b4833e;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.pm-input:focus {
+  border-color: #784d1b;
+}
+
+.pm-btn--claim {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  font-size: 0.86rem;
+}
+
+.pm-claim__result {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid #4b1815;
+  background: rgba(34, 7, 6, 0.65);
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 0.88rem;
+  color: #c59148;
+  word-break: break-all;
+}
+
+.pm-claim__result a {
+  color: #d6a256;
+  text-decoration: underline;
+}
+
+.pm-desc-section {
+  border-top: 1px solid #281706;
+  padding-top: 12px;
+}
+
+.pm-desc-heading {
+  font-family: "Grenze Gotisch", "IM Fell English", Georgia, serif;
+  font-size: 1.15rem;
+  color: #8d632a;
+  margin-bottom: 8px;
+}
+
+.pm-desc {
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: #936d37;
+  white-space: pre-line;
+}
+
+@media (max-width: 640px) {
+  .pm-dialog { max-height: 92dvh; }
+  .pm-header { padding: 14px 44px 10px 14px; }
+  .pm-body { padding: 12px 14px 18px; }
+  .pm-main-img { max-height: 210px; }
 }
