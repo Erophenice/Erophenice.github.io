@@ -78,30 +78,35 @@ body {
 
 .top-brand {
   position: fixed;
-  top: clamp(14px, 2.5vh, 30px);
-  left: clamp(18px, 2.6vw, 40px);
+  top: clamp(10px, 1.8vh, 22px);
+  left: clamp(18px, 2.5vw, 38px);
   z-index: 75;
-  max-width: 38vw;
+  max-width: 41vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 }
 
 html[dir="rtl"] .top-brand {
   left: auto;
-  right: clamp(18px, 2.6vw, 40px);
+  right: clamp(18px, 2.5vw, 38px);
+  align-items: flex-end;
 }
 
 .site-title {
   display: inline-flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.42em;
+  gap: 0.36em;
   font-family: "Grenze Gotisch", "IM Fell English", Georgia, serif;
   font-weight: 600;
-  line-height: 1.05;
+  line-height: 1.0;
 }
 
 .site-title__name {
-  font-size: clamp(1.55rem, 2.75vw, 2.65rem);
-  letter-spacing: 0.08em;
+  font-size: clamp(2.05rem, 3.5vw, 3.3rem);
+  letter-spacing: 0.07em;
   background-image: url("assets/amber-patina-text.webp");
   background-size: 260px 130px;
   background-position: 12% 35%;
@@ -112,15 +117,15 @@ html[dir="rtl"] .top-brand {
 }
 
 .site-title__sep {
-  font-size: clamp(1rem, 1.6vw, 1.5rem);
-  color: #4f3311;
+  font-size: clamp(1.2rem, 1.9vw, 1.8rem);
+  color: #543713;
 }
 
 .site-title__shop {
   font-family: "IM Fell English", Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.02rem, 1.55vw, 1.48rem);
+  font-size: clamp(1.28rem, 1.92vw, 1.84rem);
   letter-spacing: 0.08em;
   background-image: url("assets/amber-patina-text.webp");
   background-size: 220px 110px;
@@ -129,6 +134,90 @@ html[dir="rtl"] .top-brand {
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.98));
+}
+
+/* Compteur de visites & bouton Like gothique sombre */
+.site-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: linear-gradient(180deg, rgba(24, 14, 5, 0.72), rgba(7, 4, 2, 0.94));
+  border: 1px solid #35210a;
+  color: #825b27;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: clamp(0.78rem, 0.98vw, 0.92rem);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.92), 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+.stat-count {
+  font-variant-numeric: tabular-nums;
+  color: #9b6e32;
+}
+
+.stat-label {
+  opacity: 0.88;
+}
+
+.stat-icon {
+  width: 15px;
+  height: 12px;
+  flex-shrink: 0;
+  color: #7b5422;
+}
+
+.stat-pill--like {
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.stat-icon--heart {
+  width: 13px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  transition: fill 0.25s ease, stroke 0.25s ease, transform 0.25s ease;
+}
+
+.stat-pill--like:hover:not(.is-liked),
+.stat-pill--like:focus-visible {
+  border-color: #6b2019;
+  color: #a67638;
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 12px rgba(48, 7, 6, 0.55), 0 3px 10px rgba(56, 7, 7, 0.65);
+}
+
+.stat-pill--like:hover:not(.is-liked) .stat-icon--heart {
+  stroke: #8f221e;
+  transform: scale(1.12);
+}
+
+.stat-pill--like.is-liked {
+  cursor: default;
+  border-color: #5b1815;
+  background: linear-gradient(180deg, rgba(46, 9, 8, 0.72), rgba(14, 3, 3, 0.96));
+  color: #9e6c32;
+  box-shadow: inset 0 0 12px rgba(68, 10, 9, 0.58), 0 2px 10px rgba(48, 6, 6, 0.6);
+}
+
+.stat-pill--like.is-liked .stat-icon--heart {
+  fill: #7d1815;
+  stroke: #9e2722;
+}
+
+.stat-pill--like.is-liked .stat-count {
+  color: #b48241;
 }
 
 .lang-control {
@@ -655,10 +744,15 @@ html[dir="rtl"] .lang-control {
 
 @media (max-height: 740px) and (min-width: 960px) {
   :root {
-    --frame-top: clamp(78px, 13vh, 96px);
+    --frame-top: clamp(86px, 14vh, 106px);
     --rail-depth: clamp(34px, 3.6vw, 46px);
-    --hq-h: calc((var(--frame-top) + var(--rail-depth) * 0.44) * 1.56);
+    --hq-h: calc((var(--frame-top) + var(--rail-depth) * 0.44) * 1.52);
   }
+
+  .top-brand { top: 8px; gap: 4px; }
+  .site-title__name { font-size: clamp(1.85rem, 2.9vw, 2.45rem); }
+  .site-title__shop { font-size: clamp(1.12rem, 1.55vw, 1.42rem); }
+  .stat-pill { padding: 3px 8px; font-size: 0.78rem; }
 
   .stage {
     padding-top: 80px;
@@ -715,17 +809,18 @@ html[dir="rtl"] .lang-control {
 
 @media (max-width: 640px) {
   :root {
-    --frame-top: clamp(72px, 10.5dvh, 88px);
+    --frame-top: clamp(84px, 12.2dvh, 98px);
     --frame-edge: 3px;
     --rail-depth: clamp(22px, 6.2vw, 28px);
     --corner-size: calc(var(--rail-depth) * 1.9);
-    --hq-h: calc((var(--frame-top) + var(--rail-depth) * 0.45) * 1.54);
+    --hq-h: calc((var(--frame-top) + var(--rail-depth) * 0.44) * 1.5);
   }
 
   .top-brand {
-    top: 8px;
+    top: 6px;
     left: 10px;
-    max-width: 34vw;
+    max-width: 37vw;
+    gap: 4px;
   }
 
   html[dir="rtl"] .top-brand {
@@ -736,7 +831,7 @@ html[dir="rtl"] .lang-control {
   .site-title {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1px;
+    gap: 0px;
   }
 
   html[dir="rtl"] .site-title {
@@ -744,8 +839,8 @@ html[dir="rtl"] .lang-control {
   }
 
   .site-title__name {
-    font-size: clamp(1.05rem, 5vw, 1.32rem);
-    letter-spacing: 0.05em;
+    font-size: clamp(1.24rem, 5.7vw, 1.54rem);
+    letter-spacing: 0.04em;
   }
 
   .site-title__sep {
@@ -753,8 +848,32 @@ html[dir="rtl"] .lang-control {
   }
 
   .site-title__shop {
-    font-size: clamp(0.76rem, 3.4vw, 0.92rem);
-    letter-spacing: 0.06em;
+    font-size: clamp(0.84rem, 3.8vw, 1.02rem);
+    letter-spacing: 0.05em;
+  }
+
+  .site-stats {
+    gap: 5px;
+  }
+
+  .stat-pill {
+    padding: 2px 6px;
+    gap: 4px;
+    font-size: 0.72rem;
+  }
+
+  .stat-label {
+    display: none;
+  }
+
+  .stat-icon {
+    width: 12px;
+    height: 10px;
+  }
+
+  .stat-icon--heart {
+    width: 11px;
+    height: 10px;
   }
 
   .lang-control {

@@ -38,6 +38,10 @@
       if (dict[key]) el.textContent = dict[key];
     });
 
+    if (typeof window.__syncLikeLabel === "function") {
+      window.__syncLikeLabel();
+    }
+
     if (langSelect && langSelect.value !== code) {
       langSelect.value = code;
     }
@@ -244,6 +248,130 @@
     btn.addEventListener("mouseenter", oozeBtn);
     btn.addEventListener("touchstart", oozeBtn, { passive: true });
   });
+
+  /* =========================================================================
+     5B. COMPTEUR DE VISITES UNIQUES & BOUTON LIKE ANTI-SPAM (CLOUDFLARE D1)
+     ========================================================================= */
+  const STATS_API = "https://erophenice-stats.erophenice.workers.dev";
+  const visitsCountEl = document.getElementById("visits-count");
+  const likesCountEl = document.getElementById("likes-count");
+  const likeBtn = document.getElementById("like-btn");
+  const likeLabelEl = document.getElementById("like-label");
+
+  const statsState = { visits: null, likes: null, liked: false, busy: false };
+
+  function fmtNum(n) {
+    if (typeof n !== "number" || !Number.isFinite(n)) return "—";
+    try {
+      return new Intl.NumberFormat(document.documentElement.lang || "fr").format(n);
+    } catch (_) {
+      return String(n);
+    }
+  }
+
+  function renderStats() {
+    if (visitsCountEl && statsState.visits !== null) {
+      visitsCountEl.textContent = fmtNum(statsState.visits);
+    }
+    if (likesCountEl && statsState.likes !== null) {
+      likesCountEl.textContent = fmtNum(statsState.likes);
+    }
+    if (likeBtn) {
+      likeBtn.classList.toggle("is-liked", statsState.liked);
+      likeBtn.setAttribute("aria-pressed", statsState.liked ? "true" : "false");
+    }
+    if (likeLabelEl) {
+      const code = document.documentElement.lang || "fr";
+      const dict = I18N[code] || I18N.fr || {};
+      const key = statsState.liked ? "liked" : "like";
+      likeLabelEl.setAttribute("data-i18n", key);
+      if (dict[key]) likeLabelEl.textContent = dict[key];
+    }
+  }
+
+  window.__syncLikeLabel = renderStats;
+
+  // Restaurer le cache local instantanément pendant la requête serveur
+  try {
+    const cached = JSON.parse(localStorage.getItem("erophenice_stats_cache") || "null");
+    if (cached && typeof cached.visits === "number") {
+      statsState.visits = cached.visits;
+      statsState.likes = cached.likes;
+      statsState.liked = Boolean(cached.liked);
+      renderStats();
+    }
+  } catch (_) {}
+
+  function saveStatsCache() {
+    try {
+      localStorage.setItem("erophenice_stats_cache", JSON.stringify({
+        visits: statsState.visits,
+        likes: statsState.likes,
+        liked: statsState.liked,
+      }));
+    } catch (_) {}
+  }
+
+  async function initSiteStats() {
+    if (!visitsCountEl || !likesCountEl) return;
+    // Sur file:// local, on lit juste /stats sans gonfler le compteur
+    const isLocalFile = window.location.protocol === "file:" || window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+    const endpoint = isLocalFile ? `${STATS_API}/stats` : `${STATS_API}/visit`;
+    const method = isLocalFile ? "GET" : "POST";
+    try {
+      const res = await fetch(endpoint, { method, mode: "cors" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (typeof data.visits === "number") statsState.visits = data.visits;
+      if (typeof data.likes === "number") statsState.likes = data.likes;
+      if (typeof data.liked === "boolean") statsState.liked = statsState.liked || data.liked;
+      renderStats();
+      saveStatsCache();
+    } catch (_) {}
+  }
+
+  if (likeBtn) {
+    likeBtn.addEventListener("click", async () => {
+      if (statsState.liked || statsState.busy) return;
+      statsState.busy = true;
+
+      // Petite salve de sang sombre sous le bouton cœur
+      const r = likeBtn.getBoundingClientRect();
+      for (let i = 0; i < 6; i++) {
+        fallingDrops.push({
+          x: r.left + r.width * (0.2 + Math.random() * 0.6),
+          y: r.bottom - 1,
+          vx: (Math.random() - 0.5) * 14,
+          vy: 18 + Math.random() * 44,
+          r: 2.0 + Math.random() * 1.8,
+          alpha: 0.94,
+        });
+      }
+
+      // Mise à jour optimiste instantanée
+      statsState.liked = true;
+      if (typeof statsState.likes === "number") statsState.likes += 1;
+      renderStats();
+      saveStatsCache();
+
+      try {
+        const res = await fetch(`${STATS_API}/like`, { method: "POST", mode: "cors" });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.visits === "number") statsState.visits = data.visits;
+          if (typeof data.likes === "number") statsState.likes = data.likes;
+          statsState.liked = Boolean(data.liked);
+          renderStats();
+          saveStatsCache();
+        }
+      } catch (_) {
+      } finally {
+        statsState.busy = false;
+      }
+    });
+  }
+
+  initSiteStats();
 
   function getBottomFrameY() {
     if (bottomRailEl) {
