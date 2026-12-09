@@ -92,6 +92,9 @@
 
   resize();
   window.addEventListener("resize", resize);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", resize);
+  }
 
   /* =========================================================================
      3. CHORÉGRAPHIE LONGUE ET NON-RÉPÉTITIVE DE L'ARLEQUIN (CYCLES DE 25-50s)
@@ -223,9 +226,9 @@
     }
   }
 
-  // Suintement interactif sur les boutons gothiques au survol
+  // Suintement interactif sur les boutons gothiques au survol / toucher
   document.querySelectorAll(".gothic-btn").forEach((btn) => {
-    btn.addEventListener("mouseenter", () => {
+    const oozeBtn = () => {
       const r = btn.getBoundingClientRect();
       for (let i = 0; i < 4; i++) {
         fallingDrops.push({
@@ -237,7 +240,9 @@
           alpha: 0.9,
         });
       }
-    });
+    };
+    btn.addEventListener("mouseenter", oozeBtn);
+    btn.addEventListener("touchstart", oozeBtn, { passive: true });
   });
 
   function getBottomFrameY() {

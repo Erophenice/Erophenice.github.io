@@ -32,20 +32,20 @@
 html,
 body {
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   background-color: var(--bg-pure);
   color: var(--amber-mid);
-  overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: #341f07 #000000;
+  overflow: hidden;
+  overscroll-behavior: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #000000; }
-::-webkit-scrollbar-thumb { background: #301c06; }
-::-webkit-scrollbar-thumb:hover { background: #4d2e0c; }
+.stage::-webkit-scrollbar { width: 6px; height: 6px; }
+.stage::-webkit-scrollbar-track { background: transparent; }
+.stage::-webkit-scrollbar-thumb { background: rgba(58, 35, 10, 0.72); border-radius: 3px; }
+.stage::-webkit-scrollbar-thumb:hover { background: rgba(94, 58, 17, 0.9); }
 
 /* ==========================================================================
    GRAIN / BRUIT PELLICULE ANALOGIQUE RENFORCÉ (PRÉSENT ET PROPRE)
@@ -185,17 +185,25 @@ html[dir="rtl"] .lang-control {
    ========================================================================== */
 
 .stage {
-  position: relative;
+  position: fixed;
+  top: calc(var(--frame-top) + var(--rail-depth) * 0.58);
+  left: calc(var(--frame-edge) + var(--rail-depth) * 0.58);
+  right: calc(var(--frame-edge) + var(--rail-depth) * 0.58);
+  bottom: calc(var(--frame-edge) + var(--rail-depth) * 0.58);
   z-index: 25;
-  width: 100%;
-  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #3a230a transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding:
-    calc(var(--frame-top) + var(--rail-depth) + clamp(82px, 12.8vh, 134px))
-    calc(var(--frame-edge) + var(--rail-depth) + clamp(36px, 5vw, 88px))
-    calc(var(--frame-edge) + var(--rail-depth) + clamp(46px, 7vh, 78px));
+    clamp(86px, 13vh, 140px)
+    clamp(32px, 4.8vw, 84px)
+    clamp(108px, 15vh, 156px);
 }
 
 .categories {
@@ -342,41 +350,64 @@ html[dir="rtl"] .lang-control {
   filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.98));
 }
 
+/* Fondu noir doux sous les bordures haute et basse pour un défilement propre sans coupure */
+.baroque-frame::before,
+.baroque-frame::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--rail-depth) * 0.55);
+  right: calc(var(--rail-depth) * 0.55);
+  height: clamp(28px, 5vh, 52px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.baroque-frame::before {
+  top: calc(var(--rail-depth) * 0.55);
+  background: linear-gradient(to bottom, #000000 0%, rgba(0, 0, 0, 0.86) 38%, rgba(0, 0, 0, 0) 100%);
+}
+
+.baroque-frame::after {
+  bottom: calc(var(--rail-depth) * 0.55);
+  background: linear-gradient(to top, #000000 0%, rgba(0, 0, 0, 0.86) 38%, rgba(0, 0, 0, 0) 100%);
+}
+
 .frame-rail,
 .frame-corner {
   position: absolute;
+  z-index: 2;
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
 
 .frame-rail--top {
   top: 0;
-  left: calc(var(--corner-size) - 24px);
-  right: calc(var(--corner-size) - 24px);
+  left: calc(var(--corner-size) * 0.74);
+  right: calc(var(--corner-size) * 0.74);
   height: var(--rail-depth);
   background-image: url("assets/frame-rail-top.webp");
 }
 
 .frame-rail--bottom {
   bottom: 0;
-  left: calc(var(--corner-size) - 24px);
-  right: calc(var(--corner-size) - 24px);
+  left: calc(var(--corner-size) * 0.74);
+  right: calc(var(--corner-size) * 0.74);
   height: var(--rail-depth);
   background-image: url("assets/frame-rail-bottom.webp");
 }
 
 .frame-rail--left {
   left: 0;
-  top: calc(var(--corner-size) - 24px);
-  bottom: calc(var(--corner-size) - 24px);
+  top: calc(var(--corner-size) * 0.74);
+  bottom: calc(var(--corner-size) * 0.74);
   width: var(--rail-depth);
   background-image: url("assets/frame-rail-left.webp");
 }
 
 .frame-rail--right {
   right: 0;
-  top: calc(var(--corner-size) - 24px);
-  bottom: calc(var(--corner-size) - 24px);
+  top: calc(var(--corner-size) * 0.74);
+  bottom: calc(var(--corner-size) * 0.74);
   width: var(--rail-depth);
   background-image: url("assets/frame-rail-right.webp");
 }
@@ -630,8 +661,8 @@ html[dir="rtl"] .lang-control {
   }
 
   .stage {
-    padding-top: calc(var(--frame-top) + var(--rail-depth) + 64px);
-    padding-bottom: calc(var(--frame-edge) + var(--rail-depth) + 46px);
+    padding-top: 80px;
+    padding-bottom: 108px;
   }
 
   .category-head { min-height: 54px; margin-bottom: 8px; }
@@ -643,10 +674,22 @@ html[dir="rtl"] .lang-control {
 }
 
 @media (max-width: 960px) {
+  :root {
+    --frame-top: clamp(76px, 11.5dvh, 102px);
+    --frame-edge: 4px;
+    --rail-depth: clamp(26px, 5vw, 38px);
+    --corner-size: calc(var(--rail-depth) * 1.9);
+    --hq-h: calc((var(--frame-top) + var(--rail-depth) * 0.46) * 1.52);
+  }
+
+  .stage {
+    padding: 96px clamp(26px, 6vw, 48px) 136px;
+  }
+
   .categories {
     grid-template-columns: 1fr;
     gap: 28px;
-    max-width: 420px;
+    max-width: 440px;
   }
 
   .category-head { min-height: auto; margin-bottom: 10px; }
@@ -657,13 +700,197 @@ html[dir="rtl"] .lang-control {
   .viscera--nest-mid-right {
     display: none;
   }
+
+  .viscera--top-hero { width: min(50vw, 320px); top: -12px; }
+  .viscera--top-left { width: min(34vw, 220px); left: 6%; top: -8px; }
+  .viscera--top-right { width: min(34vw, 220px); right: 6%; top: -8px; }
+  .viscera--corner-tl, .viscera--corner-tr { width: min(28vw, 190px); top: -6px; }
+  .viscera--side-left-1, .viscera--side-right-1,
+  .viscera--side-left-2, .viscera--side-right-2,
+  .viscera--side-left-3, .viscera--side-right-3 { width: min(14vw, 96px); }
+  .viscera--nest-center { width: min(58vw, 360px); }
+  .viscera--nest-bl, .viscera--nest-br { width: min(34vw, 210px); }
+  .viscera--bottom-left, .viscera--bottom-right { width: min(23vw, 148px); }
 }
 
 @media (max-width: 640px) {
-  :root { --frame-top: 84px; }
-  .top-brand { top: 10px; left: 12px; max-width: 44vw; }
-  .site-title__name { font-size: 1.05rem; }
-  .site-title__shop { font-size: 0.85rem; }
-  .lang-control { top: 10px; right: 12px; }
-  .viscera--top-left, .viscera--top-right { display: none; }
+  :root {
+    --frame-top: clamp(72px, 10.5dvh, 88px);
+    --frame-edge: 3px;
+    --rail-depth: clamp(22px, 6.2vw, 28px);
+    --corner-size: calc(var(--rail-depth) * 1.9);
+    --hq-h: calc((var(--frame-top) + var(--rail-depth) * 0.45) * 1.54);
+  }
+
+  .top-brand {
+    top: 8px;
+    left: 10px;
+    max-width: 34vw;
+  }
+
+  html[dir="rtl"] .top-brand {
+    left: auto;
+    right: 10px;
+  }
+
+  .site-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+
+  html[dir="rtl"] .site-title {
+    align-items: flex-end;
+  }
+
+  .site-title__name {
+    font-size: clamp(1.05rem, 5vw, 1.32rem);
+    letter-spacing: 0.05em;
+  }
+
+  .site-title__sep {
+    display: none;
+  }
+
+  .site-title__shop {
+    font-size: clamp(0.76rem, 3.4vw, 0.92rem);
+    letter-spacing: 0.06em;
+  }
+
+  .lang-control {
+    top: 10px;
+    right: 10px;
+    max-width: 33vw;
+  }
+
+  html[dir="rtl"] .lang-control {
+    right: auto;
+    left: 10px;
+  }
+
+  .lang-select {
+    width: 100%;
+    max-width: 33vw;
+    font-size: 0.72rem;
+    padding: 4px 20px 4px 7px;
+    background-position:
+      calc(100% - 10px) 50%,
+      calc(100% - 6px) 50%,
+      0 0;
+    text-overflow: ellipsis;
+  }
+
+  /* Scène intérieure centrée entre les 4 bords du cadre et le cocon d'intestins */
+  .stage {
+    padding: 98px 22px 142px;
+  }
+
+  .categories {
+    gap: 24px;
+    max-width: 100%;
+  }
+
+  .category-name {
+    font-size: clamp(1.55rem, 7.2vw, 2rem);
+  }
+
+  .category-brand {
+    font-size: clamp(0.98rem, 4.3vw, 1.18rem);
+    margin-top: 3px;
+  }
+
+  .project-list {
+    max-width: 100%;
+    gap: 7px;
+  }
+
+  .gothic-btn {
+    min-height: 44px;
+    padding: 7px 14px;
+  }
+
+  .gothic-btn__text {
+    font-size: clamp(0.84rem, 3.7vw, 0.96rem);
+  }
+
+  /* Cocon d'intestins BIEN PRÉSENT ET VISIBLE sur les 4 côtés du téléphone */
+  .viscera--top-hero {
+    top: -10px;
+    width: 62vw;
+    max-width: 250px;
+  }
+
+  .viscera--top-left {
+    display: block;
+    top: -7px;
+    left: 3%;
+    width: 40vw;
+    max-width: 170px;
+  }
+
+  .viscera--top-right {
+    display: block;
+    top: -7px;
+    right: 3%;
+    width: 40vw;
+    max-width: 170px;
+  }
+
+  .viscera--corner-tl {
+    top: -5px;
+    left: -4px;
+    width: 34vw;
+    max-width: 145px;
+  }
+
+  .viscera--corner-tr {
+    top: -5px;
+    right: -4px;
+    width: 34vw;
+    max-width: 145px;
+  }
+
+  .viscera--side-left-1, .viscera--side-right-1,
+  .viscera--side-left-2, .viscera--side-right-2,
+  .viscera--side-left-3, .viscera--side-right-3 {
+    width: 16.5vw;
+    max-width: 72px;
+  }
+
+  .viscera--side-left-1, .viscera--side-left-2, .viscera--side-left-3 { left: -3px; }
+  .viscera--side-right-1, .viscera--side-right-2, .viscera--side-right-3 { right: -3px; }
+
+  .viscera--nest-center {
+    bottom: -4px;
+    width: 68vw;
+    max-width: 290px;
+  }
+
+  .viscera--nest-bl {
+    bottom: -4px;
+    left: 1%;
+    width: 42vw;
+    max-width: 175px;
+  }
+
+  .viscera--nest-br {
+    bottom: -4px;
+    right: 1%;
+    width: 42vw;
+    max-width: 175px;
+  }
+
+  .viscera--bottom-left {
+    bottom: -3px;
+    left: -4px;
+    width: 29vw;
+    max-width: 125px;
+  }
+
+  .viscera--bottom-right {
+    bottom: -3px;
+    right: -4px;
+    width: 29vw;
+    max-width: 125px;
+  }
 }
