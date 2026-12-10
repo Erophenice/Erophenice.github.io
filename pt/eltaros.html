@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt" dir="ltr">
+<head>
+  <base href="https://erophenice.com/" />
+  <link rel="icon" type="image/webp" href="favicon_square.webp">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Eltaros — Erophenice</title>
+  <meta name="description" content="Os recursos visuais gerados com o Eltaros podem ser utilizados livremente nos seus jogos, quer gratuitos quer comerciais, desde que inclua o seguinte crédi" />
+  <link rel="canonical" href="https://erophenice.com/pt/eltaros.html" />
+  <link rel="alternate" hreflang="fr" href="https://erophenice.com/eltaros.html" />
+  <link rel="alternate" hreflang="en" href="https://erophenice.com/en/eltaros.html" />
+  <link rel="alternate" hreflang="de" href="https://erophenice.com/de/eltaros.html" />
+  <link rel="alternate" hreflang="es" href="https://erophenice.com/es/eltaros.html" />
+  <link rel="alternate" hreflang="es-419" href="https://erophenice.com/es-419/eltaros.html" />
+  <link rel="alternate" hreflang="it" href="https://erophenice.com/it/eltaros.html" />
+  <link rel="alternate" hreflang="pt" href="https://erophenice.com/pt/eltaros.html" />
+  <link rel="alternate" hreflang="x-default" href="https://erophenice.com/eltaros.html" />
+  <link rel="preload" href="assets/fonts/goth-3.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/goth-5.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/amber-patina-text.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/button-plaque.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/frame-rail-top.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/intestines-top-hero.webp" as="image" type="image/webp" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Couche 1 : gouttes de sang sombre qui tombent dans le noir -->
+  <canvas id="blood-drops-canvas" class="blood-layer blood-layer--drops" aria-hidden="true"></canvas>
+
+  <!-- Bandeau supérieur : Pseudo + Boutique + Compteur/Like (haut-gauche) & Sélecteur 35 langues (haut-droite) -->
+  <header class="top-brand" aria-label="En-tête">
+    <h1 class="site-title">
+      <span class="site-title__name">Erophenice</span>
+      <span class="site-title__sep" aria-hidden="true">—</span>
+      <span class="site-title__shop" data-i18n="shop">Boutique</span>
+    </h1>
+    <div class="site-stats" aria-label="Visites et soutien">
+      <span class="stat-pill stat-pill--visits" title="Visites uniques">
+        <svg class="stat-icon" viewBox="0 0 24 16" aria-hidden="true">
+          <path d="M1.5 8C4.4 3.2 8.2 1.2 12 1.2S19.6 3.2 22.5 8C19.6 12.8 15.8 14.8 12 14.8S4.4 12.8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="12" cy="8" r="3" fill="currentColor" />
+        </svg>
+        <span class="stat-count" id="visits-count">—</span>
+        <span class="stat-label" data-i18n="visits">Visites</span>
+      </span>
+      <button type="button" class="stat-pill stat-pill--like" id="like-btn" aria-pressed="false">
+        <svg class="stat-icon stat-icon--heart" viewBox="0 0 20 18" aria-hidden="true">
+          <path d="M10 16.4L8.6 15.1C3.8 10.8 1 8.2 1 5.1C1 2.6 3 0.8 5.4 0.8C6.9 0.8 8.3 1.5 9.2 2.7L10 3.7L10.8 2.7C11.7 1.5 13.1 0.8 14.6 0.8C17 0.8 19 2.6 19 5.1C19 8.2 16.2 10.8 11.4 15.1L10 16.4Z" />
+        </svg>
+        <span class="stat-count" id="likes-count">—</span>
+        <span class="stat-label" id="like-label" data-i18n="like">J'aime</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="lang-control">
+    <select id="lang-select" class="lang-select" aria-label="Langue"></select>
+  </div>
+
+  <!-- Contenu central libre et évolutif : les 3 catégories avec leurs boutons-liens -->
+  <main class="stage">
+    <section class="categories" aria-label="Catégories">
+      <!-- GAUCHE : Plugin — marque Ritournelle & Sottine (7 liens) -->
+      <div class="category-col category-col--left">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="plugin">Plugin</h2>
+          <p class="category-brand">Ritournelle &amp; Sottine</p>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="pTraduction" href="https://erophenice.itch.io/traduction-auto-rpgmarker-mv" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pTraduction">TraductionAuto — Multilingue MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pChess" href="https://erophenice.itch.io/plugin-chess" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pChess">ChessGame — Échecs MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pUpscaler" href="https://erophenice.itch.io/ritournelle-sottine-advanced-pixel-graphics-upscaler-animator" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pUpscaler">Pixel Art Upscaler &amp; Animator</span>
+          </a>
+          <a class="gothic-btn" data-project="pLockpicking" href="https://erophenice.itch.io/ritournelle-sottine-lockpicking-mv-plugin" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pLockpicking">Lockpicking — Crochetage MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pPiano" href="https://erophenice.itch.io/ritournelle-sottine-plugin-piano-violin-mv" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pPiano">Piano &amp; Violon MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pSolitaire" href="https://erophenice.itch.io/plugin-solitaire" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pSolitaire">Solitaire MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pMinimap" href="https://erophenice.itch.io/ritournelle-sottine-procedural-minimap" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pMinimap">MiniMap Procédurale</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- MILIEU : Jeux (2 liens) -->
+      <div class="category-col category-col--center">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="jeux">Jeux</h2>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="desoriente" href="https://erophenice.itch.io/dsorient" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="desorienteItch">Désorienté — Itch.io</span>
+          </a>
+          <a class="gothic-btn" href="https://store.steampowered.com/app/4898840/D%C3%A9sorient%C3%A9/?beta=0" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="desorienteSteam">Désorienté — Steam</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- DROITE : Logiciel — marque Eltaros (2 liens) -->
+      <div class="category-col category-col--right">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="logiciel">Logiciel</h2>
+          <p class="category-brand">Eltaros</p>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="eltaros" href="https://erophenice.itch.io/eltaros-generator-software-pixel-art-2d" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="eltarosItch">Eltaros — Itch.io</span>
+          </a>
+          <a class="gothic-btn" href="https://store.steampowered.com/app/5596390/Eltaros/?beta=0" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="eltarosSteam">Eltaros — Steam</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cadre baroque doré vieilli déformé organiquement (non géométrique) — permanent 24h/24 -->
+  <div class="baroque-frame" aria-hidden="true">
+    <div class="frame-rail frame-rail--top"></div>
+    <div class="frame-rail frame-rail--bottom"></div>
+    <div class="frame-rail frame-rail--left"></div>
+    <div class="frame-rail frame-rail--right"></div>
+
+    <div class="frame-corner frame-corner--tl"></div>
+    <div class="frame-corner frame-corner--tr"></div>
+    <div class="frame-corner frame-corner--bl"></div>
+    <div class="frame-corner frame-corner--br"></div>
+  </div>
+
+  <!-- COCON D'INTESTINS DENSE SUR LES 4 CÔTÉS DU CADRE (20 pièces organiques enchevêtrées) -->
+  <div class="viscera-layer" aria-hidden="true">
+    <!-- HAUT : 7 masses & guirlandes superposées -->
+    <div class="viscera-piece viscera--top-far-left" data-viscera="top-far-left">
+      <img src="assets/intestines-garland-b.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-far-right" data-viscera="top-far-right">
+      <img src="assets/intestines-garland-a.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-left" data-viscera="top-left">
+      <img src="assets/intestines-garland-a.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-right" data-viscera="top-right">
+      <img src="assets/intestines-garland-b.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-hero" data-viscera="top-hero">
+      <img src="assets/intestines-top-hero.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    </div>
+    <div class="viscera-piece viscera--corner-tl" data-viscera="corner-tl">
+      <img src="assets/intestines-corner-tl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--corner-tr" data-viscera="corner-tr">
+      <img src="assets/intestines-corner-tr.webp" alt="" draggable="false" decoding="async" />
+    </div>
+
+    <!-- CÔTÉS GAUCHE & DROITE : triple cascade viscérale dense -->
+    <div class="viscera-piece viscera--side-left-1" data-viscera="side-left-1">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-1" data-viscera="side-right-1">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-left-2" data-viscera="side-left-2">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-2" data-viscera="side-right-2">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-left-3" data-viscera="side-left-3">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-3" data-viscera="side-right-3">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+
+    <!-- BAS : lit / cocon continu d'intestins enroulés tout le long de la bordure basse -->
+    <div class="viscera-piece viscera--nest-mid-left" data-viscera="nest-mid-left">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-mid-right" data-viscera="nest-mid-right">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-center" data-viscera="nest-center">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-bl" data-viscera="nest-bl">
+      <img src="assets/intestines-nest-bl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-br" data-viscera="nest-br">
+      <img src="assets/intestines-nest-br.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--bottom-left" data-viscera="bottom-left">
+      <img src="assets/intestines-corner-tl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--bottom-right" data-viscera="bottom-right">
+      <img src="assets/intestines-corner-tr.webp" alt="" draggable="false" decoding="async" />
+    </div>
+  </div>
+
+  <!-- UNIQUE ARLEQUIN ASSIS TOUT EN HAUT AU BORD DU CADRE (chorégraphie longue non répétitive) -->
+  <div class="harlequin-rig" id="harlequin-rig" aria-hidden="true">
+    <img class="hq-part hq-leg-left" id="hq-leg-left" src="assets/harlequin-leg-left.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-leg-right" id="hq-leg-right" src="assets/harlequin-leg-right.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-body" id="hq-body" src="assets/harlequin-body.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-head" id="hq-head" src="assets/harlequin-head.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+  </div>
+
+  <!-- Couche 2 : suintements, coulées sur les viscères et le cadre inférieur -->
+  <canvas id="blood-surface-canvas" class="blood-layer blood-layer--surface" aria-hidden="true"></canvas>
+
+  <!-- Filtre SVG discret d'encre gravée / plomb usé sur la typographie (casse la netteté vectorielle numérique) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="ink-bleed" x="-4%" y="-6%" width="108%" height="112%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.14 0.19" numOctaves="2" seed="17" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.25" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Double couche de grain / bruit pellicule sombre analogique -->
+  <div class="film-grain film-grain--base" id="film-grain" aria-hidden="true"></div>
+  <div class="film-grain film-grain--bite" id="film-grain-bite" aria-hidden="true"></div>
+
+  <!-- Fiche produit gothique (images officielles, description 35 langues, prix -20%, achat direct ou Itch/Steam) -->
+  <div class="product-modal" id="product-modal" hidden aria-modal="true" role="dialog" aria-labelledby="pm-title">
+    <div class="pm-backdrop" id="pm-backdrop"></div>
+    <article class="pm-dialog">
+      <button type="button" class="pm-close" id="pm-close" aria-label="Fermer">&times;</button>
+
+      <header class="pm-header">
+        <h2 class="pm-title" id="pm-title"></h2>
+        <p class="pm-brand" id="pm-brand"></p>
+      </header>
+
+      <div class="pm-body">
+        <div class="pm-gallery" id="pm-gallery">
+          <img class="pm-main-img" id="pm-main-img" src="" alt="" loading="lazy" decoding="async" />
+          <div class="pm-thumbs" id="pm-thumbs"></div>
+        </div>
+
+        <div class="pm-pricing">
+          <span class="pm-badge" data-i18n="promoBadge">Promo permanente -20%</span>
+          <div class="pm-prices">
+            <span class="pm-price-orig" id="pm-price-orig"></span>
+            <span class="pm-price-promo" id="pm-price-promo"></span>
+          </div>
+          <p class="pm-key-note" data-i18n="keyNotice">Clé unique Itch.io — liée définitivement à votre compte</p>
+        </div>
+
+        <div class="pm-actions">
+          <a class="pm-btn pm-btn--buy" id="pm-buy-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span id="pm-buy-text" data-i18n="buyDirect">Acheter ici (-20%)</span>
+          </a>
+          <a class="pm-btn pm-btn--itch" id="pm-itch-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="openItch">Voir sur Itch.io</span>
+          </a>
+          <a class="pm-btn pm-btn--steam" id="pm-steam-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span data-i18n="openSteam">Voir sur Steam</span>
+          </a>
+        </div>
+
+        <details class="pm-claim" id="pm-claim">
+          <summary class="pm-claim__summary" data-i18n="claimToggle">Déjà acheté ? Récupérer ma clé</summary>
+          <form class="pm-claim__form" id="pm-claim-form">
+            <input class="pm-input" id="pm-claim-order" type="text" required autocomplete="off" placeholder="N° de commande Gumroad" />
+            <input class="pm-input" id="pm-claim-email" type="email" required autocomplete="email" placeholder="E-mail d'achat" />
+            <button type="submit" class="pm-btn pm-btn--claim" data-i18n="claimBtn">Récupérer ma clé</button>
+          </form>
+          <div class="pm-claim__result" id="pm-claim-result" hidden></div>
+        </details>
+
+        <section class="pm-desc-section">
+          <h3 class="pm-desc-heading" data-i18n="officialDesc">Description officielle</h3>
+          <div class="pm-desc" id="pm-desc"></div>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <div id="seo-descriptions" hidden>
+  <section data-seo-product="eltaros" lang="pt">
+    <h3>Eltaros</h3>
+    <p>Eltaros</p>
+    <p>Site Oficial do Estúdio: https://erophenice.com</p>
+    <p>O software está traduzido para 29 idiomas.</p>
+    <p>Licença</p>
+    <p>Os recursos visuais gerados com o Eltaros podem ser utilizados livremente nos seus jogos, quer gratuitos quer comerciais, desde que inclua o seguinte crédito:</p>
+    <p>Sprites et éléments visuels générés avec Eltaros par Erophenice.</p>
+    <p>É proibido revender ou redistribuir o software, o seu código ou os recursos em bruto (pacotes de recursos, bibliotecas de imagens, ficheiros individuais). Mais detalhes podem ser encontrados no Contrato de Licença de Utilizador Final (EULA) incluído no software.</p>
+    <p>10 Ferramentas Principais, 39 Ferramentas Integradas</p>
+    <p>1. Criador de Personagens. Construa uma personagem utilizando camadas: corpo, rosto, cabelo, vestuário, acessórios e cores. Aleatorizar (Ctrl+R) gera uma personagem completa no estilo escolhido: guerreiro, mago, pirata, monstro e muito mais.</p>
+    <p>Ajuste automático: Os cortes de vestuário são selecionados para corresponder ao corpo escolhido.</p>
+    <p>Posicionamento automático da cabeça: A cabeça é posicionada sobre o pescoço separadamente para cada direção, mesmo ao colocar a cabeça de uma criança ou de um animal num corpo de adulto (é adicionado um pescoço, se necessário).</p>
+    <p>Cabelo frontal e traseiro combinados: A secção traseira do penteado é posicionada automaticamente e colocada atrás do corpo.</p>
+    <p>Totalmente automático / Totalmente manual: Cada ajuste automático pode ser desativado para controlo manual.</p>
+    <p>2. Gerar. Crie novas partes de personagem. O modo Brain desenha uma personagem inteira (sprite e retrato) no estilo escolhido. O modo Fusion mistura duas partes de origem, com a proporção de mistura controlada por um controlo deslizante.</p>
+    <p>Proporções corporais manga, chibi ou heroicas.</p>
+    <p>Personalização facial: Expressão, formato, cor e tamanho dos olhos, sobrancelhas, boca e número de madeixas de cabelo.</p>
+    <p>Um número de semente (seed) de geração produz sempre o mesmo resultado, permitindo reproduzir uma criação com exatidão.</p>
+    <p>As partes que optar por guardar são adicionadas à sua biblioteca e podem ser utilizadas como qualquer outra parte, expandindo o catálogo existente de 5.000 elementos.</p>
+    <p>Verificação de compatibilidade de vestuário: Armaduras, calçado e acessórios são verificados em cada geração.</p>
+    <p>Apenas retrato: Oculta o sprite para que possa trabalhar no retrato num tamanho maior.</p>
+    <p>Cabelo anime (madeixas): Penteados com madeixas individuais e franjas que podem ser separadas para revelar os olhos.</p>
+    <p>3. Oficina de Sprites (Ctrl+T). Modifique uma parte da personagem e todo o grupo associado acompanha (vestuário, acessórios, cabelo). As suas modificações permanecem aplicadas mesmo quando alterar posteriormente de roupa ou de penteado.</p>
+    <p>Editar: Ajuste o tamanho, largura, altura, rotação e transparência de uma área; posicione-a à frente ou atrás de outras camadas (como colocar uma capa atrás do corpo).</p>
+    <p>Deformar: Esculpa partes como se fossem barro (agarrar, empurrar, inflar, beliscar, rodar em espiral, suavizar), numa direção ou nas quatro, com simetria automática.</p>
+    <p>Pintar: Lápis, borracha, conta-gotas, balde de tinta e simetria. A pintura acompanha a animação de caminhada e é espelhada entre a esquerda e a direita.</p>
+    <p>Tingir: Pinte uma área com a tonalidade escolhida; um clique repõe as cores originais.</p>
+    <p>Alterar forma do corpo: Crie uma cabeça grande, gigante, anão ou constituição de ombros largos com um clique, ou aleatorize as proporções corporais.</p>
+    <p>Limpar píxeis: Remova píxeis isolados e preencha falhas.</p>
+    <p>Duplicar e Inverter (espelho): Copie uma modificação ou espelhe uma área.</p>
+    <p>Recortar e colar uma peça: Retire uma secção de outra parte ou de uma imagem PNG no seu computador e cole-a na personagem.</p>
+    <p>Toques finais: Contornos, sombreado automático em relevo, paletas de cores limitadas, tonalidade geral, saturação, brilho e contraste.</p>
+    <p>4. Oficina de Retratos. Retoque os retratos gerados (resolução nativa: 288 × 288) para diálogos e menus.</p>
+    <p>Pincéis e Simetria de Pincel: Tudo o que for pintado num lado é automaticamente copiado para o outro.</p>
+    <p>Bloquear Transparência: Pinte apenas nos píxeis que já existem.</p>
+    <p>Áreas Protegidas: Apresentadas a cores, estas áreas permanecem inalteradas durante a edição.</p>
+    <p>5. Galeria (Ctrl+G). 100 exemplos por estilo. Os bloqueios preservam características selecionadas da sua personagem (cabeça, cores, forma do corpo) enquanto tudo o resto muda.</p>
+    <p>6. Biblioteca de Animações. 100 movimentos em 10 categorias: deslocação, transposição de obstáculos, equilíbrio, objetos e esforço físico, representação, combate estilizado, acrobacias, dança, magia e profissões e cenas.</p>
+    <p>As animações são aplicadas automaticamente à sua personagem, com velocidade ajustável e um ambiente de demonstração (chão, parede, corda).</p>
+    <p>7. Oficina — Pintar e Deformar Animações. Edite animações fotograma a fotograma, incluindo momentos-chave (apoio, salto, impacto).</p>
+    <p>Pintar: Pinte de forma associada a uma parte da personagem, acompanhando-a em cada movimento, ou edite um fotograma individual.</p>
+    <p>Fotogramas-chave de Opacidade: Faça com que os detalhes pintados apareçam e desapareçam gradualmente durante uma animação (um clarão, uma aura).</p>
+    <p>Deformar / Poses e Contactos: Corrija uma parte do corpo utilizando fotogramas-chave, com transições suaves, lineares ou em degraus. É possível fixar um pé no lugar para evitar que deslize pelo chão.</p>
+    <p>Escultura de Partes: Deforme uma parte (vestuário, cabelo) utilizando alças, pontos de ancoragem e uma máscara.</p>
+    <p>Ajustar: Recolora uma parte preservando as suas sombras, meios-tons e realces, ou substitua uma única cor em todo o lado.</p>
+    <p>Fotogramas Vizinhos: Apresente os fotogramas anteriores (vermelho) e seguintes (azul) com transparência para acompanhar o movimento.</p>
+    <p>Articulações: Apresente as articulações da personagem e os respetivos nomes.</p>
+    <p>Laço: Copie, espelhe ou rode uma área selecionada.</p>
+    <p>8. Importar (Ctrl+I). Importe qualquer imagem PNG, independentemente do seu tamanho, e divida-a automaticamente para o formato 144 × 192 do RPG Maker MV.</p>
+    <p>9. Gerar Ambientes. Crie mapas 2D completos, tanto exteriores como interiores, de 16 a 96 px. Cada mapa gerado inclui caminhos ligados, rios, pontes, bairros e cenários adequados ao seu bioma.</p>
+    <p>Geração aleatória de exteriores: 64 biomas × 1.986 disposições = 127.104 combinações, com aproximadamente 560 objetos por mapa (48 × 36).</p>
+    <p>Geração aleatória de interiores: 96 tipos de divisões (tabernas, lojas, templos, castelos, cenários de terror), aproximadamente 410 objetos, com divisões ligadas por portas.</p>
+    <p>Estruturas e ambientes de grande escala: 1.200 castelos, 600 mansões, 462 fortes, 1.600 quintas, 2.000 bairros, 1.500 locais naturais (penhascos, cascatas, lagos, vulcões, grutas) e 300 pontes. Cada um está disponível em cinco tamanhos, selecionados automaticamente com base no mapa ou manualmente.</p>
+    <p>Períodos históricos e cenários: Medieval, Antigo, Renascimento e Piratas, Steampunk, Moderno, Pós-apocalíptico e Galáctico, cada um com a sua própria variante de terror. Os edifícios, bairros e objetos correspondem ao cenário selecionado.</p>
+    <p>Gerar 200 ambientes: Crie um lote consistente de acordo com o bioma, período histórico e atmosfera.</p>
+    <p>Variante Semelhante: Gere uma variação do ambiente selecionado com a mesma paleta de cores, pegada e colisões.</p>
+    <p>Interior Deste Edifício: Crie divisões correspondentes ao exterior do edifício selecionado.</p>
+    <p>Pincel, Preencher Área, Apagar Objeto, Conta-gotas, Novo Mapa em Branco: Edite mapas manualmente com total liberdade.</p>
+    <p>Total: 73.074 arquétipos, 276 milhões de desenhos distintos e 18,4 × 10¹⁸ mapas possíveis.</p>
+    <p>10. Exportar (Ctrl+E). Exporte folhas de personagens (charsets) e folhas de rostos (facesets) do RPG Maker, personagens de frente, quatro direções, folhas de sprites de caminhada, retratos, folhas PNG, imagens separadas, GIF, APNG, atlas JSON e integrações para Godot 4, Unity 2D e RPG Maker MV / MZ.</p>
+    <p>Para ambientes, o mapeamento em paralaxe é exportado em camadas separadas: chão, sombras, objetos baixos, camada superior (permitindo que as personagens caminhem atrás de telhados e árvores), iluminação e passabilidade.</p>
+    <p>São fornecidos um ficheiro de mapa RPG Maker, uma cena Godot e um prefab Unity, com dados de colisão incluídos.</p>
+    <p>Atualizações</p>
+    <p>O software continuará a receber atualizações regulares durante vários anos, de acordo com o meu próprio calendário.</p>
+    <p>Demo</p>
+    <p>Todas as funcionalidades estão disponíveis. A única restrição é que pode exportar uma vez; depois disso, não são possíveis mais exportações na demo.</p>
+    <p>A demo destina-se a avaliar o software, e não a uma utilização real em produção.</p>
+    <p>Motores de Jogo Testados</p>
+    <p>Testei pessoalmente o software com RPG Maker MV e Godot, e funciona. Ainda não o testei com MZ ou Unity, mas as exportações e animações deverão funcionar da mesma forma. Se encontrar algum problema, contacte-me: irei corrigi-lo e mantê-lo informado.</p>
+    <p>Para RPG Maker MV e MZ, o plugin EltarosMotion é incluído gratuitamente aquando da exportação. Contorna a limitação de três fotogramas do motor, permitindo animações que contêm entre 500 e 2.000 fotogramas.</p>
+    <p>No explorador de exportação, selecione a pasta raiz do seu projeto (idealmente localizada em Documentos ou Transferências): o software organizará automaticamente todos os ficheiros. Ative o plugin, crie um evento e apresente a animação.</p>
+  </section>
+  </div>
+
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+  <script>window.addEventListener("load",function(){var b=document.querySelector('.gothic-btn[data-project="eltaros"]');if(b)setTimeout(function(){b.click();},400);});</script>
+</body>
+</html>

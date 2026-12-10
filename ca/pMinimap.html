@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ca" dir="ltr">
+<head>
+  <base href="https://erophenice.com/" />
+  <link rel="icon" type="image/webp" href="favicon_square.webp">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>MiniMapa Procedural — Erophenice</title>
+  <meta name="description" content="Crèdit: és obligatori acreditar l&#x27;autor original, Erophenice, als crèdits del vostre joc." />
+  <link rel="canonical" href="https://erophenice.com/ca/pMinimap.html" />
+  <link rel="alternate" hreflang="fr" href="https://erophenice.com/pMinimap.html" />
+  <link rel="alternate" hreflang="en" href="https://erophenice.com/en/pMinimap.html" />
+  <link rel="alternate" hreflang="de" href="https://erophenice.com/de/pMinimap.html" />
+  <link rel="alternate" hreflang="es" href="https://erophenice.com/es/pMinimap.html" />
+  <link rel="alternate" hreflang="es-419" href="https://erophenice.com/es-419/pMinimap.html" />
+  <link rel="alternate" hreflang="it" href="https://erophenice.com/it/pMinimap.html" />
+  <link rel="alternate" hreflang="pt" href="https://erophenice.com/pt/pMinimap.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://erophenice.com/pt-BR/pMinimap.html" />
+  <link rel="alternate" hreflang="ru" href="https://erophenice.com/ru/pMinimap.html" />
+  <link rel="alternate" hreflang="ja" href="https://erophenice.com/ja/pMinimap.html" />
+  <link rel="alternate" hreflang="ko" href="https://erophenice.com/ko/pMinimap.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://erophenice.com/zh-CN/pMinimap.html" />
+  <link rel="alternate" hreflang="zh-TW" href="https://erophenice.com/zh-TW/pMinimap.html" />
+  <link rel="alternate" hreflang="pl" href="https://erophenice.com/pl/pMinimap.html" />
+  <link rel="alternate" hreflang="nl" href="https://erophenice.com/nl/pMinimap.html" />
+  <link rel="alternate" hreflang="sv" href="https://erophenice.com/sv/pMinimap.html" />
+  <link rel="alternate" hreflang="no" href="https://erophenice.com/no/pMinimap.html" />
+  <link rel="alternate" hreflang="da" href="https://erophenice.com/da/pMinimap.html" />
+  <link rel="alternate" hreflang="fi" href="https://erophenice.com/fi/pMinimap.html" />
+  <link rel="alternate" hreflang="cs" href="https://erophenice.com/cs/pMinimap.html" />
+  <link rel="alternate" hreflang="hu" href="https://erophenice.com/hu/pMinimap.html" />
+  <link rel="alternate" hreflang="ro" href="https://erophenice.com/ro/pMinimap.html" />
+  <link rel="alternate" hreflang="bg" href="https://erophenice.com/bg/pMinimap.html" />
+  <link rel="alternate" hreflang="el" href="https://erophenice.com/el/pMinimap.html" />
+  <link rel="alternate" hreflang="tr" href="https://erophenice.com/tr/pMinimap.html" />
+  <link rel="alternate" hreflang="uk" href="https://erophenice.com/uk/pMinimap.html" />
+  <link rel="alternate" hreflang="th" href="https://erophenice.com/th/pMinimap.html" />
+  <link rel="alternate" hreflang="vi" href="https://erophenice.com/vi/pMinimap.html" />
+  <link rel="alternate" hreflang="id" href="https://erophenice.com/id/pMinimap.html" />
+  <link rel="alternate" hreflang="ar" href="https://erophenice.com/ar/pMinimap.html" />
+  <link rel="alternate" hreflang="hi" href="https://erophenice.com/hi/pMinimap.html" />
+  <link rel="alternate" hreflang="ms" href="https://erophenice.com/ms/pMinimap.html" />
+  <link rel="alternate" hreflang="hr" href="https://erophenice.com/hr/pMinimap.html" />
+  <link rel="alternate" hreflang="sk" href="https://erophenice.com/sk/pMinimap.html" />
+  <link rel="alternate" hreflang="ca" href="https://erophenice.com/ca/pMinimap.html" />
+  <link rel="alternate" hreflang="x-default" href="https://erophenice.com/pMinimap.html" />
+  <link rel="preload" href="assets/fonts/goth-3.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/goth-5.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/amber-patina-text.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/button-plaque.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/frame-rail-top.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/intestines-top-hero.webp" as="image" type="image/webp" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Couche 1 : gouttes de sang sombre qui tombent dans le noir -->
+  <canvas id="blood-drops-canvas" class="blood-layer blood-layer--drops" aria-hidden="true"></canvas>
+
+  <!-- Bandeau supérieur : Pseudo + Boutique + Compteur/Like (haut-gauche) & Sélecteur 35 langues (haut-droite) -->
+  <header class="top-brand" aria-label="En-tête">
+    <h1 class="site-title">
+      <span class="site-title__name">Erophenice</span>
+      <span class="site-title__sep" aria-hidden="true">—</span>
+      <span class="site-title__shop" data-i18n="shop">Boutique</span>
+    </h1>
+    <div class="site-stats" aria-label="Visites et soutien">
+      <span class="stat-pill stat-pill--visits" title="Visites uniques">
+        <svg class="stat-icon" viewBox="0 0 24 16" aria-hidden="true">
+          <path d="M1.5 8C4.4 3.2 8.2 1.2 12 1.2S19.6 3.2 22.5 8C19.6 12.8 15.8 14.8 12 14.8S4.4 12.8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="12" cy="8" r="3" fill="currentColor" />
+        </svg>
+        <span class="stat-count" id="visits-count">—</span>
+        <span class="stat-label" data-i18n="visits">Visites</span>
+      </span>
+      <button type="button" class="stat-pill stat-pill--like" id="like-btn" aria-pressed="false">
+        <svg class="stat-icon stat-icon--heart" viewBox="0 0 20 18" aria-hidden="true">
+          <path d="M10 16.4L8.6 15.1C3.8 10.8 1 8.2 1 5.1C1 2.6 3 0.8 5.4 0.8C6.9 0.8 8.3 1.5 9.2 2.7L10 3.7L10.8 2.7C11.7 1.5 13.1 0.8 14.6 0.8C17 0.8 19 2.6 19 5.1C19 8.2 16.2 10.8 11.4 15.1L10 16.4Z" />
+        </svg>
+        <span class="stat-count" id="likes-count">—</span>
+        <span class="stat-label" id="like-label" data-i18n="like">J'aime</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="lang-control">
+    <select id="lang-select" class="lang-select" aria-label="Langue"></select>
+  </div>
+
+  <!-- Contenu central libre et évolutif : les 3 catégories avec leurs boutons-liens -->
+  <main class="stage">
+    <section class="categories" aria-label="Catégories">
+      <!-- GAUCHE : Plugin — marque Ritournelle & Sottine (7 liens) -->
+      <div class="category-col category-col--left">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="plugin">Plugin</h2>
+          <p class="category-brand">Ritournelle &amp; Sottine</p>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="pTraduction" href="https://erophenice.itch.io/traduction-auto-rpgmarker-mv" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pTraduction">TraductionAuto — Multilingue MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pChess" href="https://erophenice.itch.io/plugin-chess" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pChess">ChessGame — Échecs MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pUpscaler" href="https://erophenice.itch.io/ritournelle-sottine-advanced-pixel-graphics-upscaler-animator" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pUpscaler">Pixel Art Upscaler &amp; Animator</span>
+          </a>
+          <a class="gothic-btn" data-project="pLockpicking" href="https://erophenice.itch.io/ritournelle-sottine-lockpicking-mv-plugin" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pLockpicking">Lockpicking — Crochetage MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pPiano" href="https://erophenice.itch.io/ritournelle-sottine-plugin-piano-violin-mv" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pPiano">Piano &amp; Violon MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pSolitaire" href="https://erophenice.itch.io/plugin-solitaire" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pSolitaire">Solitaire MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pMinimap" href="https://erophenice.itch.io/ritournelle-sottine-procedural-minimap" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pMinimap">MiniMap Procédurale</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- MILIEU : Jeux (2 liens) -->
+      <div class="category-col category-col--center">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="jeux">Jeux</h2>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="desoriente" href="https://erophenice.itch.io/dsorient" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="desorienteItch">Désorienté — Itch.io</span>
+          </a>
+          <a class="gothic-btn" href="https://store.steampowered.com/app/4898840/D%C3%A9sorient%C3%A9/?beta=0" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="desorienteSteam">Désorienté — Steam</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- DROITE : Logiciel — marque Eltaros (2 liens) -->
+      <div class="category-col category-col--right">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="logiciel">Logiciel</h2>
+          <p class="category-brand">Eltaros</p>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="eltaros" href="https://erophenice.itch.io/eltaros-generator-software-pixel-art-2d" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="eltarosItch">Eltaros — Itch.io</span>
+          </a>
+          <a class="gothic-btn" href="https://store.steampowered.com/app/5596390/Eltaros/?beta=0" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="eltarosSteam">Eltaros — Steam</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cadre baroque doré vieilli déformé organiquement (non géométrique) — permanent 24h/24 -->
+  <div class="baroque-frame" aria-hidden="true">
+    <div class="frame-rail frame-rail--top"></div>
+    <div class="frame-rail frame-rail--bottom"></div>
+    <div class="frame-rail frame-rail--left"></div>
+    <div class="frame-rail frame-rail--right"></div>
+
+    <div class="frame-corner frame-corner--tl"></div>
+    <div class="frame-corner frame-corner--tr"></div>
+    <div class="frame-corner frame-corner--bl"></div>
+    <div class="frame-corner frame-corner--br"></div>
+  </div>
+
+  <!-- COCON D'INTESTINS DENSE SUR LES 4 CÔTÉS DU CADRE (20 pièces organiques enchevêtrées) -->
+  <div class="viscera-layer" aria-hidden="true">
+    <!-- HAUT : 7 masses & guirlandes superposées -->
+    <div class="viscera-piece viscera--top-far-left" data-viscera="top-far-left">
+      <img src="assets/intestines-garland-b.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-far-right" data-viscera="top-far-right">
+      <img src="assets/intestines-garland-a.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-left" data-viscera="top-left">
+      <img src="assets/intestines-garland-a.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-right" data-viscera="top-right">
+      <img src="assets/intestines-garland-b.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-hero" data-viscera="top-hero">
+      <img src="assets/intestines-top-hero.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    </div>
+    <div class="viscera-piece viscera--corner-tl" data-viscera="corner-tl">
+      <img src="assets/intestines-corner-tl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--corner-tr" data-viscera="corner-tr">
+      <img src="assets/intestines-corner-tr.webp" alt="" draggable="false" decoding="async" />
+    </div>
+
+    <!-- CÔTÉS GAUCHE & DROITE : triple cascade viscérale dense -->
+    <div class="viscera-piece viscera--side-left-1" data-viscera="side-left-1">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-1" data-viscera="side-right-1">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-left-2" data-viscera="side-left-2">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-2" data-viscera="side-right-2">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-left-3" data-viscera="side-left-3">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-3" data-viscera="side-right-3">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+
+    <!-- BAS : lit / cocon continu d'intestins enroulés tout le long de la bordure basse -->
+    <div class="viscera-piece viscera--nest-mid-left" data-viscera="nest-mid-left">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-mid-right" data-viscera="nest-mid-right">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-center" data-viscera="nest-center">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-bl" data-viscera="nest-bl">
+      <img src="assets/intestines-nest-bl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-br" data-viscera="nest-br">
+      <img src="assets/intestines-nest-br.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--bottom-left" data-viscera="bottom-left">
+      <img src="assets/intestines-corner-tl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--bottom-right" data-viscera="bottom-right">
+      <img src="assets/intestines-corner-tr.webp" alt="" draggable="false" decoding="async" />
+    </div>
+  </div>
+
+  <!-- UNIQUE ARLEQUIN ASSIS TOUT EN HAUT AU BORD DU CADRE (chorégraphie longue non répétitive) -->
+  <div class="harlequin-rig" id="harlequin-rig" aria-hidden="true">
+    <img class="hq-part hq-leg-left" id="hq-leg-left" src="assets/harlequin-leg-left.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-leg-right" id="hq-leg-right" src="assets/harlequin-leg-right.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-body" id="hq-body" src="assets/harlequin-body.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-head" id="hq-head" src="assets/harlequin-head.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+  </div>
+
+  <!-- Couche 2 : suintements, coulées sur les viscères et le cadre inférieur -->
+  <canvas id="blood-surface-canvas" class="blood-layer blood-layer--surface" aria-hidden="true"></canvas>
+
+  <!-- Filtre SVG discret d'encre gravée / plomb usé sur la typographie (casse la netteté vectorielle numérique) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="ink-bleed" x="-4%" y="-6%" width="108%" height="112%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.14 0.19" numOctaves="2" seed="17" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.25" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Double couche de grain / bruit pellicule sombre analogique -->
+  <div class="film-grain film-grain--base" id="film-grain" aria-hidden="true"></div>
+  <div class="film-grain film-grain--bite" id="film-grain-bite" aria-hidden="true"></div>
+
+  <!-- Fiche produit gothique (images officielles, description 35 langues, prix -20%, achat direct ou Itch/Steam) -->
+  <div class="product-modal" id="product-modal" hidden aria-modal="true" role="dialog" aria-labelledby="pm-title">
+    <div class="pm-backdrop" id="pm-backdrop"></div>
+    <article class="pm-dialog">
+      <button type="button" class="pm-close" id="pm-close" aria-label="Fermer">&times;</button>
+
+      <header class="pm-header">
+        <h2 class="pm-title" id="pm-title"></h2>
+        <p class="pm-brand" id="pm-brand"></p>
+      </header>
+
+      <div class="pm-body">
+        <div class="pm-gallery" id="pm-gallery">
+          <img class="pm-main-img" id="pm-main-img" src="" alt="" loading="lazy" decoding="async" />
+          <div class="pm-thumbs" id="pm-thumbs"></div>
+        </div>
+
+        <div class="pm-pricing">
+          <span class="pm-badge" data-i18n="promoBadge">Promo permanente -20%</span>
+          <div class="pm-prices">
+            <span class="pm-price-orig" id="pm-price-orig"></span>
+            <span class="pm-price-promo" id="pm-price-promo"></span>
+          </div>
+          <p class="pm-key-note" data-i18n="keyNotice">Clé unique Itch.io — liée définitivement à votre compte</p>
+        </div>
+
+        <div class="pm-actions">
+          <a class="pm-btn pm-btn--buy" id="pm-buy-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span id="pm-buy-text" data-i18n="buyDirect">Acheter ici (-20%)</span>
+          </a>
+          <a class="pm-btn pm-btn--itch" id="pm-itch-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="openItch">Voir sur Itch.io</span>
+          </a>
+          <a class="pm-btn pm-btn--steam" id="pm-steam-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span data-i18n="openSteam">Voir sur Steam</span>
+          </a>
+        </div>
+
+        <details class="pm-claim" id="pm-claim">
+          <summary class="pm-claim__summary" data-i18n="claimToggle">Déjà acheté ? Récupérer ma clé</summary>
+          <form class="pm-claim__form" id="pm-claim-form">
+            <input class="pm-input" id="pm-claim-order" type="text" required autocomplete="off" placeholder="N° de commande Gumroad" />
+            <input class="pm-input" id="pm-claim-email" type="email" required autocomplete="email" placeholder="E-mail d'achat" />
+            <button type="submit" class="pm-btn pm-btn--claim" data-i18n="claimBtn">Récupérer ma clé</button>
+          </form>
+          <div class="pm-claim__result" id="pm-claim-result" hidden></div>
+        </details>
+
+        <section class="pm-desc-section">
+          <h3 class="pm-desc-heading" data-i18n="officialDesc">Description officielle</h3>
+          <div class="pm-desc" id="pm-desc"></div>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <div id="seo-descriptions" hidden>
+  <section data-seo-product="pMinimap" lang="ca">
+    <h3>MiniMapa Procedural</h3>
+    <p>Ritournelle &amp; Sottine</p>
+    <p>Lloc web oficial de l&#x27;estudi: https://erophenice.com</p>
+    <p>Llicència</p>
+    <p>Motor: RPG Maker MV.</p>
+    <p>Ús comercial: autoritzat per a jocs comercials i no comercials.</p>
+    <p>Crèdit: és obligatori acreditar l&#x27;autor original, Erophenice, als crèdits del vostre joc.</p>
+    <p>Revenda: està estrictament prohibit revendre el connector en si (el fitxer .js, com a producte independent).</p>
+    <p>Redistribució: està estrictament prohibit modificar el codi del connector i redistribuir-lo com a obra pròpia (canviar la marca, eliminar el crèdit).</p>
+    <p>Ritournelle &amp; Sottine ―Procedural MiniMap</p>
+    <p>Un motor de minimapa i mapa a pantalla completa autònom i 100 % procedimental per a RPG Maker MV.
+Sense imatges de mapa prerenderitzades, sense dependències externes i sense configuració manual per mapa ni per esdeveniment. Deixeu anar l&#x27;únic fitxer .js a js/plugins, configureu les vostres preferències al Gestor de connectors, i cada mapa del vostre projecte s&#x27;analitza i es renderitza automàticament en temps d&#x27;execució.</p>
+    <p>Casos d&#x27;ús pràctics</p>
+    <p>Grans ciutats, boscos i masmorres: eviteu que els jugadors perdin l&#x27;orientació en mapes densos o extensos sense dibuixar ni actualitzar imatges estàtiques de mapes a mà.</p>
+    <p>Donadors de missions i PNJ itinerants: detecteu i mostreu automàticament PNJ i criatures vives al minimapa en temps real perquè els jugadors puguin localitzar personatges en àrees grans sense etiquetar esdeveniments manualment.</p>
+    <p>Projectes basats en l&#x27;atmosfera: preserveu la gradació de color nocturna, de posta de sol, de terror o de shaders personalitzats directament dins tant del minimapa del HUD com del mapa a pantalla completa: l&#x27;ambient visual es manté coherent sense colors plans i sense gradar.</p>
+    <p>Estil visual per projecte o zona: trieu entre renderitzat 2D, 2.5D i 3D directament des del Gestor de connectors, sobreescriviu un mapa específic quan calgui o permeteu als jugadors canviar de vista en directe a pantalla completa.</p>
+    <p>Integració flexible al HUD: col·loqueu el minimapa en qualsevol dels 9 punts d&#x27;ancoratge de la pantalla (o coordenades X/Y personalitzades) amb desplaçaments precisos al píxel i dimensions, forma i opacitat del marc personalitzables.</p>
+    <p>Arquitectura tècnica (sota el capó)</p>
+    <p>Tres renderitzadors procedimentals frontals rectes (2D / 2.5D / 3D)
+2D: cartografia zenital d&#x27;alta definició mitjançant remostreig bicúbic fitat amb enfocament de zoom i ombres de mapa bilineals suaus.</p>
+    <p>2.5D: relleu arquitectònic frontal amb extrusions de façanes procedimentals (cornises, oclusió sota el ràfec, pilastres cantoneres, sòcols de fonamentació de pedra), copes d&#x27;arbres orgàniques arrodonides amb troncs ombrejats i ombres suaus al terra amb supermostreig 2×.</p>
+    <p>3D: projecció en perspectiva volumètrica frontal (sense inclinació diagonal) amb volums d&#x27;edificis extruïts, parets laterals en perspectiva, teulades amb perspectiva correcta per traçat de raig-pla, ombres de sòcol tallades i zoom continu de càmera de vora a vora.</p>
+    <p>Prioritat quan hi ha múltiples opcions de renderitzat activades al Gestor de connectors: 3D &gt; 2.5D &gt; 2D.</p>
+    <p>Compatibilitat universal de conjunts de caselles (tilesets) i mapatge
+Normalitza automàticament els conjunts de caselles estàndard d&#x27;RPG Maker MV així com fulls personalitzats reescalats d&#x27;alta resolució (inclosos fulls HD 4× com 3072×3072 i 3072×2880).</p>
+    <p>Gestiona assignacions de ranures de conjunts de caselles no estàndard i admet escenes de paral·laxi / mapades amb capes superposades de sèrie.</p>
+    <p>Detecció automàtica d&#x27;sprites de PNJ i renderitzat en directe (Auto NPC sprites ON/OFF)
+Independent del nom de fitxer i de la carpeta: inspecciona la geometria de píxels real del full d&#x27;sprites 3×4 i el comportament de l&#x27;esdeveniment per separar PNJ i criatures vives (drets, caminant, patrullant, descansant) d&#x27;objectes ambientals (portes, cofres, torxes, fogueres, fum).</p>
+    <p>Redibuixa els personatges detectats de manera procedimental al minimapa i en segueix la posició, la direcció cap on miren i l&#x27;animació de pas en temps real a les vistes 2D, 2.5D i 3D (HUD i pantalla completa).</p>
+    <p>Sincronització en directe de to de pantalla i shaders
+Llegeix $gameScreen.tone() i la gradació de color activa del shader de Spriteset_Map en temps real i els aplica al llenç del mapa tot mantenint nítids i llegibles els marcadors, cursors i botons de la interfície.</p>
+    <p>Rendiment i capacitat de resposta
+Una subgraella il·luminada precalculada (litRgb), memòries intermèdies d&#x27;ombres difuminades 2× precalculades i un planificador de construcció amb pressupost de fotogrames (7 ms/fotograma) eviten congelacions de càrrega i mantenen un desplaçament i zoom fluids a 60 FPS.</p>
+    <p>Controls i substitucions opcionals d&#x27;esdeveniments</p>
+    <p>Tot es configura al Gestor de connectors i s&#x27;executa automàticament. No calen comandes de connector per al funcionament normal.</p>
+    <p>Controls predeterminats del jugador: M / L3 / botó del HUD (obre o tanca la pantalla completa) · Roda del ratolí / + − / PgUp PgDn (zoom) · Arrossegar fent clic / Tecles de fletxa (desplaçament) · Botó de capçalera a pantalla completa (canvi en directe 2D / 2.5D / 3D) · Clic dret / Esc (tanca).</p>
+    <p>Comandes opcionals de visibilitat per a escenes o scripts (si necessiteu amagar o restaurar el minimapa durant un esdeveniment):</p>
+    <p>Ritournelle &amp; Sottine ―Procedural MiniMap hide — amaga temporalment el minimapa</p>
+    <p>Ritournelle &amp; Sottine ―Procedural MiniMap show — restaura el minimapa</p>
+    <p>Ritournelle &amp; Sottine ―Procedural MiniMap toggle — commuta la visibilitat</p>
+    <p>Etiquetes de nota opcionals (només quan es sobreescriuen els valors predeterminats):</p>
+    <p>Nota del mapa: &lt;MiniMapMode: 2d|2.5d|3d&gt; (força un mode de renderitzat específic en aquell mapa)</p>
+    <p>Nota d&#x27;esdeveniment: &lt;MiniMapNoNpc&gt; (exclou un esdeveniment específic del renderitzat automàtic de PNJ) · &lt;MiniMap: #ffaa00&gt; (afegeix un marcador de color personalitzat)</p>
+    <p>Suport i actualitzacions</p>
+    <p>Si trobeu un problema tècnic, un conflicte de connectors o un error, envieu un missatge directament a la pàgina de la botiga: el suport és actiu i els problemes verificats s&#x27;investigaran i es corregiran.
+Els suggeriments de millores o funcions futures també són benvinguts a través de la pàgina de la botiga i es registren per a futures actualitzacions.</p>
+  </section>
+  </div>
+
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+  <script>window.addEventListener("load",function(){var b=document.querySelector('.gothic-btn[data-project="pMinimap"]');if(b)setTimeout(function(){b.click();},400);});</script>
+</body>
+</html>

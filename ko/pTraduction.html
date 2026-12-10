@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<head>
+  <base href="https://erophenice.com/" />
+  <link rel="icon" type="image/webp" href="favicon_square.webp">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>TraductionAuto — 자동 번역 MV — Erophenice</title>
+  <meta name="description" content="RPG Maker MV. 허가된 상업용 게임에 플러그인을 사용할 수 있습니다. 게임 크레딧에 원저작자인 Erophenice를 반드시 표기해야 합니다. 플러그인 자체(.js 파일, 단독 상품)를 재판매하는 것은 엄격히 금지됩니다. 플러그인의 코드를 수정하여 자신의 저작물인 것처럼" />
+  <link rel="canonical" href="https://erophenice.com/ko/pTraduction.html" />
+  <link rel="alternate" hreflang="fr" href="https://erophenice.com/pTraduction.html" />
+  <link rel="alternate" hreflang="en" href="https://erophenice.com/en/pTraduction.html" />
+  <link rel="alternate" hreflang="de" href="https://erophenice.com/de/pTraduction.html" />
+  <link rel="alternate" hreflang="es" href="https://erophenice.com/es/pTraduction.html" />
+  <link rel="alternate" hreflang="es-419" href="https://erophenice.com/es-419/pTraduction.html" />
+  <link rel="alternate" hreflang="it" href="https://erophenice.com/it/pTraduction.html" />
+  <link rel="alternate" hreflang="pt" href="https://erophenice.com/pt/pTraduction.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://erophenice.com/pt-BR/pTraduction.html" />
+  <link rel="alternate" hreflang="ru" href="https://erophenice.com/ru/pTraduction.html" />
+  <link rel="alternate" hreflang="ja" href="https://erophenice.com/ja/pTraduction.html" />
+  <link rel="alternate" hreflang="ko" href="https://erophenice.com/ko/pTraduction.html" />
+  <link rel="alternate" hreflang="x-default" href="https://erophenice.com/pTraduction.html" />
+  <link rel="preload" href="assets/fonts/goth-3.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/goth-5.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/amber-patina-text.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/button-plaque.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/frame-rail-top.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/intestines-top-hero.webp" as="image" type="image/webp" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Couche 1 : gouttes de sang sombre qui tombent dans le noir -->
+  <canvas id="blood-drops-canvas" class="blood-layer blood-layer--drops" aria-hidden="true"></canvas>
+
+  <!-- Bandeau supérieur : Pseudo + Boutique + Compteur/Like (haut-gauche) & Sélecteur 35 langues (haut-droite) -->
+  <header class="top-brand" aria-label="En-tête">
+    <h1 class="site-title">
+      <span class="site-title__name">Erophenice</span>
+      <span class="site-title__sep" aria-hidden="true">—</span>
+      <span class="site-title__shop" data-i18n="shop">Boutique</span>
+    </h1>
+    <div class="site-stats" aria-label="Visites et soutien">
+      <span class="stat-pill stat-pill--visits" title="Visites uniques">
+        <svg class="stat-icon" viewBox="0 0 24 16" aria-hidden="true">
+          <path d="M1.5 8C4.4 3.2 8.2 1.2 12 1.2S19.6 3.2 22.5 8C19.6 12.8 15.8 14.8 12 14.8S4.4 12.8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="12" cy="8" r="3" fill="currentColor" />
+        </svg>
+        <span class="stat-count" id="visits-count">—</span>
+        <span class="stat-label" data-i18n="visits">Visites</span>
+      </span>
+      <button type="button" class="stat-pill stat-pill--like" id="like-btn" aria-pressed="false">
+        <svg class="stat-icon stat-icon--heart" viewBox="0 0 20 18" aria-hidden="true">
+          <path d="M10 16.4L8.6 15.1C3.8 10.8 1 8.2 1 5.1C1 2.6 3 0.8 5.4 0.8C6.9 0.8 8.3 1.5 9.2 2.7L10 3.7L10.8 2.7C11.7 1.5 13.1 0.8 14.6 0.8C17 0.8 19 2.6 19 5.1C19 8.2 16.2 10.8 11.4 15.1L10 16.4Z" />
+        </svg>
+        <span class="stat-count" id="likes-count">—</span>
+        <span class="stat-label" id="like-label" data-i18n="like">J'aime</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="lang-control">
+    <select id="lang-select" class="lang-select" aria-label="Langue"></select>
+  </div>
+
+  <!-- Contenu central libre et évolutif : les 3 catégories avec leurs boutons-liens -->
+  <main class="stage">
+    <section class="categories" aria-label="Catégories">
+      <!-- GAUCHE : Plugin — marque Ritournelle & Sottine (7 liens) -->
+      <div class="category-col category-col--left">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="plugin">Plugin</h2>
+          <p class="category-brand">Ritournelle &amp; Sottine</p>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="pTraduction" href="https://erophenice.itch.io/traduction-auto-rpgmarker-mv" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pTraduction">TraductionAuto — Multilingue MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pChess" href="https://erophenice.itch.io/plugin-chess" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pChess">ChessGame — Échecs MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pUpscaler" href="https://erophenice.itch.io/ritournelle-sottine-advanced-pixel-graphics-upscaler-animator" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pUpscaler">Pixel Art Upscaler &amp; Animator</span>
+          </a>
+          <a class="gothic-btn" data-project="pLockpicking" href="https://erophenice.itch.io/ritournelle-sottine-lockpicking-mv-plugin" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pLockpicking">Lockpicking — Crochetage MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pPiano" href="https://erophenice.itch.io/ritournelle-sottine-plugin-piano-violin-mv" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pPiano">Piano &amp; Violon MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pSolitaire" href="https://erophenice.itch.io/plugin-solitaire" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pSolitaire">Solitaire MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pMinimap" href="https://erophenice.itch.io/ritournelle-sottine-procedural-minimap" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pMinimap">MiniMap Procédurale</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- MILIEU : Jeux (2 liens) -->
+      <div class="category-col category-col--center">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="jeux">Jeux</h2>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="desoriente" href="https://erophenice.itch.io/dsorient" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="desorienteItch">Désorienté — Itch.io</span>
+          </a>
+          <a class="gothic-btn" href="https://store.steampowered.com/app/4898840/D%C3%A9sorient%C3%A9/?beta=0" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="desorienteSteam">Désorienté — Steam</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- DROITE : Logiciel — marque Eltaros (2 liens) -->
+      <div class="category-col category-col--right">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="logiciel">Logiciel</h2>
+          <p class="category-brand">Eltaros</p>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="eltaros" href="https://erophenice.itch.io/eltaros-generator-software-pixel-art-2d" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="eltarosItch">Eltaros — Itch.io</span>
+          </a>
+          <a class="gothic-btn" href="https://store.steampowered.com/app/5596390/Eltaros/?beta=0" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="eltarosSteam">Eltaros — Steam</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cadre baroque doré vieilli déformé organiquement (non géométrique) — permanent 24h/24 -->
+  <div class="baroque-frame" aria-hidden="true">
+    <div class="frame-rail frame-rail--top"></div>
+    <div class="frame-rail frame-rail--bottom"></div>
+    <div class="frame-rail frame-rail--left"></div>
+    <div class="frame-rail frame-rail--right"></div>
+
+    <div class="frame-corner frame-corner--tl"></div>
+    <div class="frame-corner frame-corner--tr"></div>
+    <div class="frame-corner frame-corner--bl"></div>
+    <div class="frame-corner frame-corner--br"></div>
+  </div>
+
+  <!-- COCON D'INTESTINS DENSE SUR LES 4 CÔTÉS DU CADRE (20 pièces organiques enchevêtrées) -->
+  <div class="viscera-layer" aria-hidden="true">
+    <!-- HAUT : 7 masses & guirlandes superposées -->
+    <div class="viscera-piece viscera--top-far-left" data-viscera="top-far-left">
+      <img src="assets/intestines-garland-b.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-far-right" data-viscera="top-far-right">
+      <img src="assets/intestines-garland-a.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-left" data-viscera="top-left">
+      <img src="assets/intestines-garland-a.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-right" data-viscera="top-right">
+      <img src="assets/intestines-garland-b.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-hero" data-viscera="top-hero">
+      <img src="assets/intestines-top-hero.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    </div>
+    <div class="viscera-piece viscera--corner-tl" data-viscera="corner-tl">
+      <img src="assets/intestines-corner-tl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--corner-tr" data-viscera="corner-tr">
+      <img src="assets/intestines-corner-tr.webp" alt="" draggable="false" decoding="async" />
+    </div>
+
+    <!-- CÔTÉS GAUCHE & DROITE : triple cascade viscérale dense -->
+    <div class="viscera-piece viscera--side-left-1" data-viscera="side-left-1">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-1" data-viscera="side-right-1">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-left-2" data-viscera="side-left-2">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-2" data-viscera="side-right-2">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-left-3" data-viscera="side-left-3">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-3" data-viscera="side-right-3">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+
+    <!-- BAS : lit / cocon continu d'intestins enroulés tout le long de la bordure basse -->
+    <div class="viscera-piece viscera--nest-mid-left" data-viscera="nest-mid-left">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-mid-right" data-viscera="nest-mid-right">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-center" data-viscera="nest-center">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-bl" data-viscera="nest-bl">
+      <img src="assets/intestines-nest-bl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-br" data-viscera="nest-br">
+      <img src="assets/intestines-nest-br.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--bottom-left" data-viscera="bottom-left">
+      <img src="assets/intestines-corner-tl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--bottom-right" data-viscera="bottom-right">
+      <img src="assets/intestines-corner-tr.webp" alt="" draggable="false" decoding="async" />
+    </div>
+  </div>
+
+  <!-- UNIQUE ARLEQUIN ASSIS TOUT EN HAUT AU BORD DU CADRE (chorégraphie longue non répétitive) -->
+  <div class="harlequin-rig" id="harlequin-rig" aria-hidden="true">
+    <img class="hq-part hq-leg-left" id="hq-leg-left" src="assets/harlequin-leg-left.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-leg-right" id="hq-leg-right" src="assets/harlequin-leg-right.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-body" id="hq-body" src="assets/harlequin-body.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-head" id="hq-head" src="assets/harlequin-head.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+  </div>
+
+  <!-- Couche 2 : suintements, coulées sur les viscères et le cadre inférieur -->
+  <canvas id="blood-surface-canvas" class="blood-layer blood-layer--surface" aria-hidden="true"></canvas>
+
+  <!-- Filtre SVG discret d'encre gravée / plomb usé sur la typographie (casse la netteté vectorielle numérique) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="ink-bleed" x="-4%" y="-6%" width="108%" height="112%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.14 0.19" numOctaves="2" seed="17" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.25" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Double couche de grain / bruit pellicule sombre analogique -->
+  <div class="film-grain film-grain--base" id="film-grain" aria-hidden="true"></div>
+  <div class="film-grain film-grain--bite" id="film-grain-bite" aria-hidden="true"></div>
+
+  <!-- Fiche produit gothique (images officielles, description 35 langues, prix -20%, achat direct ou Itch/Steam) -->
+  <div class="product-modal" id="product-modal" hidden aria-modal="true" role="dialog" aria-labelledby="pm-title">
+    <div class="pm-backdrop" id="pm-backdrop"></div>
+    <article class="pm-dialog">
+      <button type="button" class="pm-close" id="pm-close" aria-label="Fermer">&times;</button>
+
+      <header class="pm-header">
+        <h2 class="pm-title" id="pm-title"></h2>
+        <p class="pm-brand" id="pm-brand"></p>
+      </header>
+
+      <div class="pm-body">
+        <div class="pm-gallery" id="pm-gallery">
+          <img class="pm-main-img" id="pm-main-img" src="" alt="" loading="lazy" decoding="async" />
+          <div class="pm-thumbs" id="pm-thumbs"></div>
+        </div>
+
+        <div class="pm-pricing">
+          <span class="pm-badge" data-i18n="promoBadge">Promo permanente -20%</span>
+          <div class="pm-prices">
+            <span class="pm-price-orig" id="pm-price-orig"></span>
+            <span class="pm-price-promo" id="pm-price-promo"></span>
+          </div>
+          <p class="pm-key-note" data-i18n="keyNotice">Clé unique Itch.io — liée définitivement à votre compte</p>
+        </div>
+
+        <div class="pm-actions">
+          <a class="pm-btn pm-btn--buy" id="pm-buy-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span id="pm-buy-text" data-i18n="buyDirect">Acheter ici (-20%)</span>
+          </a>
+          <a class="pm-btn pm-btn--itch" id="pm-itch-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="openItch">Voir sur Itch.io</span>
+          </a>
+          <a class="pm-btn pm-btn--steam" id="pm-steam-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span data-i18n="openSteam">Voir sur Steam</span>
+          </a>
+        </div>
+
+        <details class="pm-claim" id="pm-claim">
+          <summary class="pm-claim__summary" data-i18n="claimToggle">Déjà acheté ? Récupérer ma clé</summary>
+          <form class="pm-claim__form" id="pm-claim-form">
+            <input class="pm-input" id="pm-claim-order" type="text" required autocomplete="off" placeholder="N° de commande Gumroad" />
+            <input class="pm-input" id="pm-claim-email" type="email" required autocomplete="email" placeholder="E-mail d'achat" />
+            <button type="submit" class="pm-btn pm-btn--claim" data-i18n="claimBtn">Récupérer ma clé</button>
+          </form>
+          <div class="pm-claim__result" id="pm-claim-result" hidden></div>
+        </details>
+
+        <section class="pm-desc-section">
+          <h3 class="pm-desc-heading" data-i18n="officialDesc">Description officielle</h3>
+          <div class="pm-desc" id="pm-desc"></div>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <div id="seo-descriptions" hidden>
+  <section data-seo-product="pTraduction" lang="ko">
+    <h3>TraductionAuto — 자동 번역 MV</h3>
+    <p>Ritournelle &amp; Sottine</p>
+    <p>공식 스튜디오 웹사이트: https://erophenice.com</p>
+    <p>라이선스</p>
+    <p>RPG Maker MV. 허가된 상업용 게임에 플러그인을 사용할 수 있습니다. 게임 크레딧에 원저작자인 Erophenice를 반드시 표기해야 합니다. 플러그인 자체(.js 파일, 단독 상품)를 재판매하는 것은 엄격히 금지됩니다. 플러그인의 코드를 수정하여 자신의 저작물인 것처럼 재배포하는 것(리브랜딩, 크레딧 삭제)은 엄격히 금지됩니다.</p>
+    <p>외부 의존성 없는 올인원 독립형 플러그인입니다. Google 번역을 통해 게임 텍스트를 자동으로 번역하고 게임 내에 표시까지 해줍니다 — 단일 파일만으로 표시를 위한 두 번째 플러그인이 필요하지 않습니다.</p>
+    <p>번역 대상</p>
+    <p>대화, 스크롤 텍스트, 선택지, 데이터베이스(아이템, 스킬, 무기, 방어구, 직업, 상태 이상, 적, 액터), 맵/이벤트 이름, 메뉴(아이템/스킬/장비/스테이터스/저장/옵션), System.json.</p>
+    <p>최대 10개 언어: 프랑스어, 영어, 일본어, 한국어, 러시아어, 중국어 간체, 이탈리아어, 스페인어, 포르투갈어, 독일어.</p>
+    <p>(참고: 이 플러그인은 프랑스어, 영어, 독일어, 이탈리아어, 스페인어, 포르투갈어, 중국어 간체, 일본어, 한국어 및 기타 왼쪽에서 오른쪽으로 읽는 총 10개 언어를 지원합니다. 아랍어는 오른쪽에서 왼쪽으로 읽는 문자 체계로 인해 지원되지 않습니다. 기본 관리자(default manager)에 &#x27;AR&#x27; 언어 코드가 있다면 반드시 제거하세요.)</p>
+    <p>설치 방법</p>
+    <p>1. js/plugins/에 넣고 RPG Maker에서 플러그인을 추가하고 활성화합니다.</p>
+    <p>2. 매개변수를 설정합니다(세부 사항은 아래 참고).</p>
+    <p>3. 테스트 플레이 → 옵션 메뉴에 &quot;Language&quot; 옵션이 나타납니다.</p>
+    <p>경고 — 플러그인 순서: TraductionAuto를 메시지/선택지 표시를 수정하는 다른 모든 플러그인보다 뒤에 배치하세요. 그렇지 않으면 변경 사항이 무시될 수 있습니다.</p>
+    <p>매개변수</p>
+    <p>Source language: 게임의 원본 언어(예: fr).</p>
+    <p>Target languages: 생성할 언어, 쉼표로 구분(예: fr,en,ja).</p>
+    <p>Protected languages: 자동으로 재번역되지 않지만(이미 수동 번역됨) 게임 내에서는 항상 선택할 수 있는 언어.</p>
+    <p>Active only in Playtest: 활성화하면 내보내기/판매된 게임에서는 생성이 절대 실행되지 않습니다(이미 생성된 번역의 표시는 이와 무관하게 항상 활성화 상태로 유지됩니다).</p>
+    <p>Option name: 게임 내 옵션 메뉴에 표시되는 텍스트.</p>
+    <p>Automatic word wrap / Keep manual line breaks: 메시지에서 긴 텍스트를 처리하는 방식.</p>
+    <p>최초 생성: 소요 시간</p>
+    <p>보통 규모 게임: 약 20분. 대규모 게임(텍스트가 많거나 여러 언어인 경우): 2~4시간. 이는 아주 첫 번째 전체 생성(또는 캐시 삭제 후)에만 해당하며, 그 이후에는 새로 추가되거나 변경된 텍스트만 다시 번역되므로 빠릅니다.</p>
+    <p>기다리는 동안 F8(또는 버전에 따라 F12)을 눌러 콘솔을 열고 진행 상황을 실시간으로 확인할 수 있습니다(현재 어떤 데이터 유형과 언어가 번역되고 있는지). 계속 지켜보고 있을 필요는 없습니다 — 커피를 마시거나 다른 일을 하세요. 플러그인이 백그라운드에서 알아서 작업합니다.</p>
+    <p>오류 429 (Google 요청 한도 도달)</p>
+    <p>한 번에 너무 많은 요청이 전송되면(대규모 프로젝트, 여러 언어) Google이 일시적으로 요청을 차단합니다. 플러그인은 자동으로 재시도하며, 차단이 지속될 경우 다음 실행 시 기록하고 이어서 진행합니다. 차단이 반복되면 게임을 닫고 1~2시간 기다린 뒤 다시 실행하세요 — 중단된 지점부터 생성이 재개되며 손실되는 것은 없습니다.</p>
+    <p>번역 품질</p>
+    <p>Google 번역: 스토리를 따라가기에는 충분하지만 완벽하지는 않습니다. 특정 텍스트를 수동으로 수정하려면 아래의 &quot;수동 수정&quot;을 참고하세요.</p>
+    <p>용어집(고유명사 보호)</p>
+    <p>이름(캐릭터, 장소, 가문 등)이 어떤 언어로도 절대 번역되지 않도록 하려면:</p>
+    <p>1. 테스트 플레이를 몇 초간 실행합니다: 이렇게 하면 locales 하위 폴더와 내부에 예시가 담긴 glossaire.txt 파일이 생성됩니다. 테스트 플레이를 닫습니다.</p>
+    <p>2. glossaire.txt를 엽니다: 예시를 삭제하고 보호하려는 이름을 한 줄에 하나씩 직접 작성한 뒤 저장합니다.</p>
+    <p>3. glossaire.txt(방금 이름을 작성한 파일)를 제외한 locales 하위 폴더 안의 모든 파일을 삭제합니다.</p>
+    <p>4. 테스트 플레이를 다시 실행합니다: 플러그인이 용어집을 준수하여 처음부터 모든 것을 다시 번역합니다(위의 &quot;최초 생성: 소요 시간&quot; 참고).</p>
+    <p>메커니즘(코드에서 확인됨): glossaire.txt의 각 이름은 정규 표현식을 통해 원본 텍스트에서 일치 항목을 찾아 Google 번역으로 텍스트가 전송되기 전에 토큰으로 치환됩니다. 번역이 돌아오면 플러그인이 토큰 자리에 원래 이름을 복원합니다. Google 번역은 실제 이름을 전혀 보지 못하므로 번역하거나 변형할 수 없으며, 모든 대상 언어에서 동일한 이름으로 출력됩니다.</p>
+    <p>수동 수정</p>
+    <p>data/locales/edition/(language).json을 열어 원하는 줄의 &quot;traduction&quot; 필드를 편집하고 저장한 뒤 테스트 플레이를 다시 실행하세요. 최우선 순위: 향후 자동 번역에 의해 절대 덮어쓰이지 않습니다.</p>
+    <p>메커니즘(코드에서 확인됨): edition 폴더에는 대상 언어당 하나의 JSON 파일이 들어 있습니다(예: en.json, ja.json). 각 파일에는 해당 dataType/key에 대해 번역 가능한 모든 줄이 &quot;source&quot; 필드(원본 텍스트) 및 &quot;traduction&quot; 필드(현재 번역된 텍스트)와 함께 나열되어 있으며, 이 파일은 사람이 직접 읽고 편집할 수 있습니다. 다음 실행 시 플러그인은 모든 edition/(language).json 파일을 다시 읽고, 사용자가 입력한 &quot;traduction&quot;이 이미 캐시에 있는 내용과 다른 각 줄에 대해 사용자의 버전으로 캐시를 덮어씁니다. 따라서 이는 Google 번역과 독립적으로 한 번에 한 언어씩 작업할 수 있는 진정한 수동 번역 모드입니다: 어떤 대상 언어의 edition/(language).json에서든 원하는 줄을 직접 다시 작성할 수 있으며, 그 이후부터 플러그인은 기계 번역 대신 사용자의 텍스트를 사용하므로 나중에 자동으로 덮어쓰일 위험이 없습니다.</p>
+    <p>명령어</p>
+    <p>TraduireMaintenant: 테스트 플레이를 재시작하지 않고 생성을 다시 실행합니다.</p>
+    <p>SetLanguage (code): 표시 언어를 변경합니다.</p>
+    <p>스크립트: $gameSystem.setLanguage(&#x27;en&#x27;), $gameSystem.getLanguage().</p>
+    <p>번역이 완료된 후</p>
+    <p>게임 내 옵션 메뉴로 이동하여 &quot;Language&quot; 줄(또는 매개변수에서 지정한 이름)에서 왼쪽/오른쪽 화살표로 원하는 언어를 선택하세요 — 플러그인 관리자의 &quot;Target languages&quot;에 설정된 언어 중에서 고를 수 있습니다. 변경 사항은 즉시 적용됩니다.</p>
+    <p>MV 호환성</p>
+    <p>추가 설정 없이 두 엔진 모두에서 작동합니다. MV에서는 스테이터스 화면(엔진에 의해 재구성됨)에서 캐릭터의 직업/프로필이 올바르게 번역되어 표시되는지 확인하세요.</p>
+    <p>콘솔(F8/F12): 무해한 &quot;404&quot; 오류</p>
+    <p>Actors_i18n.json, CommonEvents_i18n.json, Animations_i18n.json 또는 Tilesets_i18n.json을 찾을 수 없다는 빨간색 콘솔 오류가 보인다면: 플러그인은 매 실행 시 이 파일들을 찾으며, 아직 존재하지 않는 경우 요청이 조용히 실패하고 게임에 영향을 주지 않습니다.</p>
+    <p>Actors_i18n.json 및 CommonEvents_i18n.json: 프로젝트에 번역 가능한 텍스트(액터 별명/프로필, 공통 이벤트 내부의 대화)가 생기는 즉시 생성됩니다. 빈 프로젝트나 테스트 프로젝트에서는 생성되지 않으므로 오류가 발생하며, 이는 정상이고 해당 콘텐츠가 생기면 사라집니다.</p>
+    <p>Animations_i18n.json 및 Tilesets_i18n.json: 프로젝트와 무관하게 이 버전의 플러그인에서는 절대 생성되지 않습니다(이 두 카테고리는 아직 자동 생성이 지원되지 않음). 이 두 항목에 대해서는 오류가 영구적으로 표시되지만 게임 내 영향은 전혀 없습니다.</p>
+  </section>
+  </div>
+
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+  <script>window.addEventListener("load",function(){var b=document.querySelector('.gothic-btn[data-project="pTraduction"]');if(b)setTimeout(function(){b.click();},400);});</script>
+</body>
+</html>

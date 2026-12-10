@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <base href="https://erophenice.com/" />
+  <link rel="icon" type="image/webp" href="favicon_square.webp">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Eltaros — Erophenice</title>
+  <meta name="description" content="Eltaros ile oluşturulan görsel varlıklar, aşağıdaki atıfı eklemeniz koşuluyla ücretsiz veya ticari oyunlarınızda serbestçe kullanılabilir:" />
+  <link rel="canonical" href="https://erophenice.com/tr/eltaros.html" />
+  <link rel="alternate" hreflang="fr" href="https://erophenice.com/eltaros.html" />
+  <link rel="alternate" hreflang="en" href="https://erophenice.com/en/eltaros.html" />
+  <link rel="alternate" hreflang="de" href="https://erophenice.com/de/eltaros.html" />
+  <link rel="alternate" hreflang="es" href="https://erophenice.com/es/eltaros.html" />
+  <link rel="alternate" hreflang="es-419" href="https://erophenice.com/es-419/eltaros.html" />
+  <link rel="alternate" hreflang="it" href="https://erophenice.com/it/eltaros.html" />
+  <link rel="alternate" hreflang="pt" href="https://erophenice.com/pt/eltaros.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://erophenice.com/pt-BR/eltaros.html" />
+  <link rel="alternate" hreflang="ru" href="https://erophenice.com/ru/eltaros.html" />
+  <link rel="alternate" hreflang="ja" href="https://erophenice.com/ja/eltaros.html" />
+  <link rel="alternate" hreflang="ko" href="https://erophenice.com/ko/eltaros.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://erophenice.com/zh-CN/eltaros.html" />
+  <link rel="alternate" hreflang="zh-TW" href="https://erophenice.com/zh-TW/eltaros.html" />
+  <link rel="alternate" hreflang="pl" href="https://erophenice.com/pl/eltaros.html" />
+  <link rel="alternate" hreflang="nl" href="https://erophenice.com/nl/eltaros.html" />
+  <link rel="alternate" hreflang="sv" href="https://erophenice.com/sv/eltaros.html" />
+  <link rel="alternate" hreflang="no" href="https://erophenice.com/no/eltaros.html" />
+  <link rel="alternate" hreflang="da" href="https://erophenice.com/da/eltaros.html" />
+  <link rel="alternate" hreflang="fi" href="https://erophenice.com/fi/eltaros.html" />
+  <link rel="alternate" hreflang="cs" href="https://erophenice.com/cs/eltaros.html" />
+  <link rel="alternate" hreflang="hu" href="https://erophenice.com/hu/eltaros.html" />
+  <link rel="alternate" hreflang="ro" href="https://erophenice.com/ro/eltaros.html" />
+  <link rel="alternate" hreflang="bg" href="https://erophenice.com/bg/eltaros.html" />
+  <link rel="alternate" hreflang="el" href="https://erophenice.com/el/eltaros.html" />
+  <link rel="alternate" hreflang="tr" href="https://erophenice.com/tr/eltaros.html" />
+  <link rel="alternate" hreflang="x-default" href="https://erophenice.com/eltaros.html" />
+  <link rel="preload" href="assets/fonts/goth-3.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/goth-5.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/amber-patina-text.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/button-plaque.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/frame-rail-top.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/intestines-top-hero.webp" as="image" type="image/webp" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Couche 1 : gouttes de sang sombre qui tombent dans le noir -->
+  <canvas id="blood-drops-canvas" class="blood-layer blood-layer--drops" aria-hidden="true"></canvas>
+
+  <!-- Bandeau supérieur : Pseudo + Boutique + Compteur/Like (haut-gauche) & Sélecteur 35 langues (haut-droite) -->
+  <header class="top-brand" aria-label="En-tête">
+    <h1 class="site-title">
+      <span class="site-title__name">Erophenice</span>
+      <span class="site-title__sep" aria-hidden="true">—</span>
+      <span class="site-title__shop" data-i18n="shop">Boutique</span>
+    </h1>
+    <div class="site-stats" aria-label="Visites et soutien">
+      <span class="stat-pill stat-pill--visits" title="Visites uniques">
+        <svg class="stat-icon" viewBox="0 0 24 16" aria-hidden="true">
+          <path d="M1.5 8C4.4 3.2 8.2 1.2 12 1.2S19.6 3.2 22.5 8C19.6 12.8 15.8 14.8 12 14.8S4.4 12.8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="12" cy="8" r="3" fill="currentColor" />
+        </svg>
+        <span class="stat-count" id="visits-count">—</span>
+        <span class="stat-label" data-i18n="visits">Visites</span>
+      </span>
+      <button type="button" class="stat-pill stat-pill--like" id="like-btn" aria-pressed="false">
+        <svg class="stat-icon stat-icon--heart" viewBox="0 0 20 18" aria-hidden="true">
+          <path d="M10 16.4L8.6 15.1C3.8 10.8 1 8.2 1 5.1C1 2.6 3 0.8 5.4 0.8C6.9 0.8 8.3 1.5 9.2 2.7L10 3.7L10.8 2.7C11.7 1.5 13.1 0.8 14.6 0.8C17 0.8 19 2.6 19 5.1C19 8.2 16.2 10.8 11.4 15.1L10 16.4Z" />
+        </svg>
+        <span class="stat-count" id="likes-count">—</span>
+        <span class="stat-label" id="like-label" data-i18n="like">J'aime</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="lang-control">
+    <select id="lang-select" class="lang-select" aria-label="Langue"></select>
+  </div>
+
+  <!-- Contenu central libre et évolutif : les 3 catégories avec leurs boutons-liens -->
+  <main class="stage">
+    <section class="categories" aria-label="Catégories">
+      <!-- GAUCHE : Plugin — marque Ritournelle & Sottine (7 liens) -->
+      <div class="category-col category-col--left">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="plugin">Plugin</h2>
+          <p class="category-brand">Ritournelle &amp; Sottine</p>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="pTraduction" href="https://erophenice.itch.io/traduction-auto-rpgmarker-mv" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pTraduction">TraductionAuto — Multilingue MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pChess" href="https://erophenice.itch.io/plugin-chess" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pChess">ChessGame — Échecs MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pUpscaler" href="https://erophenice.itch.io/ritournelle-sottine-advanced-pixel-graphics-upscaler-animator" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pUpscaler">Pixel Art Upscaler &amp; Animator</span>
+          </a>
+          <a class="gothic-btn" data-project="pLockpicking" href="https://erophenice.itch.io/ritournelle-sottine-lockpicking-mv-plugin" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pLockpicking">Lockpicking — Crochetage MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pPiano" href="https://erophenice.itch.io/ritournelle-sottine-plugin-piano-violin-mv" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pPiano">Piano &amp; Violon MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pSolitaire" href="https://erophenice.itch.io/plugin-solitaire" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pSolitaire">Solitaire MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pMinimap" href="https://erophenice.itch.io/ritournelle-sottine-procedural-minimap" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pMinimap">MiniMap Procédurale</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- MILIEU : Jeux (2 liens) -->
+      <div class="category-col category-col--center">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="jeux">Jeux</h2>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="desoriente" href="https://erophenice.itch.io/dsorient" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="desorienteItch">Désorienté — Itch.io</span>
+          </a>
+          <a class="gothic-btn" href="https://store.steampowered.com/app/4898840/D%C3%A9sorient%C3%A9/?beta=0" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="desorienteSteam">Désorienté — Steam</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- DROITE : Logiciel — marque Eltaros (2 liens) -->
+      <div class="category-col category-col--right">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="logiciel">Logiciel</h2>
+          <p class="category-brand">Eltaros</p>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="eltaros" href="https://erophenice.itch.io/eltaros-generator-software-pixel-art-2d" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="eltarosItch">Eltaros — Itch.io</span>
+          </a>
+          <a class="gothic-btn" href="https://store.steampowered.com/app/5596390/Eltaros/?beta=0" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="eltarosSteam">Eltaros — Steam</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cadre baroque doré vieilli déformé organiquement (non géométrique) — permanent 24h/24 -->
+  <div class="baroque-frame" aria-hidden="true">
+    <div class="frame-rail frame-rail--top"></div>
+    <div class="frame-rail frame-rail--bottom"></div>
+    <div class="frame-rail frame-rail--left"></div>
+    <div class="frame-rail frame-rail--right"></div>
+
+    <div class="frame-corner frame-corner--tl"></div>
+    <div class="frame-corner frame-corner--tr"></div>
+    <div class="frame-corner frame-corner--bl"></div>
+    <div class="frame-corner frame-corner--br"></div>
+  </div>
+
+  <!-- COCON D'INTESTINS DENSE SUR LES 4 CÔTÉS DU CADRE (20 pièces organiques enchevêtrées) -->
+  <div class="viscera-layer" aria-hidden="true">
+    <!-- HAUT : 7 masses & guirlandes superposées -->
+    <div class="viscera-piece viscera--top-far-left" data-viscera="top-far-left">
+      <img src="assets/intestines-garland-b.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-far-right" data-viscera="top-far-right">
+      <img src="assets/intestines-garland-a.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-left" data-viscera="top-left">
+      <img src="assets/intestines-garland-a.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-right" data-viscera="top-right">
+      <img src="assets/intestines-garland-b.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-hero" data-viscera="top-hero">
+      <img src="assets/intestines-top-hero.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    </div>
+    <div class="viscera-piece viscera--corner-tl" data-viscera="corner-tl">
+      <img src="assets/intestines-corner-tl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--corner-tr" data-viscera="corner-tr">
+      <img src="assets/intestines-corner-tr.webp" alt="" draggable="false" decoding="async" />
+    </div>
+
+    <!-- CÔTÉS GAUCHE & DROITE : triple cascade viscérale dense -->
+    <div class="viscera-piece viscera--side-left-1" data-viscera="side-left-1">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-1" data-viscera="side-right-1">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-left-2" data-viscera="side-left-2">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-2" data-viscera="side-right-2">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-left-3" data-viscera="side-left-3">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-3" data-viscera="side-right-3">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+
+    <!-- BAS : lit / cocon continu d'intestins enroulés tout le long de la bordure basse -->
+    <div class="viscera-piece viscera--nest-mid-left" data-viscera="nest-mid-left">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-mid-right" data-viscera="nest-mid-right">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-center" data-viscera="nest-center">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-bl" data-viscera="nest-bl">
+      <img src="assets/intestines-nest-bl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-br" data-viscera="nest-br">
+      <img src="assets/intestines-nest-br.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--bottom-left" data-viscera="bottom-left">
+      <img src="assets/intestines-corner-tl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--bottom-right" data-viscera="bottom-right">
+      <img src="assets/intestines-corner-tr.webp" alt="" draggable="false" decoding="async" />
+    </div>
+  </div>
+
+  <!-- UNIQUE ARLEQUIN ASSIS TOUT EN HAUT AU BORD DU CADRE (chorégraphie longue non répétitive) -->
+  <div class="harlequin-rig" id="harlequin-rig" aria-hidden="true">
+    <img class="hq-part hq-leg-left" id="hq-leg-left" src="assets/harlequin-leg-left.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-leg-right" id="hq-leg-right" src="assets/harlequin-leg-right.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-body" id="hq-body" src="assets/harlequin-body.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-head" id="hq-head" src="assets/harlequin-head.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+  </div>
+
+  <!-- Couche 2 : suintements, coulées sur les viscères et le cadre inférieur -->
+  <canvas id="blood-surface-canvas" class="blood-layer blood-layer--surface" aria-hidden="true"></canvas>
+
+  <!-- Filtre SVG discret d'encre gravée / plomb usé sur la typographie (casse la netteté vectorielle numérique) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="ink-bleed" x="-4%" y="-6%" width="108%" height="112%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.14 0.19" numOctaves="2" seed="17" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.25" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Double couche de grain / bruit pellicule sombre analogique -->
+  <div class="film-grain film-grain--base" id="film-grain" aria-hidden="true"></div>
+  <div class="film-grain film-grain--bite" id="film-grain-bite" aria-hidden="true"></div>
+
+  <!-- Fiche produit gothique (images officielles, description 35 langues, prix -20%, achat direct ou Itch/Steam) -->
+  <div class="product-modal" id="product-modal" hidden aria-modal="true" role="dialog" aria-labelledby="pm-title">
+    <div class="pm-backdrop" id="pm-backdrop"></div>
+    <article class="pm-dialog">
+      <button type="button" class="pm-close" id="pm-close" aria-label="Fermer">&times;</button>
+
+      <header class="pm-header">
+        <h2 class="pm-title" id="pm-title"></h2>
+        <p class="pm-brand" id="pm-brand"></p>
+      </header>
+
+      <div class="pm-body">
+        <div class="pm-gallery" id="pm-gallery">
+          <img class="pm-main-img" id="pm-main-img" src="" alt="" loading="lazy" decoding="async" />
+          <div class="pm-thumbs" id="pm-thumbs"></div>
+        </div>
+
+        <div class="pm-pricing">
+          <span class="pm-badge" data-i18n="promoBadge">Promo permanente -20%</span>
+          <div class="pm-prices">
+            <span class="pm-price-orig" id="pm-price-orig"></span>
+            <span class="pm-price-promo" id="pm-price-promo"></span>
+          </div>
+          <p class="pm-key-note" data-i18n="keyNotice">Clé unique Itch.io — liée définitivement à votre compte</p>
+        </div>
+
+        <div class="pm-actions">
+          <a class="pm-btn pm-btn--buy" id="pm-buy-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span id="pm-buy-text" data-i18n="buyDirect">Acheter ici (-20%)</span>
+          </a>
+          <a class="pm-btn pm-btn--itch" id="pm-itch-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="openItch">Voir sur Itch.io</span>
+          </a>
+          <a class="pm-btn pm-btn--steam" id="pm-steam-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span data-i18n="openSteam">Voir sur Steam</span>
+          </a>
+        </div>
+
+        <details class="pm-claim" id="pm-claim">
+          <summary class="pm-claim__summary" data-i18n="claimToggle">Déjà acheté ? Récupérer ma clé</summary>
+          <form class="pm-claim__form" id="pm-claim-form">
+            <input class="pm-input" id="pm-claim-order" type="text" required autocomplete="off" placeholder="N° de commande Gumroad" />
+            <input class="pm-input" id="pm-claim-email" type="email" required autocomplete="email" placeholder="E-mail d'achat" />
+            <button type="submit" class="pm-btn pm-btn--claim" data-i18n="claimBtn">Récupérer ma clé</button>
+          </form>
+          <div class="pm-claim__result" id="pm-claim-result" hidden></div>
+        </details>
+
+        <section class="pm-desc-section">
+          <h3 class="pm-desc-heading" data-i18n="officialDesc">Description officielle</h3>
+          <div class="pm-desc" id="pm-desc"></div>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <div id="seo-descriptions" hidden>
+  <section data-seo-product="eltaros" lang="tr">
+    <h3>Eltaros</h3>
+    <p>Eltaros</p>
+    <p>Resmi Stüdyo Web Sitesi: https://erophenice.com</p>
+    <p>Yazılım 29 dile çevrilmiştir.</p>
+    <p>Lisans</p>
+    <p>Eltaros ile oluşturulan görsel varlıklar, aşağıdaki atıfı eklemeniz koşuluyla ücretsiz veya ticari oyunlarınızda serbestçe kullanılabilir:</p>
+    <p>Sprites et éléments visuels générés avec Eltaros par Erophenice.</p>
+    <p>Yazılımı, kodunu veya ham kaynakları (varlık paketleri, görsel kütüphaneleri, tekil dosyalar) yeniden satmak veya yeniden dağıtmak yasaktır. Daha fazla ayrıntı, yazılımla birlikte gelen Son Kullanıcı Lisans Sözleşmesi&#x27;nde (EULA) bulunabilir.</p>
+    <p>10 Ana Araç, 39 Yerleşik Araç</p>
+    <p>1. Karakter Oluşturucu. Katmanları kullanarak bir karakter oluşturun: vücut, yüz, saç, kıyafet, aksesuarlar ve renkler. Rastgele Oluştur (Ctrl+R), seçtiğiniz tarzda eksiksiz bir karakter üretir: savaşçı, büyücü, korsan, canavar ve daha fazlası.</p>
+    <p>Otomatik uyum: Kıyafet kesimleri seçilen vücuda uyacak şekilde seçilir.</p>
+    <p>Otomatik kafa konumlandırma: Bir yetişkin vücuduna çocuk veya hayvan kafası yerleştirildiğinde bile kafa her yön için boyun üzerine ayrı ayrı konumlandırılır (gerekirse bir boyun eklenir).</p>
+    <p>Eşleşen ön ve arka saç: Saç stilinin arka kısmı otomatik olarak konumlandırılır ve vücudun arkasına yerleştirilir.</p>
+    <p>Tam otomatik / Tam manuel: Her otomatik ayar, manuel kontrol için devre dışı bırakılabilir.</p>
+    <p>2. Oluştur. Yeni karakter parçaları oluşturun. Brain modu seçtiğiniz tarzda tüm bir karakteri (sprite ve portre) çizer. Fusion modu, karışım oranı bir kaydırıcı ile kontrol edilerek iki kaynak parçayı harmanlar.</p>
+    <p>Manga, chibi veya kahraman vücut oranları.</p>
+    <p>Yüz özelleştirme: İfade, göz şekli, rengi ve boyutu, kaşlar, ağız ve saç tutamı sayısı.</p>
+    <p>Bir oluşturma tohum (seed) numarası her zaman aynı sonucu üretir, böylece bir tasarımı birebir yeniden üretebilirsiniz.</p>
+    <p>Saklamayı seçtiğiniz parçalar kütüphanenize eklenir ve diğer herhangi bir parça gibi kullanılabilir, böylece mevcut 5.000 öğelik kataloğu genişletir.</p>
+    <p>Kıyafet uyumluluk kontrolü: Her oluşturmada zırh, ayakkabı ve aksesuarlar kontrol edilir.</p>
+    <p>Yalnızca portre: Portre üzerinde daha büyük boyutta çalışabilmeniz için sprite&#x27;ı gizler.</p>
+    <p>Anime saçı (tutamlar): Gözleri ortaya çıkarmak için ayrılabilen tekil tutamlara ve kaküllere sahip saç stilleri.</p>
+    <p>3. Sprite Atölyesi (Ctrl+T). Karakterin bir parçasını değiştirin ve ilgili tüm grup (kıyafet, aksesuarlar, saç) onu takip etsin. Sonradan kıyafet veya saç stili değiştirseniz bile değişiklikleriniz uygulanmış olarak kalır.</p>
+    <p>Düzenle: Bir alanın boyutunu, genişliğini, yüksekliğini, dönüşünü ve şeffaflığını ayarlayın; diğer katmanların önüne veya arkasına yerleştirin (örneğin bir pelerini vücudun arkasına yerleştirmek gibi).</p>
+    <p>Deforme Et: Otomatik simetri ile tek bir yönde veya dördünde birden parçaları kilmiş gibi şekillendirin (tut, it, şişir, sıkıştır, döndür, yumuşat).</p>
+    <p>Boya: Kalem, silgi, damlalık, boya kovası ve simetri. Boyama yürüme animasyonunu takip eder ve sol ile sağ arasında yansıtılır.</p>
+    <p>Tonla: Bir alanı seçtiğiniz renk tonuyla renklendirin; tek tıkla orijinal renkleri geri yükleyin.</p>
+    <p>Vücut şeklini değiştir: Tek tıkla büyük kafa, dev, cüce veya geniş omuzlu bir yapı oluşturun ya da vücut oranlarını rastgele hale getirin.</p>
+    <p>Pikselleri temizle: Tek kalmış pikselleri kaldırın ve boşlukları doldurun.</p>
+    <p>Çoğalt ve Çevir (aynala): Bir değişikliği kopyalayın veya bir alanı aynalayın.</p>
+    <p>Bir parça kes ve yapıştır: Başka bir parçadan veya bilgisayarınızdaki bir PNG görselinden bir bölüm alın ve karakterin üzerine yapıştırın.</p>
+    <p>Son dokunuşlar: Dış hatlar, otomatik kabartma gölgelendirme, sınırlı renk paletleri, genel renk tonu, doygunluk, parlaklık ve kontrast.</p>
+    <p>4. Portre Atölyesi. Diyaloglar ve menüler için oluşturulan portreleri (yerel çözünürlük: 288 × 288) rötuşlayın.</p>
+    <p>Fırçalar ve Fırça Simetrisi: Bir tarafa boyanan her şey otomatik olarak diğer tarafa kopyalanır.</p>
+    <p>Şeffaflığı Kilitle: Yalnızca halihazırda var olan piksellerin üzerine boyayın.</p>
+    <p>Korunan Alanlar: Renkli olarak görüntülenen bu alanlar düzenleme sırasında değişmeden kalır.</p>
+    <p>5. Galeri (Ctrl+G). Stil başına 100 örnek. Kilitler, diğer her şey değişirken karakterinizin seçilen özelliklerini (kafa, renkler, vücut şekli) korur.</p>
+    <p>6. Animasyon Kütüphanesi. 10 kategoride 100 hareket: hareket, engel aşma, denge, nesneler ve fiziksel çaba, oyunculuk, stilize dövüş, akrobasi, dans, büyü ile meslekler ve sahneler.</p>
+    <p>Animasyonlar, ayarlanabilir hız ve bir gösterim ortamı (zemin, duvar, ip) ile karakterinize otomatik olarak uygulanır.</p>
+    <p>7. Atölye — Animasyonları Boyama ve Deforme Etme. Önemli anlar (destek, zıplama, darbe) dahil olmak üzere animasyonları kare kare düzenleyin.</p>
+    <p>Boya: Her harekette onu takip ederek bir karakter parçasına bağlı şekilde boyayın veya tek bir kareyi düzenleyin.</p>
+    <p>Opaklık Anahtar Kareleri: Bir animasyon sırasında boyanmış detayların yavaşça belirip kaybolmasını sağlayın (bir parlama, bir aura).</p>
+    <p>Deforme Et / Pozlar ve Temaslar: Yumuşak, doğrusal veya basamaklı geçişlerle anahtar kareler kullanarak bir vücut parçasını düzeltin. Zemin üzerinde kaymasını önlemek için bir ayak yerine kilitlenebilir.</p>
+    <p>Parça Şekillendirme: Tutamaçlar, çapa noktaları ve bir maske kullanarak bir parçayı (kıyafet, saç) deforme edin.</p>
+    <p>Ayarla: Gölgelerini, orta tonlarını ve vurgularını koruyarak bir parçayı yeniden renklendirin veya her yerde tek bir rengi değiştirin.</p>
+    <p>Komşu Kareler: Hareketi takip etmek için önceki kareleri (kırmızı) ve sonraki kareleri (mavi) şeffaf olarak görüntüleyin.</p>
+    <p>Eklemler: Karakterin eklemlerini ve adlarını görüntüleyin.</p>
+    <p>Kement: Seçili bir alanı kopyalayın, aynalayın veya döndürün.</p>
+    <p>8. İçe Aktar (Ctrl+I). Boyutundan bağımsız olarak herhangi bir PNG görselini içe aktarın ve otomatik olarak 144 × 192 RPG Maker MV formatına bölün.</p>
+    <p>9. Ortamlar Oluştur. 16&#x27;dan 96 px&#x27;e kadar hem açık hem de kapalı alan eksiksiz 2D haritalar oluşturun. Oluşturulan her harita bağlantılı yollar, nehirler, köprüler, bölgeler ve biyomuna uygun manzaralar içerir.</p>
+    <p>Rastgele açık alan oluşturma: 64 biyom × 1.986 düzen = 127.104 kombinasyon, harita başına yaklaşık 560 nesne (48 × 36).</p>
+    <p>Rastgele kapalı alan oluşturma: 96 oda türü (hanlar, dükkanlar, tapınaklar, kaleler, korku ortamları), yaklaşık 410 nesne, kapılarla birbirine bağlanan odalar ile.</p>
+    <p>Büyük ölçekli yapılar ve ortamlar: 1.200 kale, 600 malikane, 462 hisar, 1.600 çiftlik, 2.000 bölge, 1.500 doğal alan (uçurumlar, şelaleler, göller, yanardağlar, mağaralar) ve 300 köprü. Her biri, haritaya göre otomatik olarak veya manuel olarak seçilen beş boyutta mevcuttur.</p>
+    <p>Tarihsel dönemler ve temalar: Orta Çağ, Antik Çağ, Rönesans ve Korsanlar, Steampunk, Modern, Kıyamet Sonrası ve Galaktik, her biri kendi korku varyantıyla. Binalar, bölgeler ve nesneler seçilen temayla eşleşir.</p>
+    <p>200 ortam oluştur: Biyom, tarihsel dönem ve atmosfere uyan tutarlı bir toplu grup oluşturun.</p>
+    <p>Benzer Varyant: Seçilen ortamın aynı renk paletine, taban alanına ve çarpışmalarına sahip bir varyasyonunu oluşturun.</p>
+    <p>Bu Binanın İç Mekanı: Seçilen binanın dış görünümüne karşılık gelen odalar oluşturun.</p>
+    <p>Fırça, Alan Doldur, Nesne Sil, Damlalık, Yeni Boş Harita: Haritaları manuel olarak özgürce düzenleyin.</p>
+    <p>Toplam: 73.074 arketip, 276 milyon farklı tasarım ve 18,4 × 10¹⁸ olası harita.</p>
+    <p>10. Dışa Aktar (Ctrl+E). RPG Maker karakter sayfaları (charsets) ve yüz sayfaları (facesets), önden bakan karakterler, dört yön, yürüme sprite sayfaları, portreler, PNG sayfaları, ayrı görseller, GIF, APNG, JSON atlasları ile Godot 4, Unity 2D ve RPG Maker MV / MZ için entegrasyonları dışa aktarın.</p>
+    <p>Ortamlar için paralaks haritalama ayrı katmanlar halinde dışa aktarılır: zemin, gölgeler, alçak nesneler, üst katman (karakterlerin çatıların ve ağaçların arkasından yürümesine olanak tanır), aydınlatma ve geçilebilirlik.</p>
+    <p>Çarpışma verileri dahil olmak üzere bir RPG Maker harita dosyası, Godot sahnesi ve Unity prefab&#x27;ı sağlanır.</p>
+    <p>Güncellemeler</p>
+    <p>Yazılım, kendi takvimime göre birkaç yıl boyunca düzenli güncellemeler almaya devam edecektir.</p>
+    <p>Demo</p>
+    <p>Tüm özellikler mevcuttur. Tek kısıtlama bir kez dışa aktarabilmenizdir; bundan sonra demoda başka dışa aktarım yapılamaz.</p>
+    <p>Demo, gerçek üretim kullanımı için değil, yazılımı değerlendirmek içindir.</p>
+    <p>Test Edilmiş Oyun Motorları</p>
+    <p>Yazılımı şahsen RPG Maker MV ve Godot ile test ettim ve çalışıyor. Henüz MZ veya Unity ile test etmedim ancak dışa aktarımlar ve animasyonlar aynı şekilde çalışmalıdır. Bir sorunla karşılaşırsanız benimle iletişime geçin: düzelteceğim ve sizi bilgilendireceğim.</p>
+    <p>RPG Maker MV ve MZ için dışa aktarma sırasında EltarosMotion eklentisi ücretsiz olarak dahil edilir. Motorun üç kare sınırlamasını aşarak 500 ila 2.000 kare içeren animasyonlara olanak tanır.</p>
+    <p>Dışa aktarma tarayıcısında projenizin kök klasörünü seçin (ideal olarak Belgeler veya İndirilenler içinde yer alan): yazılım tüm dosyaları otomatik olarak düzenleyecektir. Eklentiyi etkinleştirin, bir olay oluşturun ve animasyonu görüntüleyin.</p>
+  </section>
+  </div>
+
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+  <script>window.addEventListener("load",function(){var b=document.querySelector('.gothic-btn[data-project="eltaros"]');if(b)setTimeout(function(){b.click();},400);});</script>
+</body>
+</html>
