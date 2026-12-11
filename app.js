@@ -8,7 +8,21 @@
   const I18N = window.EROPHENICE_I18N || {};
   const langSelect = document.getElementById("lang-select");
 
+  /* Pages produits (SEO) : <html data-page-lang="xx" data-product="id">.
+     La langue de l'adresse passe en premier et le titre reste propre à chaque produit.
+     La page d'accueil n'a pas ces attributs : son comportement est inchangé. */
+  const PAGE_LANG = document.documentElement.getAttribute("data-page-lang") || "";
+  const PAGE_PRODUCT = document.documentElement.getAttribute("data-product") || "";
+  const PAGE_LANG_FORCED = Boolean(PAGE_LANG && I18N[PAGE_LANG]);
+
+  function productTitleName(dict) {
+    if (PAGE_PRODUCT === "desoriente") return "Désorienté";
+    if (PAGE_PRODUCT === "eltaros") return "Eltaros";
+    return dict[PAGE_PRODUCT] || (I18N.fr && I18N.fr[PAGE_PRODUCT]) || PAGE_PRODUCT;
+  }
+
   function detectInitialLang() {
+    if (PAGE_LANG_FORCED) return PAGE_LANG;
     try {
       const saved = localStorage.getItem("erophenice_lang");
       if (saved && I18N[saved]) return saved;
@@ -25,13 +39,15 @@
     return "fr";
   }
 
-  function applyLanguage(code) {
+  function applyLanguage(code, persist = true) {
     const dict = I18N[code] || I18N.fr;
     if (!dict) return;
 
     document.documentElement.lang = code;
     document.documentElement.dir = dict.dir || "ltr";
-    document.title = `Erophenice — ${dict.shop || "Boutique"}`;
+    document.title = PAGE_PRODUCT
+      ? `${productTitleName(dict)} | Erophenice — ${dict.shop || "Boutique"}`
+      : `Erophenice — ${dict.shop || "Boutique"}`;
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -45,9 +61,11 @@
     if (langSelect && langSelect.value !== code) {
       langSelect.value = code;
     }
-    try {
-      localStorage.setItem("erophenice_lang", code);
-    } catch (_) {}
+    if (persist) {
+      try {
+        localStorage.setItem("erophenice_lang", code);
+      } catch (_) {}
+    }
   }
 
   if (langSelect && Object.keys(I18N).length > 0) {
@@ -57,7 +75,8 @@
       opt.textContent = data.native;
       langSelect.appendChild(opt);
     }
-    applyLanguage(detectInitialLang());
+    // Sur une page produit, la langue de l'adresse n'écrase pas le choix enregistré du visiteur
+    applyLanguage(detectInitialLang(), !PAGE_LANG_FORCED);
     langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
   }
 
