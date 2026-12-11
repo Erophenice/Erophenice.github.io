@@ -1249,7 +1249,7 @@ html[dir="rtl"] .lang-control {
 .pm-claim__summary {
   cursor: pointer;
   font-family: "IM Fell English", Georgia, serif;
-  font-size: 0.88rem;
+  font-size: 1.04rem;
   color: #845d28;
 }
 
@@ -1322,4 +1322,116 @@ html[dir="rtl"] .lang-control {
   .pm-header { padding: 14px 44px 10px 14px; }
   .pm-body { padding: 12px 14px 18px; }
   .pm-main-img { max-height: 210px; }
+}
+
+/* ==========================================================================
+   GUIDE D'ACHAT — petite clé ancienne en bas à droite + panneau en 3 étapes
+   ========================================================================== */
+
+.guide-btn {
+  position: fixed;
+  right: calc(var(--frame-edge) + var(--rail-depth) * 0.95);
+  bottom: calc(var(--frame-edge) + var(--rail-depth) * 0.95);
+  z-index: 80;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #5a3a12;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #1d1107 0%, #070402 78%);
+  color: #a67837;
+  box-shadow:
+    inset 0 0 8px rgba(42, 6, 5, 0.65),
+    0 0 14px rgba(0, 0, 0, 0.95);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guide-btn svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.guide-btn:hover,
+.guide-btn:focus-visible {
+  border-color: #7d1d18;
+  color: #c99449;
+  box-shadow:
+    inset 0 0 8px rgba(80, 10, 8, 0.7),
+    0 0 14px rgba(0, 0, 0, 0.95),
+    0 0 10px rgba(110, 18, 14, 0.45);
+  outline: none;
+}
+
+html[dir="rtl"] .guide-btn {
+  right: auto;
+  left: calc(var(--frame-edge) + var(--rail-depth) * 0.95);
+}
+
+.guide-dialog {
+  width: min(560px, 100%);
+}
+
+.guide-steps {
+  list-style: none;
+  counter-reset: guide;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guide-steps li {
+  counter-increment: guide;
+  position: relative;
+  min-height: 32px;
+  padding-left: 46px;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #a37b41;
+}
+
+.guide-steps li::before {
+  content: counter(guide);
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #701d18;
+  background: linear-gradient(180deg, #3b0d0b, #150404);
+  color: #c99449;
+  font-family: "Grenze Gotisch", "IM Fell English", Georgia, serif;
+  font-size: 1.2rem;
+}
+
+html[dir="rtl"] .guide-steps li {
+  padding-left: 0;
+  padding-right: 46px;
+}
+
+html[dir="rtl"] .guide-steps li::before {
+  left: auto;
+  right: 0;
+}
+
+@media (max-width: 640px) {
+  .guide-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .guide-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+  .guide-steps li {
+    font-size: 0.96rem;
+  }
 }

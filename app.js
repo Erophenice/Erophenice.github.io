@@ -642,6 +642,88 @@
 
   refreshStock();
 
+  /* =========================================================================
+     5D. GUIDE D'ACHAT — petite clé ancienne en bas à droite, panneau en 3 étapes
+     (texte dans la langue courante ; {buy} et {claim} reprennent les libellés
+     exacts des boutons de la fiche produit)
+     ========================================================================= */
+  (function initBuyGuide() {
+    const KEY_SVG =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="7.5" cy="7.5" r="3.7"/>' +
+      '<circle cx="7.5" cy="7.5" r="1.25" fill="#8a1f1a" stroke="none"/>' +
+      '<path d="M10.2 10.2 20.2 20.2"/><path d="M16.8 16.8 19.4 14.2"/><path d="M18.9 18.9 21.4 16.4"/>' +
+      "</svg>";
+
+    const openBtn = document.createElement("button");
+    openBtn.type = "button";
+    openBtn.className = "guide-btn";
+    openBtn.id = "guide-btn";
+    openBtn.innerHTML = KEY_SVG;
+
+    const wrap = document.createElement("div");
+    wrap.className = "product-modal guide-modal";
+    wrap.id = "guide-modal";
+    wrap.hidden = true;
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.setAttribute("aria-labelledby", "guide-title");
+    wrap.innerHTML =
+      '<div class="pm-backdrop" id="guide-backdrop"></div>' +
+      '<article class="pm-dialog guide-dialog">' +
+      '<button type="button" class="pm-close" id="guide-close">&times;</button>' +
+      '<header class="pm-header"><h2 class="pm-title" id="guide-title"></h2></header>' +
+      '<div class="pm-body"><ol class="guide-steps" id="guide-steps"></ol></div>' +
+      "</article>";
+
+    document.body.appendChild(openBtn);
+    document.body.appendChild(wrap);
+
+    const titleEl = wrap.querySelector("#guide-title");
+    const stepsEl = wrap.querySelector("#guide-steps");
+    const closeBtn = wrap.querySelector("#guide-close");
+    const backdrop = wrap.querySelector("#guide-backdrop");
+
+    function render() {
+      const code = document.documentElement.lang || "fr";
+      const dict = I18N[code] || I18N.fr || {};
+      const fr = I18N.fr || {};
+      const t = (k) => dict[k] || fr[k] || "";
+      const fill = (s) => s.split("{buy}").join(t("buyDirect")).split("{claim}").join(t("claimToggle"));
+
+      openBtn.setAttribute("aria-label", t("guideBtn"));
+      openBtn.title = t("guideBtn");
+      titleEl.textContent = t("guideTitle");
+      stepsEl.innerHTML = "";
+      for (let i = 1; i <= 3; i++) {
+        const li = document.createElement("li");
+        li.textContent = fill(t("guideStep" + i));
+        stepsEl.appendChild(li);
+      }
+    }
+
+    function openGuide() {
+      render();
+      wrap.hidden = false;
+      closeBtn.focus();
+    }
+
+    function closeGuide() {
+      wrap.hidden = true;
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener("click", openGuide);
+    closeBtn.addEventListener("click", closeGuide);
+    backdrop.addEventListener("click", closeGuide);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !wrap.hidden) closeGuide();
+    });
+    if (langSelect) langSelect.addEventListener("change", render);
+    render();
+  })();
+
   function getBottomFrameY() {
     if (bottomRailEl) {
       const r = bottomRailEl.getBoundingClientRect();
