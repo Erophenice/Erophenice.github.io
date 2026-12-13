@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html data-page-lang="zh-TW" data-product="eltarosrs" lang="zh-TW" dir="ltr">
+<head>
+  <base href="https://erophenice.com/" />
+  <link rel="icon" type="image/webp" href="favicon_square.webp">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>EltarosRS | Erophenice — 商店</title>
+  <meta name="description" content="EltarosRS 讓你的遊戲更流暢，同時不損耗你的電腦。它會測量自己在你的電腦上所做的一切，並顯示真實結果，即使結果為零。它只作用於 Windows：不注入、不讀取遊戲記憶體、不使用核心驅動程式、不接觸反作弊。" />
+  <link rel="canonical" href="https://erophenice.com/zh-TW/eltarosrs.html" />
+  <link rel="alternate" hreflang="fr" href="https://erophenice.com/eltarosrs.html" />
+  <link rel="alternate" hreflang="en" href="https://erophenice.com/en/eltarosrs.html" />
+  <link rel="alternate" hreflang="de" href="https://erophenice.com/de/eltarosrs.html" />
+  <link rel="alternate" hreflang="es" href="https://erophenice.com/es/eltarosrs.html" />
+  <link rel="alternate" hreflang="es-419" href="https://erophenice.com/es-419/eltarosrs.html" />
+  <link rel="alternate" hreflang="it" href="https://erophenice.com/it/eltarosrs.html" />
+  <link rel="alternate" hreflang="pt" href="https://erophenice.com/pt/eltarosrs.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://erophenice.com/pt-BR/eltarosrs.html" />
+  <link rel="alternate" hreflang="ru" href="https://erophenice.com/ru/eltarosrs.html" />
+  <link rel="alternate" hreflang="ja" href="https://erophenice.com/ja/eltarosrs.html" />
+  <link rel="alternate" hreflang="ko" href="https://erophenice.com/ko/eltarosrs.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://erophenice.com/zh-CN/eltarosrs.html" />
+  <link rel="alternate" hreflang="zh-TW" href="https://erophenice.com/zh-TW/eltarosrs.html" />
+  <link rel="alternate" hreflang="x-default" href="https://erophenice.com/eltarosrs.html" />
+  <link rel="preload" href="assets/fonts/goth-3.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/goth-5.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/amber-patina-text.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/button-plaque.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/frame-rail-top.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/intestines-top-hero.webp" as="image" type="image/webp" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "EltarosRS",
+  "sku": "eltarosrs",
+  "description": "EltarosRS 讓你的遊戲更流暢，同時不損耗你的電腦。它會測量自己在你的電腦上所做的一切，並顯示真實結果，即使結果為零。它只作用於 Windows：不注入、不讀取遊戲記憶體、不使用核心驅動程式、不接觸反作弊。",
+  "image": [
+    "https://erophenice.com/assets/projects/eltarosrs-0.webp",
+    "https://erophenice.com/assets/projects/eltarosrs-1.webp",
+    "https://erophenice.com/assets/projects/eltarosrs-2.webp",
+    "https://erophenice.com/assets/projects/eltarosrs-3.webp"
+  ],
+  "url": "https://erophenice.com/zh-TW/eltarosrs.html",
+  "brand": {
+    "@type": "Brand",
+    "name": "Erophenice"
+  },
+  "manufacturer": {
+    "@type": "Organization",
+    "name": "Erophenice",
+    "url": "https://erophenice.com/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://erophenice.com/zh-TW/eltarosrs.html",
+    "price": "11.99",
+    "priceCurrency": "USD",
+    "seller": {
+      "@type": "Organization",
+      "name": "Erophenice",
+      "url": "https://erophenice.com/"
+    }
+  }
+}
+  </script>
+</head>
+<body>
+  <!-- Couche 1 : gouttes de sang sombre qui tombent dans le noir -->
+  <canvas id="blood-drops-canvas" class="blood-layer blood-layer--drops" aria-hidden="true"></canvas>
+
+  <!-- Bandeau supérieur : Pseudo + Boutique + Compteur/Like (haut-gauche) & Sélecteur 35 langues (haut-droite) -->
+  <header class="top-brand" aria-label="En-tête">
+    <h1 class="site-title">
+      <span class="site-title__name">Erophenice</span>
+      <span class="site-title__sep" aria-hidden="true">—</span>
+      <span class="site-title__shop" data-i18n="shop">Boutique</span>
+    </h1>
+    <div class="site-stats" aria-label="Visites et soutien">
+      <span class="stat-pill stat-pill--visits" title="Visites uniques">
+        <svg class="stat-icon" viewBox="0 0 24 16" aria-hidden="true">
+          <path d="M1.5 8C4.4 3.2 8.2 1.2 12 1.2S19.6 3.2 22.5 8C19.6 12.8 15.8 14.8 12 14.8S4.4 12.8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="12" cy="8" r="3" fill="currentColor" />
+        </svg>
+        <span class="stat-count" id="visits-count">—</span>
+        <span class="stat-label" data-i18n="visits">Visites</span>
+      </span>
+      <button type="button" class="stat-pill stat-pill--like" id="like-btn" aria-pressed="false">
+        <svg class="stat-icon stat-icon--heart" viewBox="0 0 20 18" aria-hidden="true">
+          <path d="M10 16.4L8.6 15.1C3.8 10.8 1 8.2 1 5.1C1 2.6 3 0.8 5.4 0.8C6.9 0.8 8.3 1.5 9.2 2.7L10 3.7L10.8 2.7C11.7 1.5 13.1 0.8 14.6 0.8C17 0.8 19 2.6 19 5.1C19 8.2 16.2 10.8 11.4 15.1L10 16.4Z" />
+        </svg>
+        <span class="stat-count" id="likes-count">—</span>
+        <span class="stat-label" id="like-label" data-i18n="like">J'aime</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="lang-control">
+    <select id="lang-select" class="lang-select" aria-label="Langue"></select>
+  </div>
+
+  <!-- Contenu central libre et évolutif : les 3 catégories avec leurs boutons-liens -->
+  <main class="stage">
+    <section class="categories" aria-label="Catégories">
+      <!-- GAUCHE : Plugin — marque Ritournelle & Sottine (7 liens) -->
+      <div class="category-col category-col--left">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="plugin">Plugin</h2>
+          <p class="category-brand">Ritournelle &amp; Sottine</p>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="pTraduction" href="https://erophenice.itch.io/traduction-auto-rpgmarker-mv" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pTraduction">TraductionAuto — Multilingue MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pChess" href="https://erophenice.itch.io/plugin-chess" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pChess">ChessGame — Échecs MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pUpscaler" href="https://erophenice.itch.io/ritournelle-sottine-advanced-pixel-graphics-upscaler-animator" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pUpscaler">Pixel Art Upscaler &amp; Animator</span>
+          </a>
+          <a class="gothic-btn" data-project="pLockpicking" href="https://erophenice.itch.io/ritournelle-sottine-lockpicking-mv-plugin" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pLockpicking">Lockpicking — Crochetage MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pPiano" href="https://erophenice.itch.io/ritournelle-sottine-plugin-piano-violin-mv" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pPiano">Piano &amp; Violon MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pSolitaire" href="https://erophenice.itch.io/plugin-solitaire" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pSolitaire">Solitaire MV</span>
+          </a>
+          <a class="gothic-btn" data-project="pMinimap" href="https://erophenice.itch.io/ritournelle-sottine-procedural-minimap" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="pMinimap">MiniMap Procédurale</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- MILIEU : Jeux (2 liens) -->
+      <div class="category-col category-col--center">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="jeux">Jeux</h2>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="desoriente" href="https://erophenice.itch.io/dsorient" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="desorienteItch">Désorienté — Itch.io</span>
+          </a>
+          <a class="gothic-btn" href="https://store.steampowered.com/app/4898840/D%C3%A9sorient%C3%A9/?beta=0" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="desorienteSteam">Désorienté — Steam</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- DROITE : Logiciel — marque Eltaros (3 liens) -->
+      <div class="category-col category-col--right">
+        <div class="category-head">
+          <h2 class="category-name" data-i18n="logiciel">Logiciel</h2>
+          <p class="category-brand">Eltaros</p>
+        </div>
+        <div class="project-list">
+          <a class="gothic-btn" data-project="eltaros" href="https://erophenice.itch.io/eltaros-generator-software-pixel-art-2d" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="eltarosItch">Eltaros — Itch.io</span>
+          </a>
+          <a class="gothic-btn" href="https://store.steampowered.com/app/5596390/Eltaros/?beta=0" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="eltarosSteam">Eltaros — Steam</span>
+          </a>
+          <a class="gothic-btn" data-project="eltarosrs" href="https://erophenice.itch.io/eltarosrs-universal-performance-engine" target="_blank" rel="noopener noreferrer">
+            <span class="gothic-btn__text" data-i18n="eltarosrsItch">EltarosRS — Itch.io</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cadre baroque doré vieilli déformé organiquement (non géométrique) — permanent 24h/24 -->
+  <div class="baroque-frame" aria-hidden="true">
+    <div class="frame-rail frame-rail--top"></div>
+    <div class="frame-rail frame-rail--bottom"></div>
+    <div class="frame-rail frame-rail--left"></div>
+    <div class="frame-rail frame-rail--right"></div>
+
+    <div class="frame-corner frame-corner--tl"></div>
+    <div class="frame-corner frame-corner--tr"></div>
+    <div class="frame-corner frame-corner--bl"></div>
+    <div class="frame-corner frame-corner--br"></div>
+  </div>
+
+  <!-- COCON D'INTESTINS DENSE SUR LES 4 CÔTÉS DU CADRE (20 pièces organiques enchevêtrées) -->
+  <div class="viscera-layer" aria-hidden="true">
+    <!-- HAUT : 7 masses & guirlandes superposées -->
+    <div class="viscera-piece viscera--top-far-left" data-viscera="top-far-left">
+      <img src="assets/intestines-garland-b.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-far-right" data-viscera="top-far-right">
+      <img src="assets/intestines-garland-a.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-left" data-viscera="top-left">
+      <img src="assets/intestines-garland-a.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-right" data-viscera="top-right">
+      <img src="assets/intestines-garland-b.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--top-hero" data-viscera="top-hero">
+      <img src="assets/intestines-top-hero.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    </div>
+    <div class="viscera-piece viscera--corner-tl" data-viscera="corner-tl">
+      <img src="assets/intestines-corner-tl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--corner-tr" data-viscera="corner-tr">
+      <img src="assets/intestines-corner-tr.webp" alt="" draggable="false" decoding="async" />
+    </div>
+
+    <!-- CÔTÉS GAUCHE & DROITE : triple cascade viscérale dense -->
+    <div class="viscera-piece viscera--side-left-1" data-viscera="side-left-1">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-1" data-viscera="side-right-1">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-left-2" data-viscera="side-left-2">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-2" data-viscera="side-right-2">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-left-3" data-viscera="side-left-3">
+      <img src="assets/intestines-side-left.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--side-right-3" data-viscera="side-right-3">
+      <img src="assets/intestines-side-right.webp" alt="" draggable="false" decoding="async" />
+    </div>
+
+    <!-- BAS : lit / cocon continu d'intestins enroulés tout le long de la bordure basse -->
+    <div class="viscera-piece viscera--nest-mid-left" data-viscera="nest-mid-left">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-mid-right" data-viscera="nest-mid-right">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-center" data-viscera="nest-center">
+      <img src="assets/intestines-nest-center.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-bl" data-viscera="nest-bl">
+      <img src="assets/intestines-nest-bl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--nest-br" data-viscera="nest-br">
+      <img src="assets/intestines-nest-br.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--bottom-left" data-viscera="bottom-left">
+      <img src="assets/intestines-corner-tl.webp" alt="" draggable="false" decoding="async" />
+    </div>
+    <div class="viscera-piece viscera--bottom-right" data-viscera="bottom-right">
+      <img src="assets/intestines-corner-tr.webp" alt="" draggable="false" decoding="async" />
+    </div>
+  </div>
+
+  <!-- UNIQUE ARLEQUIN ASSIS TOUT EN HAUT AU BORD DU CADRE (chorégraphie longue non répétitive) -->
+  <div class="harlequin-rig" id="harlequin-rig" aria-hidden="true">
+    <img class="hq-part hq-leg-left" id="hq-leg-left" src="assets/harlequin-leg-left.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-leg-right" id="hq-leg-right" src="assets/harlequin-leg-right.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-body" id="hq-body" src="assets/harlequin-body.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+    <img class="hq-part hq-head" id="hq-head" src="assets/harlequin-head.webp" alt="" draggable="false" decoding="async" fetchpriority="high" />
+  </div>
+
+  <!-- Couche 2 : suintements, coulées sur les viscères et le cadre inférieur -->
+  <canvas id="blood-surface-canvas" class="blood-layer blood-layer--surface" aria-hidden="true"></canvas>
+
+  <!-- Filtre SVG discret d'encre gravée / plomb usé sur la typographie (casse la netteté vectorielle numérique) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="ink-bleed" x="-4%" y="-6%" width="108%" height="112%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.14 0.19" numOctaves="2" seed="17" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.25" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Double couche de grain / bruit pellicule sombre analogique -->
+  <div class="film-grain film-grain--base" id="film-grain" aria-hidden="true"></div>
+  <div class="film-grain film-grain--bite" id="film-grain-bite" aria-hidden="true"></div>
+
+  <!-- Fiche produit gothique (images officielles, description 35 langues, prix -20%, achat direct ou Itch/Steam) -->
+  <div class="product-modal" id="product-modal" hidden aria-modal="true" role="dialog" aria-labelledby="pm-title">
+    <div class="pm-backdrop" id="pm-backdrop"></div>
+    <article class="pm-dialog">
+      <button type="button" class="pm-close" id="pm-close" aria-label="Fermer">&times;</button>
+
+      <header class="pm-header">
+        <h2 class="pm-title" id="pm-title"></h2>
+        <p class="pm-brand" id="pm-brand"></p>
+      </header>
+
+      <div class="pm-body">
+        <div class="pm-gallery" id="pm-gallery">
+          <img class="pm-main-img" id="pm-main-img" src="" alt="" loading="lazy" decoding="async" />
+          <div class="pm-thumbs" id="pm-thumbs"></div>
+        </div>
+
+        <div class="pm-pricing">
+          <span class="pm-badge" data-i18n="promoBadge">Promo permanente -20%</span>
+          <div class="pm-prices">
+            <span class="pm-price-orig" id="pm-price-orig"></span>
+            <span class="pm-price-promo" id="pm-price-promo"></span>
+          </div>
+          <p class="pm-key-note" data-i18n="keyNotice">Clé unique Itch.io — liée définitivement à votre compte</p>
+        </div>
+
+        <div class="pm-actions">
+          <a class="pm-btn pm-btn--buy" id="pm-buy-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span id="pm-buy-text" data-i18n="buyDirect">Acheter ici (-20%)</span>
+          </a>
+          <a class="pm-btn pm-btn--itch" id="pm-itch-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="openItch">Voir sur Itch.io</span>
+          </a>
+          <a class="pm-btn pm-btn--steam" id="pm-steam-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span data-i18n="openSteam">Voir sur Steam</span>
+          </a>
+        </div>
+
+        <details class="pm-claim" id="pm-claim">
+          <summary class="pm-claim__summary" data-i18n="claimToggle">Déjà acheté ? Récupérer ma clé</summary>
+          <form class="pm-claim__form" id="pm-claim-form">
+            <input class="pm-input" id="pm-claim-order" type="text" required autocomplete="off" placeholder="N° de commande Gumroad" />
+            <input class="pm-input" id="pm-claim-email" type="email" required autocomplete="email" placeholder="E-mail d'achat" />
+            <button type="submit" class="pm-btn pm-btn--claim" data-i18n="claimBtn">Récupérer ma clé</button>
+          </form>
+          <div class="pm-claim__result" id="pm-claim-result" hidden></div>
+        </details>
+
+        <section class="pm-desc-section">
+          <h3 class="pm-desc-heading" data-i18n="officialDesc">Description officielle</h3>
+          <div class="pm-desc" id="pm-desc"></div>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <div id="seo-descriptions" hidden>
+  <section data-seo-product="eltarosrs" lang="zh-TW">
+    <h3>EltarosRS</h3>
+    <p>Eltaros</p>
+    <p>EltarosRS：PC 最佳化器與醫生</p>
+    <p>EltarosRS 讓你的遊戲更流暢，同時不損耗你的電腦。它會測量自己在你的電腦上所做的一切，並顯示真實結果，即使結果為零。它只作用於 Windows：不注入、不讀取遊戲記憶體、不使用核心驅動程式、不接觸反作弊。</p>
+    <p>五種模式</p>
+    <p>競技：處理器始終就緒，優先睿頻，最低延遲。適用於競技遊戲。功耗更高，溫度也更高。</p>
+    <p>平衡：效能與溫度的折中，適用於大多數遊戲。</p>
+    <p>掌機：控制發熱和共享記憶體。適用於 ROG Ally 和 Ally X、Legion Go、Go 2 和 Go S，以及 MSI Claw A1M、7 AI+ 和 8 AI+。</p>
+    <p>節能：在同樣舒適的前提下，更少的功耗、更低的噪音和發熱，且不浪費幀數。非常適合電池供電和延長壽命。</p>
+    <p>自動：電池供電時為節能，遊戲掌機上為掌機，競技遊戲中為競技（過熱時為平衡），其他遊戲為平衡。</p>
+    <p>遊戲期間</p>
+    <p>每項設定只在有用時才應用，在 Windows 中進行驗證，並在結束時撤銷。</p>
+    <p>後臺應用：它們會被調至低優先順序（EcoQoS），只有在你允許時才會被關閉。遊戲永遠不會被關閉或限制。</p>
+    <p>記憶體：從空閒應用中回收 RAM，並將待機記憶體調至低優先順序。</p>
+    <p>Windows：干擾性服務會被可逆地暫停，計劃任務不再能佔滿硬碟，Windows 更新（BITS）會被暫停，後臺 Wi-Fi 掃描會被阻止。</p>
+    <p>網路：如果你的路由器支援，遊戲將獲得優先順序（QoS DSCP 46）。Discord 會受到監控。</p>
+    <p>處理器：會調整 EPP、最少活動核心、睿頻、混合架構處理器的 P/E 核心以及 Windows 電源模式。</p>
+    <p>系統：會最佳化多媒體排程器（MMCSS）和計時器解析度。接通電源時，會關閉 PCIe（ASPM）和 USB 節能。</p>
+    <p>顯示卡：在 NVIDIA、AMD 和 Intel 上管理功耗。在鎖定的 NVIDIA 筆記本上，會限制幀數而不是強推顯示卡。</p>
+    <p>遊戲</p>
+    <p>可識別 139 款遊戲，包括其引擎、圖形 API 和反作弊，分為 FPS、大逃殺、MOBA/模擬、AAA/UE5 和反作弊幾類。</p>
+    <p>其他遊戲會被自動分析，學到的內容會沿用到類似的遊戲上。</p>
+    <p>它能檢測著色器編譯、顯示模式（獨佔全屏、直接、由 Windows 合成）以及限制效能的因素（處理器、顯示卡、幀數上限、垂直同步）。</p>
+    <p>反作弊安全：EltarosRS 100% 執行在使用者模式（ring 3）。它從不觸碰核心（ring 0）：沒有驅動程式、沒有注入、不訪問遊戲程序。目標是避免任何反作弊誤報，從而避免任何由軟體導致的封鎖帳號風險。你的安全與舒適放在第一位。</p>
+    <p>PC 醫生</p>
+    <p>它是 EltarosRS 的核心：清楚地告訴你電腦處於什麼狀態。</p>
+    <p>元件與損耗：SATA 硬碟 SMART（重新分配扇區、通電時間、寫入量、溫度）、風扇損耗、核心間延遲以及共享同一快取的核心。</p>
+    <p>溫度與功耗：處理器、顯示卡以及 SATA 和 NVMe 硬碟的真實溫度、核心功耗、電池電流和風扇轉速。缺失、凍結或異常的感測器會被標出。</p>
+    <p>健康檢查與診斷：一次完整檢查，並與首次啟動時進行的 60 秒靜默空閒測量進行對比。它會顯示哪些正常、哪些需要關注、哪些存在問題，並可匯出 HTML 報告。</p>
+    <p>沒有任何數值是猜測的：凡是無法測量的都顯示為 N/A。</p>
+    <p>溫度與風扇</p>
+    <p>讀取的廠商感測器：MSI、ASUS（ROG/TUF）、Lenovo（Legion）、HP（包括 OMEN）、Dell、Alienware、Acer（Predator/Nitro）以及 Gigabyte 主機板，前提是其 BIOS 提供這些資料。溫度會經過過濾：孤立的尖峰、相互矛盾的感測器以及凍結的感測器會被排除。如果某個感測器消失，你電腦的熱模型會接替它。</p>
+    <p>EltarosRS 透過兩種方式降溫。</p>
+    <p>直接模式。EltarosRS 自己控制風扇曲線：在相容的 MSI 和 ASUS 筆記本上透過 BIOS，以及在 AMD 和 Intel 顯示卡上。</p>
+    <p>它先進行一次受控測試，然後檢查曲線是否真正生效。</p>
+    <p>原始曲線會在停止、關閉或崩潰後恢復，並且絕不會被設得低於其原始水平。</p>
+    <p>間接模式。這是絕大多數電腦上使用的模式，即那些 BIOS 不允許任何軟體控制風扇的電腦。EltarosRS 不直接命令風扇，但它控制讓風扇轉動的原因：熱量。</p>
+    <p>學習：它觀察你電腦的風扇如何對溫度作出反應。由此推算出風扇的行為方式（漸進、階梯或固定轉速）、最低和最高轉速、啟動和停止閾值，以及升速與降速之間的差距。學到的內容會在每次使用之間保留。</p>
+    <p>控制：醫生選擇一個目標溫度和目標風扇轉速。隨後 EltarosRS 持續調整處理器和顯示卡的功耗，讓 BIOS 自行把風扇帶到這個目標。結果：更少的熱量和噪音，而無需觸碰 BIOS。</p>
+    <p>遊戲保護：功耗永遠不會被削減到讓你掉幀的程度。如果遊戲需要，功耗會被保留。</p>
+    <p>清楚顯示限制：如果風扇已經處於最低轉速、以固定轉速執行（經測量證實的物理限制），或者沒有可用的感測器，EltarosRS 會如實告知，而不是假裝。</p>
+    <p>熱保護：如果溫度變得危險，它優先於其他一切。</p>
+    <p>溫度變化時會重新嘗試直接模式。</p>
+    <p>收益測量</p>
+    <p>&quot;你獲得了什麼&quot;頁面會對比你在遊戲中開啟和不開啟 EltarosRS 時的平均 FPS 和 1% low。</p>
+    <p>這些測量結果可以用 PresentMon 逐幀驗證。</p>
+    <p>HUD 以多種尺寸顯示 FPS 和 1% low，並提供 6 秒滑鼠測試。</p>
+    <p>透明</p>
+    <p>每個操作都會連同其測量值和結果一起記錄在日誌中。</p>
+    <p>停止、關閉和崩潰後，一切都會恢復。</p>
+    <p>可以匯出經 SHA-256 封籤的支援包。</p>
+    <p>EltarosRS 自身的資源佔用會被測量並設上限。</p>
+    <p>購買前須知</p>
+    <p>在已經最佳化過的電腦上，收益可能為零，並會如實顯示。</p>
+    <p>廠商感測器和直接風扇模式取決於你電腦的 BIOS。只要能讀取風扇轉速和溫度，間接模式就能工作。</p>
+    <p>網路優先順序取決於你的路由器。</p>
+    <p>相容性：Windows 10 和 11（64 位）· 29 種語言 · 僅需一次管理員許可權。</p>
+    <p>試用版：包含醫生在內的所有功能。僅提供節能模式。</p>
+  </section>
+  </div>
+
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+  <script>window.addEventListener("load",function(){var b=document.querySelector('.gothic-btn[data-project="eltarosrs"]');if(b)setTimeout(function(){b.click();},400);});</script>
+</body>
+</html>

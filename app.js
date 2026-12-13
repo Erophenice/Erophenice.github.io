@@ -18,6 +18,7 @@
   function productTitleName(dict) {
     if (PAGE_PRODUCT === "desoriente") return "Désorienté";
     if (PAGE_PRODUCT === "eltaros") return "Eltaros";
+    if (PAGE_PRODUCT === "eltarosrs") return "EltarosRS";
     return dict[PAGE_PRODUCT] || (I18N.fr && I18N.fr[PAGE_PRODUCT]) || PAGE_PRODUCT;
   }
 

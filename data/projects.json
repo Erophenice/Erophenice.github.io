@@ -130,5 +130,22 @@
       "assets/projects/eltaros-2.webp",
       "assets/projects/eltaros-3.webp"
     ]
+  },
+  "eltarosrs": {
+    "id": "eltarosrs",
+    "category": "logiciel",
+    "brand": "Eltaros",
+    "itchUrl": "https://erophenice.itch.io/eltarosrs-universal-performance-engine",
+    "steamUrl": "",
+    "gumroadUrl": "",
+    "origUsd": 14.99,
+    "promoUsd": 11.99,
+    "discountPct": 20,
+    "images": [
+      "assets/projects/eltarosrs-0.webp",
+      "assets/projects/eltarosrs-1.webp",
+      "assets/projects/eltarosrs-2.webp",
+      "assets/projects/eltarosrs-3.webp"
+    ]
   }
 }
